@@ -25,6 +25,12 @@ const write=(p,b)=>{
  const f=out+p
  if(have.has(p)||p.includes('..')||!/^([\w-]+\/)*[\w.-]+$/.test(p))throw Error(p)
  if(!Buffer.isBuffer(b))b=Buffer.from(b)
+ // All compressed assets are generated here or by the geographic layer build.
+ // RFC 1952 OS=255 keeps the host out of the digest without changing deflate data.
+ if(p.endsWith('.bin')||p.endsWith('.gz')){
+  if(b.readUInt32LE(0)!==0x00088b1f || b.readUInt32LE(4)!==0)throw Error('Unexpected gzip header '+p)
+  b[9]=255
+ }
  if(/\.(html|css|js|svg|txt|json)$/.test(p))scan(p,b)
  if(b.length>25*1024*1024)throw Error('oversize '+p)
  have.add(p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)

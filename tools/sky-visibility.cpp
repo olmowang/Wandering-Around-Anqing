@@ -148,7 +148,9 @@ int main(){
  const float range=14.5f;
  for(unsigned j=0;j<steps;++j){
   float phi=j*2.39996323f+.73f,h=1-2*(j+.5f)/steps,r=std::sqrt(1-h*h);
-  V d{std::cos(phi)*r,h,std::sin(phi)*r};
+  // Compute trig in double before rounding to float. Avoid differences in
+  // platform float math at the boundaries of the occlusion quantizer.
+  V d{float(std::cos(double(phi)))*r,h,float(std::sin(double(phi)))*r};
   V inv{1/d.x,1/d.y,1/d.z};
   rays.push_back({d,inv,.28f+.72f*std::clamp(.56f+1.48f*h,0.f,1.f)});
  }

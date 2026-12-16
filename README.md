@@ -1,6 +1,6 @@
 # 安庆 · 江城漫游
 
-[打开老城](https://anqing.54gov.com/) · [四分钟空中巡航](https://anqing.54gov.com/?tour=air) · [走进倒扒狮](https://anqing.54gov.com/?walk=dao) · [数据与精度](https://anqing.54gov.com/credits/)
+[打开老城](https://anqing.54gov.com/) · [四分钟空中巡航](https://anqing.54gov.com/?tour=air) · [走进倒扒狮](https://anqing.54gov.com/?walk=dao) · [数据与精度](https://anqing.54gov.com/credits/) · [构建检查](https://github.com/olmowang/Wandering-Around-Anqing/actions/workflows/check.yml)
 
 ![从迎江寺上空看振风塔与长江大桥的场景渲染](src/assets/entrance.webp)
 
@@ -65,8 +65,14 @@ pnpm run preview
 - 地形使用 [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/)，水域和地表分色参考 [Sentinel-2](https://registry.opendata.aws/sentinel-2/)。完整署名及修改说明见 [DATA-LICENSE.md](DATA-LICENSE.md)。
 - 渲染库 [Three.js](src/credits/three.txt) 和网格编解码库 [meshoptimizer](src/credits/meshopt.txt) 各按其 MIT 许可使用。
 
-## 发布
+## 发布与验收
 
-Cloudflare Pages 项目使用 GitHub Git 集成，生产分支为 `main`，根目录为仓库根目录，构建命令为 `pnpm run build`，输出目录为 `dist`。Node.js 版本由 `.node-version` 指定，构建环境的 `PNPM_VERSION` 设为 `11.25.0`。GitHub Actions 对 PR 和主分支执行验证，不存放部署凭据。合并前请确认检查通过。
+Cloudflare Pages 项目使用 GitHub Git 集成，生产分支为 `main`，根目录为仓库根目录，构建命令为 `pnpm run build`，输出目录为 `dist`。Node.js 版本由 `.node-version` 指定，构建环境的 `PNPM_VERSION` 设为 `11.25.0`。GitHub Actions 检查每个 PR 和主分支，不存放部署凭据。为节省构建次数，Pages 只在推送到 `main` 时自动部署生产版本，其他分支请在本机预览。合并前请确认 PR 的检查通过。
 
 本项目自定预算为整站 28 MiB、单文件 2.5 MiB、最多 512 个发布文件。预算由 [budget.mjs](scripts/budget.mjs) 执行，超过任一项的 70% 会输出提示。[Pages 平台上限](https://developers.cloudflare.com/pages/platform/limits/)另计。
+
+### 怎么复查发布结果
+
+1. 对照 `main` 最新提交和 Pages 生产部署的提交号。两项构建独立运行，需分别检查结果。不要手工上传 `dist`。
+2. 在无缓存的浏览器中分别打开[西段江堤](https://anqing.54gov.com/?walk=west)、[枯水期的老水塔](https://anqing.54gov.com/?place=greywater&water=low)和[丰水期的老水塔](https://anqing.54gov.com/?place=greywater&water=high)。从[数据页](https://anqing.54gov.com/credits/#download)试下载一份地图归档。
+3. 构建会在 `.build/manifest.json` 写入文件大小和 SHA-256。比较体积时使用同一 Node.js 主版本，压缩实现可能随版本变化。整站体积看清单中的 `stats.bytes`，首屏流量另用浏览器网络面板，在禁用缓存、未移动镜头时测量。

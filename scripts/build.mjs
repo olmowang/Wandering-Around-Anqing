@@ -23,7 +23,7 @@ function execute(bin,args,options={}){
 function generate(tool,...args){execute(process.execPath,['tools/'+tool+'.mjs',...args])}
 function bake(){
  // A fresh native executable is built from source. It never enters dist.
- execute(process.env.CXX||'c++',['-std=c++17','-O3','-pthread','tools/sky-visibility.cpp','-o','work/sky-visibility'])
+ execute(process.env.CXX||'c++',['-std=c++17','-O3','-ffp-contract=off','-pthread','tools/sky-visibility.cpp','-o','work/sky-visibility'])
  const architecture=['church','dananmen','greywater','intake','pier9','qianpailou','qiaolou','quanye','yingjiang','yingwang','zhao','zhenfeng','daopashi']
  const ids=[...architecture.flatMap(id=>[id+'-1',id+'-2']),'lanterns-2',...[5,15,22,24,27,29,31,32,38].map(i=>'block/'+i)]
  execute(process.execPath,['tools/indirect.mjs',...ids],{env:{...process.env,RAYS:'96',LEVELS:'4'}})

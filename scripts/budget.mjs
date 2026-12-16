@@ -30,7 +30,9 @@ export function verifyOutput(base,manifest){
    assert(s.isFile()&&wanted.has(p),'未登记文件或符号链接 '+p)
    const spec=wanted.get(p)
    assert.equal(spec.size,s.size,'长度变化 '+p)
-   assert.equal(spec.sha256,createHash('sha256').update(readFileSync(f)).digest('hex'),'校验值变化 '+p)
+   const data=readFileSync(f)
+   assert.equal(spec.sha256,createHash('sha256').update(data).digest('hex'),'校验值变化 '+p)
+   if(p.endsWith('.bin')||p.endsWith('.gz'))assert.equal(data[9],255,'压缩文件带有平台标记 '+p)
    if(s.size>largest){largest=s.size;maxName=p}
    bytes+=s.size;seen.add(p)
   }
