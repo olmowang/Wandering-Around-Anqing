@@ -21,19 +21,20 @@ export function setupMusic(env){
  document.getElementById('north').after(root)
  const button=root.querySelector('button'),level=root.querySelector('label'),slider=root.querySelector('input'),value=root.querySelector('output')
  const key='anqing.music.v1'
- let saved,ctx,score,interval,fade,enabled=false,away=false,request=0
+ let saved,ctx,score,interval,fade,enabled=true,away=false,request=0
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+ // On by default. A visitor who switched it off stays in silence.
+ if(saved?.on===false)enabled=false
  slider.value=Number.isFinite(saved?.volume)?saved.volume:48
  value.value=slider.value+'%'
  function remember(){
-  try{localStorage.setItem(key,JSON.stringify({volume:+slider.value,on:enabled||button.hasAttribute('data-resume')}))}catch{}
+  try{localStorage.setItem(key,JSON.stringify({volume:+slider.value,on:enabled}))}catch{}
  }
- function paint(resume=false){
-  button.toggleAttribute('data-resume',resume)
-  button.title=(enabled?'关闭':resume?'继续播放':'开启')+'背景音乐'
+ function paint(){
+  button.title=(enabled?'关闭':'开启')+'背景音乐'
   button.setAttribute('aria-pressed',String(enabled))
  }
- paint(saved?.on===true)
+ paint()
  function show(open){
   level.hidden=!open
   button.setAttribute('aria-expanded',String(open))
@@ -50,6 +51,7 @@ export function setupMusic(env){
    return
   }
   ctx.resume().then(()=>{
+   settled()
    if(id!==request)return
    tick();score.volume(+slider.value/100)
    interval=setInterval(tick,110)
@@ -59,6 +61,21 @@ export function setupMusic(env){
   enabled=false;paint();button.title='音乐暂时无法播放，点击重试'
   if(ctx)ctx.suspend().catch(()=>{})
  }
+ function prepare(){
+  if(!ctx)ctx=new Audio()
+  if(!score)score=createScore(ctx)
+ }
+ // Browsers allow sound only after a deliberate action. Keep listening until
+ // playback really starts: a touch counts when the finger leaves the screen.
+ const gestures=['pointerdown','pointerup','touchend','click','keydown']
+ function wake(e){
+  if(!enabled||root.contains(e.target)||navigator.userActivation&&!navigator.userActivation.isActive)return
+  try{prepare();sync()}catch{failed()}
+ }
+ function settled(){
+  if(ctx?.state!=='running')return
+  for(const k of gestures)document.removeEventListener(k,wake,true)
+ }
  function uncover(){
   document.querySelector('.drawer:not([hidden]) [data-close]')?.click()
   show(true)
@@ -66,15 +83,17 @@ export function setupMusic(env){
  function toggle(){
   uncover()
   try{
-   if(!ctx)ctx=new Audio()
-   if(!score)score=createScore(ctx)
+   prepare()
    enabled=!enabled
    paint();sync();remember()
   }catch{failed()}
  }
  slider.oninput=()=>{
   value.value=slider.value+'%'
-  if(enabled)score.volume(+slider.value/100)
+  if(enabled){
+   if(ctx?.state==='running')score.volume(+slider.value/100)
+   else try{prepare();sync()}catch{failed()}
+  }
   remember()
  }
  // Holding on a touch screen exposes the level without changing playback.
@@ -98,6 +117,7 @@ export function setupMusic(env){
   if(e.key===' '||e.key==='Enter')e.stopPropagation()
  }
  document.addEventListener('pointerdown',e=>{if(!level.hidden&&!root.contains(e.target))show(false)},true)
+ for(const k of gestures)document.addEventListener(k,wake,true)
  document.addEventListener('visibilitychange',sync)
  addEventListener('pagehide',()=>{away=true;sync()})
  addEventListener('pageshow',()=>{away=false;sync()})

@@ -1,7 +1,6 @@
 #music{position:relative;display:flex}
 #musicToggle[aria-pressed=true]{color:var(--cream);background:var(--tint)}
 #musicToggle[aria-pressed=true] .muteStroke{display:none}
-#musicToggle[data-resume]::after{content:"";width:5px;height:5px;border-radius:50%;position:absolute;right:6px;top:6px;background:var(--seal)}
 #musicLevel{position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);height:var(--side);min-height:36px;padding:0 12px;display:flex;align-items:center;gap:8px;border-radius:13px;font-size:12px;white-space:nowrap}
 #musicLevel::after{content:"";position:absolute;left:100%;width:11px;height:100%}
 #musicVolume{margin:0;width:clamp(80px,25vw,125px);height:30px;cursor:pointer;accent-color:var(--tint);touch-action:none}

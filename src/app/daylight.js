@@ -51,7 +51,7 @@ export function daylight(env){
  shadow.mapSize.set(texels,texels)
  const params=new URLSearchParams(location.search)
  const QA=location.hostname==='127.0.0.1'||location.hostname==='localhost'
- const initial=names.includes(params.get('time'))?params.get('time'):'sun'
+ const initial=names.includes(params.get('time'))?params.get('time'):'dusk'
  const values=()=>({sky:new T.Color(),air:new T.Color(),edge:new T.Color(),sun:new T.Color(),h:new T.Color(),b:new T.Color(),dir:new T.Vector3(),fog:0,power:0,env:0,shade:0,glare:0,night:0,dusk:0,dark:0})
  const target=values(),origin=values(),now=values()
  const eveningEast=new T.Color(0xb0acbb)

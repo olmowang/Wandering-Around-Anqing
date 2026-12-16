@@ -23,7 +23,7 @@ async function boot(){
  if(local)window.guide=ui
  if(!e||ui.mode==='map'){finish();return}
  const started=performance.now()
- const home=!flags.has('place')&&!flags.has('map')&&!flags.has('walk')&&flags.get('tour')!=='air'
+ const home=!flags.has('view')&&!flags.has('place')&&!flags.has('map')&&!flags.has('walk')&&flags.get('tour')!=='air'
  const hero=e.marks.models.filter(o=>['zhenfeng','yingjiang','roadbridge','intake'].includes(o.d.id))
  function waitForCity(){
   const visible=home?hero.every(o=>o.need<0||o.level===o.need):e.marks.ready&&!e.marks.pending

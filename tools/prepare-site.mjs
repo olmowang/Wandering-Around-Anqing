@@ -59,6 +59,7 @@ for(let p of plan){
  if(p.endsWith('.glb')&&b.readUInt32LE(0)===0x46546c67)scan(p,b.subarray(20,20+b.readUInt32LE(12)))
  if(p.endsWith('.gz'))scan(p,zlib.gunzipSync(b))
  if(p.endsWith('.webp')&&(b.includes('EXIF')||b.includes('XMP ')))throw Error('metadata '+p)
+ if(p.endsWith('.jpg')&&/Exif\0|http:\/\/ns\.adobe|Photoshop 3\.0|ICC_PROFILE/.test(b.toString('latin1')))throw Error('metadata '+p)
  if(p==='index.html')b=Buffer.from(b.toString().replace('<link rel="modulepreload" href="app/start.js">',[
   '<link rel="modulepreload" href="app/start.js">',
   '<script defer src="app/prime.js"></script>'

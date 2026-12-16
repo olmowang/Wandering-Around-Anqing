@@ -21,6 +21,8 @@ const detectors=[
  ['embedded metadata',/Exif\x00\x00|\x3cx:xmpmeta\b|\bGPS(?:Latitude|Longitude)\b/]
 ]
 const media=/\.(?:webp|png|jpe?g)$/i
+// Link previews need one JPEG. Every other bitmap outside photos/ stays WebP.
+const cover=/^(?:src\/)?assets\/cover\.jpg$/
 const unsafeName=/(^|\/)(?:\.env(?:\.|$)|\.npmrc$|\.netrc$|id_(?:rsa|ed25519)|credentials|secrets?|private|raw|\.openai)(?:\/|\.|$)|\.(?:p12|pfx|pem|key|sqlite|heic|heif|mov|zip|rar|7z|gz|glb|bin|gltf|m4a|mp3|mp4|ogg|wav)$/i
 export function concerns(name,data,output=false){
  const found=new Set()
@@ -33,7 +35,7 @@ export function concerns(name,data,output=false){
   const image=bytes.toString('latin1')
   if(webp&&(image.slice(0,4)!=='RIFF'||image.slice(8,12)!=='WEBP'||bytes.readUInt32LE(4)+8!==bytes.length))found.add('invalid WebP')
   if(/\b(?:EXIF|XMP |iTXt|tEXt|zTXt|eXIf|IPTC)|Photoshop 3\.0|http:\/\/ns\.adobe\.com\/xap|(?:EXIF|XMP )/.test(image))found.add('image metadata')
-  if(!webp&&!/^photos\/[a-z0-9-]+\/[a-z0-9-]+\.(?:png|jpe?g)$/.test(name))found.add('photo outside photo directory')
+  if(!webp&&!cover.test(name)&&!/^photos\/[a-z0-9-]+\/[a-z0-9-]+\.(?:png|jpe?g)$/.test(name))found.add('photo outside photo directory')
  }
  if(name.startsWith('photos/')&&isImage&&bytes.length>300000)found.add('photo exceeds 300 KB')
  let text=''
@@ -85,6 +87,8 @@ function history(scan){
   if(kind==='commit'||kind==='tag'){
    if(kind==='tag')tags++;else commits++
    const s=bytes.toString().replace(/^(author|committer|tagger) Anqing Project Contributors <contributors@anqing\.invalid> /gm,'$1 project ')
+    // Public no-reply address in the trailer that Claude Code adds to a commit.
+    .replace(/^(Co-Authored-By: Claude[\w .]*) <noreply@anthropic\.com>$/gm,'$1')
    scan(kind+' '+oid.slice(0,10),Buffer.from(s))
   }else if(kind==='blob'){
    count++

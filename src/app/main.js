@@ -16,6 +16,7 @@ import {buildMap} from './map.js'
 import {catalogue,compose,composeHome} from './guide.js'
 import {Footway} from './paths.js'
 import {eye,readPose} from './scope.js'
+import {readView,readStep,readTime} from './share.js'
 export async function createScene(canvas,context){
 const local=location.hostname==='127.0.0.1'||location.hostname==='localhost'
 const renderer=new T.WebGLRenderer({canvas,context,antialias:context.getContextAttributes().antialias,powerPreference:'high-performance',preserveDrawingBuffer:false})
@@ -75,11 +76,13 @@ async function init(){
  const site=request.has('place')&&catalogue(sites).find(q=>q.id===request.get('place'))
  const walk=wantsWalk?.find(q=>q.id===request.get('walk'))
  const air=!site&&!walk&&request.get('tour')==='air'
- if(site||walk||air){
+ const shared=!site&&!walk&&!air&&!request.has('map')?readView(request.get('view'),env.screen.w/env.screen.h):null
+ if(site||walk||air||shared){
   const {w,h}=env.screen
-  const s=air?airPose(0,w/h):site?compose(site,w,h):readPose(new Footway(walk).pose(undefined,0,undefined,undefined,w/h))
+  const step=walk&&readStep(request.get('step'))
+  const s=shared||(air?airPose(readTime(request.get('t'))||0,w/h):site?compose(site,w,h):readPose(new Footway(walk).pose(step?.s,step?.side,step?.turn,step?.lift,w/h)))
   if(walk&&!site)s.offset=w<701?-.043:-.024
-  env.initial=s
+  env.initial=s;env.shared=!!shared
   camera.fov=s.fov
   if(s.shift||s.offset)camera.setViewOffset(w,h,-w*(s.shift||0),-h*(s.offset||0),w,h)
   pose(...eye(s),s.x,s.y,s.z)

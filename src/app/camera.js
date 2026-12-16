@@ -53,6 +53,12 @@ export function makeRig(env,scope){
   s.offset=0;s.shift=0
   return s
  }
+ // A shared view keeps its exact eye, including measured street positions.
+ // Only an address that points underground or outside the city is corrected.
+ function adopt(s){
+  const [x,z]=scope.clamp(s.x,s.z),p={...s,x,z},[u,h,v]=eye(p)
+  return h<max(H(u,v)+1.2,env.river.level.value+.9)||scope.test(u,v).distance>470?safe(p):p
+ }
  function lift(s){
   const [u,h,v]=eye(s)
   // A small collision margin is applied during interpolation as well. The
@@ -141,8 +147,9 @@ export function makeRig(env,scope){
   const p=safe({x,z,r,y:Math.max(base+1.1,env.river.level.value+.15),yaw,pitch,fov:46.7,offset:0})
   animate(p,ms,true)
  }
- function walk(path,at=path.at,ms){
-  target=null;walker={path,s:clamp(at,0,path.length),turn:path.heading*deg,lift:path.tilt*deg,side:0,speed:1.65,auto:false}
+ function walk(path,at=path.at,ms,step){
+  target=null;walker={path,s:clamp(at,0,path.length),turn:step?.turn??path.heading*deg,lift:step?.lift??path.tilt*deg,side:0,speed:1.65,auto:false}
+  if(step)walker.side=clamp(step.side,-path.delta,path.edge(walker.s))
   travelHold=0;turnHold=0
   animate(footPose(),ms)
  }
@@ -314,6 +321,7 @@ export function makeRig(env,scope){
   else {goal.offset=0;state.offset=0;goal.shift=0;state.shift=0}
   apply(state)
  }
+ if(env.shared){target=null;state=adopt(state);goal={...state}}
  apply(state)
  return rig
 }

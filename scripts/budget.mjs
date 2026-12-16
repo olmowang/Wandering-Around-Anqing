@@ -18,7 +18,7 @@ export function checkBudget(stats){
 export function verifyOutput(base,manifest){
  const wanted=new Map(manifest.files.map(f=>[f.p,f]))
  assert.equal(wanted.size,manifest.files.length,'发布清单含重复路径')
- for(const p of ['index.html','app/start.js','app/music.css','app/prime.js','credits/index.html','lib/three.js','lib/meshopt.js','data/names.pack.bin','data/structures-osm.geojson.gz']){
+ for(const p of ['index.html','app/start.js','app/music.css','app/prime.js','assets/cover.jpg','credits/index.html','lib/three.js','lib/meshopt.js','data/names.pack.bin','data/structures-osm.geojson.gz']){
   assert(wanted.has(p),'缺少 '+p)
  }
  const seen=new Set()

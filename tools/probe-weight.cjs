@@ -16,7 +16,7 @@ function list(){
  for(let q of bin)wanted.add('data/'+q+'.bin')
  for(let q of image)wanted.add('data/'+q+'.webp')
  for(let p of all){
-  if(/^(index\.html|app\/[^/]+\.(css|js)|lib\/(meshopt|three)\.js|assets\/[^/]+\.(webp|svg)|credits\/[^/]+\.(js|html|css|txt|svg))$/.test(p)&&!p.includes('river-show.webp'))wanted.add(p)
+  if(/^(index\.html|app\/[^/]+\.(css|js)|lib\/(meshopt|three)\.js|assets\/(?:[^/]+\.(?:webp|svg)|cover\.jpg)|credits\/[^/]+\.(js|html|css|txt|svg))$/.test(p)&&!p.includes('river-show.webp'))wanted.add(p)
   if(['data/water-s2.geojson.gz','data/water-model.geojson.gz','data/oldtown.geojson.gz'].includes(p)||/^data\/[^/]+-osm\.geojson\.gz$/.test(p))wanted.add(p)
  }
  for(let p of wanted)if(!all.includes(p))throw Error(p)

@@ -21,4 +21,8 @@ test('privacy scan catches sensitive literals and private metadata without leaki
  rejected('GP'+'SLatitude')
  assert.deepEqual(concerns('app.js',Buffer.from('if(key===cached) return')),[])
  assert.ok(concerns('photos/old-27/entry.jpg',Buffer.alloc(300001)).length)
+ const jpeg=Buffer.from([255,216,255,217])
+ assert.deepEqual(concerns('src/assets/cover.jpg',jpeg),[])
+ assert.ok(concerns('src/assets/other.jpg',jpeg).length)
+ assert.ok(concerns('src/assets/cover.jpg',Buffer.from('Exif\0\0')).length)
 })

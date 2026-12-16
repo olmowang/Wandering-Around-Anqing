@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 
 const root=realpathSync(fileURLToPath(new URL('../dist/',import.meta.url)))
 const port=Number(process.env.PORT||4173)
-const types={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.gz':'application/gzip','.bin':'application/octet-stream'}
+const types={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.gz':'application/gzip','.bin':'application/octet-stream'}
 const server=createServer((req,res)=>{
  const end=(status)=>{res.writeHead(status);res.end()}
  if(!['HEAD','GET'].includes(req.method))return end(405)

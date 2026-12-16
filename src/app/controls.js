@@ -116,6 +116,7 @@ export function bindControls(guide){
   const actions={
    '/':()=>el('searchBtn').click(),'?':()=>el('help').click(),h:guide.home,
    '+':()=>guide.zoom(.739),'=':()=>guide.zoom(.739),'-':()=>guide.zoom(1.352),'_':()=>guide.zoom(1.352),
+   u:()=>guide.bare(!guide.clear),
    f:()=>el('air').click(),m:()=>el('mapBtn').click(),n:()=>el('north').click(),l:()=>el('toggleLabels').click(),
    r:()=>guide.env&&!chartOn()&&guide.setWater(!guide.env.river.high),
    '1':()=>guide.setTime('sun'),'2':()=>guide.setTime('dusk'),'3':()=>guide.setTime('night'),

@@ -26,7 +26,7 @@
  link('data/land-small.webp')
  link('assets/cloud.webp')
  link('assets/currents.webp')
- if(!q.has('place')&&!q.has('walk')&&!q.has('map')&&q.get('tour')!=='air'){
+ if(!q.has('view')&&!q.has('place')&&!q.has('walk')&&!q.has('map')&&q.get('tour')!=='air'){
   warm('data/marks/zhenfeng-2.glb.bin');warm('data/marks/yingjiang-2.glb.bin')
   warm('data/marks/roadbridge-0.glb.bin');warm('data/marks/intake-1.glb.bin');warm('data/marks/riverside-0.glb.bin')
   warm('data/block/21.glb.bin');warm('data/block/10.glb.bin')

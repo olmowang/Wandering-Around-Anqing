@@ -23,6 +23,11 @@ const paths={
  building:'<path d="M3.35 20.8h17.3M5 20V3.3h10V20m0-11h4v11M8.4 7h3m-3 4h3m-3 4h3"/>',
  road:'<path d="M7 3 3.2 21M17 3l3.8 18M12 4v3m0 4v3m0 4v3"/>',
  expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+ share:'<path d="M12 15V2.8M7.6 7 12 2.6 16.4 7"/><path d="M8 10.4H5.2V21h13.6V10.4H16"/>',
+ more:'<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g>',
+ hide:'<path d="M9.6 5.5A10 10 0 0 1 12 5.2c6 0 9.6 6.8 9.6 6.8a17 17 0 0 1-2.9 3.6M6.3 7.2A16.6 16.6 0 0 0 2.4 12S6 18.8 12 18.8a9.5 9.5 0 0 0 4.7-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2M3.5 3.5l17 17"/>',
+ join:'<circle cx="9" cy="7.6" r="3.6"/><path d="M2.3 20.3c0-4 2.8-6.5 6.7-6.5 2 0 3.7.6 4.9 1.8M18 13.5v7m-3.5-3.5h7"/>',
+ copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.2"/><path d="M15.5 8.5V5.7a2.2 2.2 0 0 0-2.2-2.2H5.7a2.2 2.2 0 0 0-2.2 2.2v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/>',
  city:'<path d="m3 8 9-5 9 5-9 5ZM3 8v9l9 5 9-5V8m-9 5v9"/>'
 }
 export const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>'

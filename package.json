@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs && node scripts/check.mjs --dist",
     "check": "node scripts/check.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "sync:prompt": "node scripts/prompt.mjs",
     "preview": "node scripts/serve.mjs",
     "audit:public": "node scripts/audit.mjs --history"
   },

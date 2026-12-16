@@ -8,6 +8,7 @@ import {hydrateBlocks} from './blocks.mjs'
 import {buildGeometry} from './geometry.mjs'
 import {verifyOutput} from './budget.mjs'
 import {credits} from './credits.mjs'
+import {fillPage} from './prompt.mjs'
 
 const root=fileURLToPath(new URL('..',import.meta.url))
 const cache=join(root,'.build'),out=join(root,'dist'),manifest=join(cache,'manifest.json')
@@ -50,6 +51,8 @@ function publishLocal(){
 try{
  for(const name of ['checks','tools','work'])mkdirSync(join(stage,name),{recursive:true})
  cpSync(join(root,'src'),source,{recursive:true})
+ const page=join(source,'index.html')
+ writeFileSync(page,fillPage(readFileSync(page,'utf8')))
  cpSync(join(root,'LICENSE'),join(source,'credits/code.txt'))
  mkdirSync(join(source,'lib'),{recursive:true})
  writeFileSync(join(source,'lib/three.js'),"export * from 'three'\n")

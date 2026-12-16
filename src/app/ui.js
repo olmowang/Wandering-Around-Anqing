@@ -10,6 +10,7 @@ import {makeRig} from './camera.js'
 import {annotations} from './labels.js'
 import {bindControls} from './controls.js'
 import {symbols,icon,escapeText as esc} from './icons.js'
+import {shareLink,copyText,readStep,readFocus,readTime} from './share.js'
 const $=id=>document.getElementById(id)
 const all=q=>[...document.querySelectorAll(q)]
 const hidden=(id,b)=>$(id).hidden=!!b
@@ -29,13 +30,13 @@ export async function setup(env){
  const rig=env?env.rig=makeRig(env,scope):null
  const hits=env?query.selection(env,scope,book):null
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const ui={env,scope,places,paths,book,chart,mode:'scene',selected:null,menu:null,panel:null,names:true,tour:null,
-  visit,walk,tap,home,zoom,freeMotion,playPause,escape,closePanels,setTime,setWater,mapMode,open,road,selectUnit,notice}
+ const ui={env,scope,places,paths,book,chart,mode:'scene',selected:null,menu:null,panel:null,names:true,tour:null,clear:false,
+  visit,walk,tap,home,zoom,freeMotion,playPause,escape,closePanels,setTime,setWater,mapMode,open,bare,road,selectUnit,notice}
  const labels=annotations(ui)
  ui.labels=labels
  if(env&&window.viewer===env)ui.inspectAt=hits.cast
- const root=document.body,result=$('resultList'),search=$('query'),note=$('note'),bar=$('playback'),options=$('options')
- let cache=null,after=0,group='全部',token=0,clock=0,previous=0,activeTour=0,scaleMark='',memory=null,walkingButton=null
+ const root=document.body,result=$('resultList'),search=$('query'),note=$('note'),bar=$('playback')
+ let cache=null,after=0,copied=0,group='全部',token=0,clock=0,previous=0,activeTour=0,scaleMark='',memory=null,walkingButton=null
  const goMode=m=>{ui.mode=m;root.dataset.mode=m}
  const set=(id,action)=>$(id).addEventListener('click',action)
  goMode('scene')
@@ -50,24 +51,23 @@ export async function setup(env){
  function update(){
   expanded('places',ui.panel==='places');expanded('searchBtn',ui.panel==='search')
   expanded('walk',ui.panel==='walk');expanded('help',ui.panel==='manual')
-  expanded('clockBtn',ui.menu==='time');expanded('waterBtn',ui.menu==='water')
-  pressed('mapBtn',ui.mode==='map');pressed('toggleLabels',ui.names)
+  expanded('sceneBtn',ui.menu==='scene');expanded('moreBtn',ui.menu==='more');expanded('joinBtn',ui.panel==='join')
+  pressed('toggleLabels',ui.names)
   $('walk').classList.toggle('active',ui.mode==='walk'||ui.panel==='walk')
   $('places').classList.toggle('active',ui.panel==='places')
   const airborne=!!ui.tour?.air
   $('tour').classList.toggle('active',!!ui.tour&&!airborne)
   $('air').classList.toggle('active',airborne)
   pressed('tour',ui.tour&&!airborne);pressed('air',airborne)
-  $('mapBtn').classList.toggle('active',ui.mode==='map')
   const flat=ui.mode==='map'
   if($('mapBtn').dataset.flat!==String(flat)){
    $('mapBtn').dataset.flat=String(flat)
-   $('mapBtn').innerHTML=svg(flat?'city':'map')+'<span>'+(flat?'三维':'路网')+'</span>'
-   $('mapBtn').title=(flat?'返回三维':'俯视路网')+' M'
+   $('mapBtn').innerHTML=svg(flat?'city':'map')+'<span>'+(flat?'返回三维':'路网')+'</span><kbd>M</kbd>'
   }
   hidden('mapTitle',!flat);hidden('mapScale',!flat)
   hidden('directory',!['places','search','walk'].includes(ui.panel))
-  hidden('manual',ui.panel!=='manual');options.hidden=!ui.menu
+  hidden('manual',ui.panel!=='manual');hidden('join',ui.panel!=='join')
+  hidden('options',ui.menu!=='scene');hidden('more',ui.menu!=='more')
   root.classList.toggle('hasPanel',!!ui.panel)
   root.classList.toggle('hasMenu',!!ui.menu)
   root.classList.toggle('hasNote',!!ui.selected)
@@ -77,12 +77,16 @@ export async function setup(env){
  }
  function closePanels(){
   if(ui.panel||ui.menu){
+   // Return keyboard focus to the control that opened a closing menu.
+   const key=ui.menu==='more'?'moreBtn':'sceneBtn'
+   if(ui.menu&&$(ui.menu==='more'?'more':'options').contains(document.activeElement))$(key).focus({preventScroll:true})
    ui.panel=null;ui.menu=null
    if(document.activeElement===search)search.blur()
    update()
   }
  }
  function open(key){
+  bare(false)
   const was=ui.panel===key
   if(ui.menu||ui.panel)closePanels()
   if(was)return
@@ -91,7 +95,7 @@ export async function setup(env){
   if(rig?.walker){rig.follow(false);syncBar()}
   ui.panel=key
   hidden('status',true)
-  if(key==='manual'){update();return}
+  if(key==='manual'||key==='join'){update();return}
   search.value='';group='全部'
   const isWalk=key==='walk'
   $('drawerTitle').textContent=isWalk?'步行路线':key==='search'?'搜索安庆':'老城地标'
@@ -223,7 +227,20 @@ export async function setup(env){
   }
   return best
  }
+ // Nothing but the picture stays on screen, so a tap must bring it all back.
+ function bare(on){
+  if(ui.clear===on)return
+  if(on){
+   closePanels()
+   if(ui.selected)clearInfo()
+   document.activeElement?.blur()
+  }
+  ui.clear=on;root.classList.toggle('bare',on)
+  if(on)notice('点一下画面或按 Esc 恢复界面',2000)
+  else{clearTimeout(after);hidden('status',true);labels.refresh()}
+ }
  function tap(x,y){
+  if(ui.clear){bare(false);return}
   if(ui.panel||ui.menu){closePanels();return}
   if(ui.tour)endTour()
   const flat=ui.mode==='map',m=flat?chart.hit(x,y):hits.cast(x,y)
@@ -259,6 +276,7 @@ export async function setup(env){
   update()
  }
  function escape(){
+  if(ui.clear){bare(false);return}
   if(ui.menu||ui.panel){closePanels();return}
   if(ui.tour){endTour();clearInfo();return}
   if(ui.selected){clearInfo();return}
@@ -337,14 +355,14 @@ export async function setup(env){
    bar.querySelector('b').style.cursor='pointer'
   }
  }
- function walk(id,s,ms){
+ function walk(id,s,ms,step){
   if(!env)return
   closePanels();endTour();ui.resetHands()
   const path=paths.find(p=>p.id===id)
   if(!path)return
   if(ui.mode==='map')mapMode(false,true)
   clearInfo(true);goMode('walk')
-  rig.walk(path,s??path.at,ms);playPanel(true)
+  rig.walk(path,s??path.at,ms,step);playPanel(true)
  }
  function endWalk(){
   if(!rig?.walker)return
@@ -359,7 +377,7 @@ export async function setup(env){
  }
  function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
  function airAt(t){return airPose(t,env.screen.w/env.screen.h)}
- function launchAir(direct=false){
+ function launchAir(direct=false,at=null){
   if(!env)return
   closePanels()
   const was=ui.tour?.air
@@ -368,8 +386,8 @@ export async function setup(env){
   if(was)return
   if(ui.mode==='map')mapMode(false,true)
   ui.resetHands();goMode('scene')
-  ui.tour={air:true,run:true,time:0,rate:1,period:airDuration}
-  rig.track(airAt(0),!direct)
+  ui.tour={air:true,run:at===null,time:clamp(at??0,0,airDuration),rate:1,period:airDuration}
+  rig.track(airAt(ui.tour.time),!direct)
   playPanel(false)
  }
  function seekAir(value){
@@ -449,7 +467,7 @@ export async function setup(env){
    else if(rig.walker&&e.detail===0)rig.shift(dir*.81)
   }
  })
- async function mapMode(value,skip=false){
+ async function mapMode(value,skip=false,focus=null){
   if((!env&&!value)||value===(ui.mode==='map'))return
   closePanels();endTour();ui.resetHands()
   const item=ui.selected
@@ -461,10 +479,11 @@ export async function setup(env){
    if(rig?.walker){rig.follow(false);bar.hidden=true}
    if(env)env.suspended=true
    goMode('map');update()
-   const p=walkPoint?[walkPoint[0],walkPoint[2],1.27]:!rig||rig.target==='home'?null:[rig.state.x,rig.state.z,clamp(innerHeight/rig.state.r*.59,.32,1.31)]
+   const p=focus||(walkPoint?[walkPoint[0],walkPoint[2],1.27]:!rig||rig.target==='home'?null:[rig.state.x,rig.state.z,clamp(innerHeight/rig.state.r*.59,.32,1.31)])
    try{
     const show=chart.show(p)
-    memory.center=chart.focus;memory.scale=chart.scale;ui.onChart?.()
+    // A map opened from a link has no earlier camera to return to.
+    memory.center=focus?null:chart.focus;memory.scale=chart.scale;ui.onChart?.()
     await show
     if(ui.mode!=='map')return
     if(item?.kind==='place'){chart.select(item);labels.refresh()}
@@ -486,45 +505,44 @@ export async function setup(env){
   if(!env||ui.mode==='map'||!timeNames[key])return
   if(env.light.mode!==key)env.light.set(key,reduced.matches?0:1060)
   all('[data-time]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.time===key)))
-  const b=$('clockBtn');b.innerHTML=svg(key,'<span>'+timeNames[key]+'</span>')+svg('down')
-  b.setAttribute('aria-label',timeNames[key]+'，切换天色')
-  ui.menu=null;update()
+  mood();update()
  }
  function setWater(high){
   if(!env||ui.mode==='map')return
   if(env.river.high!==high)env.river.set(high,reduced.matches?0:1750)
-  const b=$('waterBtn')
-  b.innerHTML=svg(high?'water':'low','<span>'+(high?'丰水期':'枯水期')+'</span>')+svg('down')
-  ui.menu=null;update()
+  all('[data-water]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.water==='high')===high)))
+  mood();update()
+ }
+ function mood(){
+  const time=env.light.mode,label=timeNames[time]+' · '+(env.river.high?'丰水':'枯水')
+  $('sceneBtn').innerHTML=svg(time,'<span>'+label+'</span>')+svg('down')
+  $('sceneBtn').setAttribute('aria-label',label+'，切换天色和江水')
  }
  function menu(type){
-  if(!env)return
-  if(ui.menu===type){closePanels();return}
-  closePanels();ui.menu=type
-  const clock=type==='time',opts=clock?timeNames:{high:'丰水期',low:'枯水期'}
-  const on=clock?env.light.mode:env.river.high?'high':'low'
-  options.classList.toggle('forTime',clock)
-  options.innerHTML=Object.entries(opts).map(([k,v])=>'<button role="menuitemradio" aria-checked="'+(k===on)+'" data-choice="'+k+'">'+svg(k==='high'?'water':k,v)+(k===on?icon('check'):'')+'</button>').join('')+(clock?'':'<footer>按季节模拟水线变化，与实时水位无关。</footer>')
-  options.setAttribute('role','menu');update()
+  const was=ui.menu===type
+  closePanels()
+  if(was)return
+  ui.menu=type;update()
  }
- options.addEventListener('click',e=>{
-  const key=e.target.closest('button')?.dataset.choice
-  if(!key)return
-  if(ui.menu==='water')setWater(key==='high')
-  else setTime(key)
- })
  document.addEventListener('pointerdown',e=>{
-  if(ui.menu&&!e.target.closest('#options,#clockBtn,#waterBtn,canvas'))closePanels()
+  if(ui.menu&&!e.target.closest('#options,#more,#sceneBtn,#moreBtn,canvas'))closePanels()
  })
  set('home',home);set('brand',home)
  set('searchBtn',()=>open('search'));set('places',()=>open('places'));set('help',()=>open('manual'))
+ set('joinBtn',()=>open('join'));set('joinLink',()=>open('join'))
+ set('bareBtn',()=>bare(true));set('shareBtn',()=>{closePanels();shareLink(ui)})
+ set('copyPrompt',async()=>{
+  const label=$('copyPrompt').querySelector('span')
+  label.textContent=await copyText($('joinPrompt').textContent)?'已复制':'请长按模板手动复制'
+  clearTimeout(copied);copied=setTimeout(()=>label.textContent='复制模板',2400)
+ })
  set('tour',launch);set('air',()=>launchAir());set('walk',()=>open('walk'))
- set('mapBtn',()=>env&&mapMode(ui.mode!=='map'))
- set('toggleLabels',()=>{ui.names=!ui.names;chart.names(ui.names);update()})
- set('zoomIn',()=>zoom(.721));set('zoomOut',()=>zoom(1.391))
+ set('mapBtn',()=>env&&mapMode(ui.mode!=='map'));set('mapExit',()=>mapMode(false))
+ set('toggleLabels',()=>{closePanels();ui.names=!ui.names;chart.names(ui.names);update()})
  set('north',()=>{if(rig&&ui.mode!=='map'){closePanels();freeMotion();rig.rotateNorth()}})
- set('waterBtn',()=>menu('water'));set('clockBtn',()=>menu('time'))
+ set('sceneBtn',()=>env&&menu('scene'));set('moreBtn',()=>menu('more'))
  all('[data-time]').forEach(b=>b.onclick=()=>setTime(b.dataset.time))
+ all('[data-water]').forEach(b=>b.onclick=()=>setWater(b.dataset.water==='high'))
  all('[data-close]').forEach(b=>b.onclick=closePanels)
  chart.onDraw=()=>{
   const size=65/chart.scale,exp=10**Math.floor(Math.log10(size)),step=[1,2,5,10].map(n=>exp*n).reduce((a,b)=>abs(a-size)<abs(b-size)?a:b)
@@ -552,6 +570,7 @@ export async function setup(env){
   env.canvas.addEventListener('webglcontextlost',event=>{
    event.preventDefault()
    notice('三维图形暂不可用，已切到路网。可刷新页面恢复三维。',8000)
+   bare(false)
    const failed=env
    if(!failed)return
    failed.suspended=true
@@ -561,13 +580,15 @@ export async function setup(env){
    addEventListener('resize',()=>{chart.resize();labels.refresh()})
   })
   if(flags.get('place')&&byID.has(flags.get('place')))visit(byID.get(flags.get('place')),false,0)
-  else if(flags.has('walk'))walk(flags.get('walk'),undefined,0)
-  else if(flags.has('map'))await mapMode(true)
-  else if(flags.get('tour')==='air')launchAir(true)
+  else if(flags.has('walk')){
+   const step=readStep(flags.get('step'))
+   walk(flags.get('walk'),step?.s,0,step)
+  }else if(flags.has('map'))await mapMode(true,false,readFocus(flags.get('focus'),innerWidth,innerHeight))
+  else if(flags.get('tour')==='air')launchAir(true,readTime(flags.get('t')))
  }else{
   root.classList.add('fallback')
   addEventListener('resize',()=>{chart.resize();labels.refresh()})
-  await mapMode(true)
+  await mapMode(true,false,readFocus(flags.get('focus'),innerWidth,innerHeight))
   if(byID.has(flags.get('place')))visit(byID.get(flags.get('place')),false,0)
   notice('此设备未能启动 WebGL 2，已切换到二维路网。仍可搜索和点选。',7250)
  }
