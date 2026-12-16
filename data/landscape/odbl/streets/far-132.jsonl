@@ -1,0 +1,14 @@
+{"order":143,"osm":"w302012616","name":"泉潭路","kind":"secondary","width":14.9,"lanes":4,"oneWay":0,"elevation":0,"path":[[12499,-1003.4],[12085.5,-1739.4],[11976.2,-1946],[11723.7,-2388.8]]}
+{"order":481,"osm":"w397028540","name":"方兴路","kind":"primary","width":14.9,"lanes":4,"oneWay":1,"elevation":0,"path":[[9693.4,-4562.9],[11140.1,-1970]]}
+{"order":490,"osm":"w397113988","name":"内环南路","kind":"tertiary","width":8.2,"lanes":2,"oneWay":0,"elevation":0,"path":[[11349.2,-1595.4],[11669.2,-1775.7]]}
+{"order":811,"osm":"w631463617","name":"泉潭路","kind":"secondary","width":14.9,"lanes":4,"oneWay":0,"elevation":0,"path":[[10319.9,-4901.9],[11691.1,-2447.7]]}
+{"order":813,"osm":"w631463619","name":"四号路","kind":"unclassified","width":6.5,"lanes":2,"oneWay":0,"elevation":0,"path":[[11482,-1399.5],[11924.7,-1649.4]]}
+{"order":814,"osm":"w631463620","name":"沙琛路","kind":"tertiary","width":14.9,"lanes":4,"oneWay":0,"elevation":0,"path":[[9339.9,-1315.6],[11451,-2498]]}
+{"order":818,"osm":"w631468807","name":"内环南路","kind":"tertiary","width":14.9,"lanes":4,"oneWay":0,"elevation":0,"path":[[11669.2,-1775.7],[11810.5,-1854.1]]}
+{"order":1118,"osm":"w841681023","name":"泉潭路","kind":"secondary","width":14.9,"lanes":4,"oneWay":0,"elevation":1,"path":[[11691.1,-2447.7],[11723.7,-2388.8]],"deck":[10.7,false]}
+{"order":2159,"osm":"w1302043732","name":"","kind":"unclassified","width":6.5,"lanes":2,"oneWay":0,"elevation":0,"path":[[11669.2,-1775.7],[11787.5,-1572.6]]}
+{"order":2160,"osm":"w1302043737","name":"方兴路","kind":"primary","width":14.9,"lanes":4,"oneWay":1,"elevation":0,"path":[[11140.1,-1970],[11431.9,-1447.6]]}
+{"order":2161,"osm":"w1302043738","name":"方兴路","kind":"primary","width":14.9,"lanes":4,"oneWay":1,"elevation":0,"path":[[11449.4,-1457.1],[11157.7,-1978]]}
+{"order":2553,"osm":"w1461847276","name":"方兴路","kind":"primary","width":14.9,"lanes":4,"oneWay":1,"elevation":0,"path":[[11882.7,-689.8],[11449.4,-1457.1]]}
+{"order":2555,"osm":"w1461847278","name":"环城南路","kind":"primary","width":11.5,"lanes":3,"oneWay":1,"elevation":0,"path":[[11616.3,-1118.1],[11967.8,-1311.1]]}
+{"order":2556,"osm":"w1461847279","name":"环城南路","kind":"primary","width":11.5,"lanes":3,"oneWay":1,"elevation":0,"path":[[11957.6,-1328.8],[11606.2,-1136.1]]}

@@ -1,0 +1,10 @@
+{"order":373,"osm":"w384923260","name":"宁安客专线","kind":"rail","width":4,"lanes":1,"oneWay":0,"elevation":0,"path":[[8931,-4234.1],[9993,-4795.9]]}
+{"order":780,"osm":"w621231187","name":"阳光路","kind":"secondary","width":14.9,"lanes":4,"oneWay":0,"elevation":0,"path":[[11070.9,-4880.5],[10765.9,-4708.4]]}
+{"order":1125,"osm":"w841681074","name":"阳光路","kind":"secondary","width":14.9,"lanes":4,"oneWay":0,"elevation":1,"path":[[10765.9,-4708.4],[10696.9,-4669.7]],"deck":[9,false]}
+{"order":1127,"osm":"w841681076","name":"","kind":"secondary","width":11.5,"lanes":3,"oneWay":0,"elevation":1,"path":[[10617.2,-5031.9],[10816.2,-5108]],"deck":[9,false]}
+{"order":1128,"osm":"w841681078","name":"外环北路","kind":"trunk","width":14.9,"lanes":4,"oneWay":1,"elevation":1,"path":[[10795.8,-5499.2],[10910.5,-5286.7]],"deck":[9,false]}
+{"order":1130,"osm":"w841681080","name":"外环北路","kind":"trunk","width":14.9,"lanes":4,"oneWay":1,"elevation":1,"path":[[10931.1,-5297.9],[10816.6,-5510.1]],"deck":[9,false]}
+{"order":1242,"osm":"w949421039","name":"阳光路","kind":"secondary","width":14.9,"lanes":4,"oneWay":0,"elevation":0,"path":[[10696.9,-4669.7],[10211.4,-4394.1],[9887.5,-4215]]}
+{"order":2292,"osm":"w1328545254","name":"宁安客专线","kind":"rail","width":4,"lanes":1,"oneWay":0,"elevation":0,"path":[[8933.2,-4230.1],[9995.1,-4792]]}
+{"order":3014,"osm":"w1506330461","name":"","kind":"tertiary","width":8.2,"lanes":2,"oneWay":0,"elevation":0,"path":[[9700.6,-4566.8],[9667,-4613]]}
+{"order":3015,"osm":"w1506330463","name":"","kind":"tertiary","width":8.2,"lanes":2,"oneWay":0,"elevation":0,"path":[[9661.7,-4627.9],[9654,-4649.8],[9670.8,-4681.4],[9734.2,-4741.5],[9822.9,-4836.3],[9887.3,-4945.9],[9886.3,-4948]]}

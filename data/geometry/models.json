@@ -1,0 +1,47 @@
+{
+  "bank": [
+    "riverside"
+  ],
+  "church": [
+    "church"
+  ],
+  "crossing": [
+    "roadbridge"
+  ],
+  "exchange": [
+    "quanye"
+  ],
+  "harbor": [
+    "pier9",
+    "intake",
+    "greywater"
+  ],
+  "market": [
+    "daopashi",
+    "lanterns"
+  ],
+  "southgate": [
+    "dananmen"
+  ],
+  "stonegate": [
+    "qianpailou"
+  ],
+  "watchtower": [
+    "qiaolou"
+  ],
+  "yingjiang": [
+    "zhenfeng",
+    "yingjiang"
+  ],
+  "yingwang": [
+    "yingwang"
+  ],
+  "zhao": [
+    "zhao"
+  ],
+  "freight": [
+    "freight",
+    "lighter",
+    "bulk"
+  ]
+}

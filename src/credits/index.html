@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f1">
+<title>数据与精度 · 安庆江城漫游</title>
+<meta name="description" content="查看安庆老城精细范围、地标建模依据、建筑高度来源与限制，下载 WGS 84 的道路、水面与用地数据。">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reading.css">
+</head>
+<body id="top">
+<a href="#scope" class="skip">跳到正文</a>
+<header>
+ <div class="wrap line">
+  <a href="../" class="brand"><img src="../assets/seal.svg" alt="" width="29" height="33">安庆<span>江城漫游</span></a>
+  <a class="back" href="../"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2ZM7 3v12m6-10v12"/></svg>返回地图</a>
+ </div>
+</header>
+<main class="wrap">
+ <section id="scope" class="intro">
+  <div>
+   <div class="meta"><i></i>安庆老城　/　2026 年 12 月</div>
+   <h1>数据与精度</h1>
+   <p>老城精细区沿长江北岸展开，西到四方城一带，北沿菱湖南路，东到棋盘山路。红线内按街巷细化，红线外保留城市、江洲和山体的远景。</p>
+   <div class="measure">
+    <div><strong>$size</strong> 平方公里<small>精细范围</small></div>
+    <div><strong>$core</strong> 个<small>老城普通建筑单元</small></div>
+   </div>
+  </div>
+  <figure><img id="locator" alt="安庆老城精细区范围，北向上，标出倒扒狮、大南门、赵朴初故居和振风塔" width="760" height="466" src="oldtown.svg">
+   <figcaption><span><b></b>老城精细区</span><a href="https://www.openstreetmap.org/copyright" lang="en">© OpenStreetMap contributors</a></figcaption>
+  </figure>
+ </section>
+ <nav aria-label="页内目录"><a href="#area">范围</a><a href="#height">建筑</a><a href="#places">地标</a><a href="#rights">来源与许可</a><a href="#download">下载</a></nav>
+ <section id="area" class="chapter">
+  <div class="kicker"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M2.3 6 9 3l6.1 2.6L21.7 3v15L15 21l-6-2.7L2.3 21Zm6.7-3v15.3m6-12.7V21"/></svg></div>
+  <div class="prose">
+   <h2>范围怎么定</h2>
+   <p>精细区东西跨度约 3.08 公里，南北约 1.71 公里。西侧沿四方城、玉虹街、新义街一带走，西北经德宽路接集贤南路与菱湖南路交会处。四方城街的名称和范围在底图上不完整，西界取邻近路段及连接线。红线仅表示制作范围。</p>
+   <p>数据统一到 WGS 84，局部几何和距离用 UTM 50N 计算。国内偏移坐标先换算再比对。精细区外接矩形为东经 117.02919° 至 117.06125°、北纬 30.50235° 至 30.51777°。</p>
+   <h3>站在江堤上能看见什么</h3>
+   <p>长江、湖泊、铁路、道路与主要绿地依开放地图绘制。七里湖等水面参照多期卫星影像补足。老城近岸按堤顶、走廊、坡道、台阶和低滩重建，外围用约 30 米的地表高程数据平滑简化。高差不适合工程测量。</p>
+   <p>西段堤顶在部分石栏处向江心伸出半圆露台，台面与步道连通。弧墙、压顶和腰线参照夜间与白天实拍，露台间距、开口宽度和数量为估算。<a href="../?walk=west">沿堤步行</a>时可点选近处的露台。</p>
+   <p>丰水与枯水相差约 6.95 米，参考<a href="https://sygc.com.cn/sygcen/article/pdf/20230723#page=3">水运工程期刊表 3</a>中 2010—2021 年 7 月和 1 月最低水位的多年均值之差。水线与老水塔的相对位置用实拍校正。两档均为示意，丰水档也不代表洪峰。湖面独立处理。</p>
+   <div class="links"><a href="../?place=bankgate&amp;water=low">枯水时的堤门</a><a href="../?place=greywater&amp;water=high">丰水时的老水塔</a></div>
+  </div>
+ </section>
+ <section id="height" class="chapter">
+  <div class="kicker"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M2 21h20M4 21V8h6v13m0 0V3h9v18m-6-14h3m-3 4h3m-3 4h3"/></svg></div>
+  <div class="prose">
+   <h2>楼有多高</h2>
+   <p>全场景共 $total 个普通建筑单元。老城的 $core 个单元中，$estimated 个由人工判读、规则调整、两源匹配或层数折算得到，约占 $ratio%。其余主要来自算法预测和栅格采样。点选楼房即可查看高度和轮廓各自的来源。</p>
+   <p class="sub">下表按建筑单元计数，同一院落可能有多个单元。统计沿用地图的普通建筑索引，含造币厂旧办公楼和墨子巷老邮局，不重复计入附加的立面和屋顶。独立地标模型另列。</p>
+   <h3>高度来源</h3>
+   $height
+   <p class="sub">表中占比以各列合计为分母，四舍五入至小数点后两位。“逐项复核”表示有对应的修订记录，部分成组住宅共用判断依据。“两源匹配”由程序对照另一套轮廓的预测高度和 CNBH 栅格。“按规则调整”指根据面积、类型和高度阈值修正异常值。各类估算均未实地测高。</p>
+   <details><summary>查看建筑轮廓来源</summary>$outline<p class="sub">按进入模型的基础轮廓归类，部分边界经分割、纠偏或合并。GBA 收录的 OSM 轮廓与直接从 OSM 取得的轮廓分列。</p></details>
+   <details><summary>五个样区的卫星影像比对</summary>
+    <p>在最初的主城调查中，五处样区边长依次为 328、328、404、360 和 376 米，各选 12 处可辨认屋顶的中心点。将至少 18 平方米的候选轮廓与影像对齐，记录每个点到最近轮廓的水平距离。样点落在面内记作 0 米。</p>
+    <p>在 60 个样点中，GlobalBuildingAtlas 有 39 个落入轮廓，46 个在 5 米内。选用它作为主要补充来源，优先保留清晰的 OSM 单体，结合 CBMF、CMAB 去重和人工修绘。东亚轮廓、CBMF 和 Overture 有共用的上游数据。</p>
+    <p class="sub slideTip">左右滑动查看各街区的数字。</p><div class="scroll" tabindex="0" role="region" aria-label="建筑样点对照表，可横向滚动"><table class="samples"><thead><tr><th scope="col">轮廓来源</th><th scope="col">落入</th><th scope="col">≤5 m</th><th scope="col">距离中位数 (m)</th><th scope="col">倒扒狮</th><th scope="col">迎江寺</th><th scope="col">菱湖</th><th scope="col">人民路以北近公路桥</th><th scope="col">独秀大道西侧</th></tr></thead><tbody><tr><th scope="row">GlobalBuildingAtlas</th><td>39</td><td>46</td><td>0.0</td><td>9</td><td>8</td><td>11</td><td>2</td><td>9</td></tr><tr><th scope="row">CMAB</th><td>11</td><td>31</td><td>4.8</td><td>4</td><td>2</td><td>4</td><td>1</td><td>0</td></tr><tr><th scope="row">Overture</th><td>13</td><td>23</td><td>6.8</td><td>6</td><td>4</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">东亚轮廓</th><td>11</td><td>24</td><td>6.8</td><td>6</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">CBMF</th><td>11</td><td>24</td><td>6.8</td><td>6</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">GBA 开放子集</th><td>6</td><td>7</td><td>—</td><td>0</td><td>6</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">OSM</th><td>3</td><td>3</td><td>—</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+    <p class="sub">前两列数字为 60 点合计，5 米内包含直接落入。距离中位数按 60 个点计算。若样区没有可比轮廓，记为“—”。各街区栏为直接落入的点数，每栏最多 12 个。CNBH 的 10 米栅格有 54 点可取高度，不参与平面轮廓比较。</p>
+    <p class="sub">这些点是人工选取的样本。屋顶与地面视差、影像年份、建筑漏检与相邻楼误配都会改变结果，不能据此推断整座城市的覆盖率、定位误差或高度精度。</p>
+   </details>
+   <details><summary>街道、普通建筑和模型误差</summary>
+    <p>低层民居、传统院落、近代街坊、多层与高层住宅、商业办公和大跨度厂房分别处理屋面和立面。楼梯间、女儿墙、门窗、店招和配色多按同街区同类建筑推定。道路采用 OSM 中线，车道、人行道、斑马线、绿化、车辆和路灯含估计，画面不反映实时交通。</p>
+    <p>精细区检查剔除了与水面、指定运动场和广场冲突的楼面。部分楼角与按路宽估算的道路边缘有小面积重叠。个别屋顶有遮挡，新的小区、厂区和未辨认楼宇可能仍有遗漏或误判。</p>
+   </details>
+  </div>
+ </section>
+ <section id="places" class="chapter">
+  <div class="kicker"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M12 22c2-2.2 7.5-8.1 7.5-12.6a7.5 7.5 0 0 0-15 0C4.5 13.9 10 19.8 12 22Zm2.6-12.6a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0Z"/></svg></div>
+  <div class="prose">
+   <h2>地标如何还原</h2>
+   <p>以下 19 处实景按照片分别制作，另有一处旧址只标范围。塔与寺、牌坊与街巷、城楼与堤门各有自己的观察角度。点名称可以回到三维地图。</p>
+   <p class="sub">有些建筑缺少独立航拍或五个不同的实拍角度。下列各项注明了实际采用的照片、视频和俯视资料。参考照片只用来核对形状、比例和颜色。场景综合了不同年份的资料。</p>
+   <div class="links"><a href="../?tour=air">空中巡航 · 4 分钟</a><a href="../?walk=dao">在倒扒狮走一段</a></div>
+   <details><summary>巡航沿线的街景细节与估算</summary>
+    <p>镜头从沿江路出发，经龙山路、北正街与人民路，回到振风塔。沿途建筑列在普通建筑中，可点选查询，不额外设站。四中、高琦小学老校区和外国语学校西校区参照校舍照片与不同时期的俯视影像，内院、操场线及部分层数为估算。</p>
+    <p>北极星门头参照旧照，位置按龙山路南口图点估定，不代表目前营业。人民路与龙山路交口的交通银行、北正街沿街楼和电信球冠参照街景与屋顶轮廓。天线不计入楼高。新百、金华联和周边楼群的层高、后侧和屋顶细部有推测，人民路 422 号一带的店铺沿革仍待核对。</p>
+    <p>倒扒狮西口台阶约升高 1.3 米，步行线随后向东约下降 3.7 米。坡向参考照片和经平滑的高程数据，局部坡度、台阶级数均未实测。</p>
+   </details>
+   <ul class="places"><li id="note-zhenfeng"><a href="../?place=zhenfeng" aria-label="在地图中查看振风塔"><img alt="" src="../assets/zhenfeng.webp" width="76" height="62" loading="lazy"><div><h3>振风塔</h3><div class="photo">航拍和塔下仰视</div></div></a><p>按净高 60.86 米校准七层八角塔。各层收分、出檐、平座和塔刹分别制作，栏板和铃饰从简。</p></li>
+   <li id="note-yingjiang"><a href="../?place=yingjiang" aria-label="在地图中查看迎江寺"><img alt="" src="../assets/yingjiang.webp" width="76" height="62" loading="lazy"><div><h3>迎江寺</h3><div class="photo">俯拍、院内实拍和山门视频</div></div></a><p>天王殿高 10.4 米、大雄宝殿高 17.72 米、毗卢殿脊高 17.7 米，按文献分别校对比例。用两张航拍定位长廊，台基高差、东侧雨篷与北院屋面为估算。</p></li>
+   <li id="note-daopashi"><a href="../?place=daopashi" aria-label="在地图中查看倒扒狮牌坊"><img alt="" src="../assets/daopashi.webp" width="76" height="62" loading="lazy"><div><h3>倒扒狮牌坊</h3><div class="photo">街口正面、侧面和斜俯照</div></div></a><p>按现存仿建牌坊建模。柱心距约 4.2 米，通高约 6.5 米，均按照片估读。</p></li>
+   <li id="note-lanterns"><a href="../?place=lanterns" aria-label="在地图中查看倒扒狮步行街"><img alt="" src="../assets/lanterns.webp" width="76" height="62" loading="lazy"><div><h3>倒扒狮步行街</h3><div class="photo">街面照、屋顶俯拍和步行视频</div></div></a><p>可步行路线约 226 米。沿街屋脊按俯视影像分隔。西段六栋铺面按实拍重绘，门牌顺序、井盖及节庆灯阵位置均为估计。店招只示意业态。</p></li>
+   <li id="note-quanye"><a href="../?place=quanye" aria-label="在地图中查看劝业场旧址"><img alt="" src="../assets/quanye.webp" width="76" height="62" loading="lazy"><div><h3>劝业场旧址</h3><div class="photo">正侧面实拍、街拍视频和卫星俯视</div></div></a><p>砖木三层，外框约 38 × 23 米。正面拱窗和转角按照片调整，天井、钟墙高度和背面有推算。</p></li>
+   <li id="note-qianpailou"><a href="../?place=qianpailou" aria-label="在地图中查看钱牌楼石牌坊"><img alt="" src="../assets/qianpailou.webp" width="76" height="62" loading="lazy"><div><h3>钱牌楼石牌坊</h3><div class="photo">正背面、仰视和街口俯视</div></div></a><p>取石牌坊外宽约 7 米。资料所记高度 4.43 米的量取范围不明，含脊饰的总高按照片估算。</p></li>
+   <li id="note-church"><a href="../?place=church" aria-label="在地图中查看圣救主座堂"><img alt="" src="../assets/church.webp" width="76" height="62" loading="lazy"><div><h3>圣救主座堂</h3><div class="photo">修复后的屋顶高位照、街巷和院内实拍</div></div></a><p>按堂长约 42.6 米、钟楼高约 23 米校准。两张视频辅助帧的原帖标注含 AI 内容，仅用来比对已知结构。附房和院墙资料较少。</p></li>
+   <li id="note-zhao"><a href="../?place=zhao" aria-label="在地图中查看赵朴初故居"><img alt="" src="../assets/zhao.webp" width="76" height="62" loading="lazy"><div><h3>赵朴初故居</h3><div class="photo">航拍、门面和院内实拍</div></div></a><p>世太史第旧院与东侧改造展厅分开制作。新展楼参考馆方 2025 年资料，花园和廊庑位置为估算。</p></li>
+   <li id="note-yingwang"><a href="../?place=yingwang" aria-label="在地图中查看太平天国英王府"><img alt="" src="../assets/yingwang.webp" width="76" height="62" loading="lazy"><div><h3>太平天国英王府</h3><div class="photo">门口和侧墙实拍、院内视频与两期卫星俯视</div></div></a><p>门罩约宽 4 米。东侧两面木构山墙与北面的低素墙按照片重排。厅廊进深、后院木楼属于哪一进和西邻楼的退距均有推测。</p></li>
+   <li id="note-qiaolou"><a href="../?place=qiaolou" aria-label="在地图中查看谯楼"><img alt="" src="../assets/qiaolou.webp" width="76" height="62" loading="lazy"><div><h3>谯楼</h3><div class="photo">正背面、局部照片和卫星俯视</div></div></a><p>五开间楼阁约 14.9 × 10.7 米。基座取现状可辨的约 34 米，旧资料中的 54 米所指范围待核。</p></li>
+   <li id="note-post"><a href="../?place=post" aria-label="在地图中查看墨子巷老邮局"><img alt="" src="../assets/post.webp" width="76" height="62" loading="lazy"><div><h3>墨子巷老邮局</h3><div class="photo">六张临街照片与两期卫星俯视</div></div></a><p>中国邮政、人民网安徽频道记载三层、高约 20 米。依据 2025 年实拍还原六根方柱、花饰与檐线。以卫星影像替代航拍，侧后窗列与天井边界为估算。</p></li>
+   <li id="note-mint"><a href="../?place=mint" aria-label="在地图中查看造币厂旧办公楼"><img alt="" src="../assets/mint.webp" width="76" height="62" loading="lazy"><div><h3>造币厂旧办公楼</h3><div class="photo">高位照、平移过程照片和卫星俯视</div></div></a><p>2022 年迁至南侧，按 219.84 平方米的面积资料校形。两层加阁楼，约高 12.5 米。位置可能相差数米。</p></li>
+   <li id="note-dananmen"><a href="../?place=dananmen" aria-label="在地图中查看大南门"><img alt="" src="../assets/dananmen.webp" width="76" height="62" loading="lazy"><div><h3>大南门</h3><div class="photo">开街实拍、游客照片和高位视频</div></div></a><p>表现近年复建的城楼，估计城台面宽约 26 米，门洞宽约 6 米。未取得竣工总平面图。</p></li>
+   <li id="note-bankgate"><a href="../?place=bankgate" aria-label="在地图中查看大南门江堤"><img alt="" src="../assets/bankgate.webp" width="76" height="62" loading="lazy"><div><h3>大南门江堤</h3><div class="photo">堤下正面、侧面和高位影像</div></div></a><p>堤顶门楼、通道和石栏按江岸走向布置。步道转折、两种栏杆的交界、立柱与坡道高差按照片推算。</p></li>
+   <li id="note-greywater"><a href="../?place=greywater" aria-label="在地图中查看大南门老水塔"><img alt="" src="../assets/greywater.webp" width="76" height="62" loading="lazy"><div><h3>大南门老水塔</h3><div class="photo">丰枯水实拍、江边侧面照和卫星俯视</div></div></a><p>按约 2020—2022 年的灰塔复原，直径估计约 6.4 米。低水露出台座与石滩，水下基础未知。</p></li>
+   <li id="note-pier9"><a href="../?place=pier9" aria-label="在地图中查看九号码头"><img alt="" src="../assets/pier9.webp" width="76" height="62" loading="lazy"><div><h3>九号码头</h3><div class="photo">门楼与下坡实拍、渡船视频和卫星俯视</div></div></a><p>估计面宽约 22 米，门洞净宽约 6 米。浮桥参考开放地图，船型参考安庆至东至航线实拍，停靠位置、随水位的移动和灯光均为示意。</p></li>
+   <li id="note-riverside"><a href="../?place=riverside" aria-label="在地图中查看江滩公园"><img alt="" src="../assets/riverside.webp" width="76" height="62" loading="lazy"><div><h3>江滩公园</h3><div class="photo">沿江照片、高位视频和俯视影像</div></div></a><p>棋盘山路西侧圆场直径估计约 29 米。能辨认圆场的高位机位有限，草坡、树带、石栏和走廊位置部分估算。</p></li>
+   <li id="note-intake"><a href="../?place=intake" aria-label="在地图中查看沿江东路旧取水塔"><img alt="" src="../assets/intake.webp" width="76" height="62" loading="lazy"><div><h3>沿江东路旧取水塔</h3><div class="photo">岸边照、高位画面和多期卫星俯视</div></div></a><p>白色大筒有两排窗，上部直径约 22 米。采用安装环形屏幕前的样式，背面窗带和连桥有简化。</p></li>
+   <li id="note-roadbridge"><a href="../?place=roadbridge" aria-label="在地图中查看安庆长江大桥"><img alt="" src="../assets/roadbridge.webp" width="76" height="62" loading="lazy"><div><h3>安庆长江大桥</h3><div class="photo">航拍、河岸照片和桥梁论文</div></div></a><p>外围远景单独建模。主跨 510 米，塔高约 181.5 米。桥面标高为估算，拉索按远观效果加粗。</p></li>
+   <li id="note-kangji"><a href="../?place=kangji" aria-label="在地图中查看康济门一带"><img alt="" src="../assets/kangji.webp" width="76" height="62" loading="lazy"><div><h3>康济门一带</h3><div class="photo">只标大致地名范围</div></div></a><p>依小南门地名与文史资料定位。现存遗迹和基址的证据不足，未绘制旧城门及炮台。</p></li></ul>
+   <details><summary>外围地标和仍待核实的部分</summary>
+   <p>大观亭旧址、菱湖片区、开发区、机场、安庆站和东部新城位于精细区外。有些只保留原有城市轮廓，未逐栋复原或开放近距离观察。大观亭可查到<a href="https://www.aqbwg.cn/detail?id=226">旧址与考古资料</a>和<a href="https://m.thepaper.cn/newsDetail_forward_34226821">街区开放报道</a>，未据此补画一座完整复建的亭楼。</p>
+   <p><a href="https://www.amap.com/place/B0FFFDTBMG">皖江广场</a>位于湖心中路的菱湖风景区。<a href="https://www.openstreetmap.org/node/4527461703">西门汽车轮渡码头</a>在本图西界外，与<a href="https://aqdzb.aqnews.com.cn/epaper/read.do?eid=135587&amp;idate=1_2023-02-21_A02&amp;iid=11027&amp;m=i&amp;sid=629306">九号码头分列</a>。更早的客渡泊点尚未定位。<a href="https://www.jiemian.com/article/6250094.html">小南门</a>仅能定位在沿江中路七号码头附近，图中地名点未作遗址坐标使用。</p>
+   <p>东部天际线可参考<a href="https://cg.aceg.com.cn/xjcg/002002/20260608/1f2f4509-3dca-4bb7-b932-9901bf2f956e.html">安庆中心塔楼</a>，工程资料列 201.7 米、45 层，已有<a href="https://www.sohu.com/a/1032602963_120258882">主体封顶报道</a>，整体竣工待核。<a href="https://www.cscec1b.net/xwzx29/mtjj29/201612/2813404.html">新城吾悦广场高楼</a>见约 168 米的报道，<a href="https://aqdzb.aqnews.com.cn/epaper/xml/aqrb/20190625/RB2019062508.pdf#page=1">绿地紫峰大厦</a>见 162 米、36 层的项目介绍。各来源口径不同，难以据此排列全市已建成楼宇的准确名次。这些建筑均在精细区以外，未根据报道单独重建。</p>
+   <p>老城内少数塔楼的名称、用途和现状仍缺可核资料。文物屋顶背面、室内及商铺陈设没有逐件复原，夜景和水面反光也随渲染条件变化。地图仅供非商业文化展示。</p>
+   </details>
+  </div>
+ </section>
+ <section id="rights" class="chapter">
+  <div class="kicker"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M12 6C9 4 6 3.4 2 4.3V19c4-.8 7-.3 10 1.5C15 18.7 18 18.2 22 19V4.3C18 3.4 15 4 12 6v14.5"/></svg></div>
+  <div class="prose">
+   <h2>数据来源与许可</h2>
+   <p>本地图用于非商业展示。各数据集保留各自的许可，使用含 GlobalBuildingAtlas 高度或模型的成果时请留意非商业限制。公开包不含核对用的实拍和第三方卫星底图。</p>
+   <p>原创程序采用 <a href="code.txt">MIT 许可</a>。由项目独立创作且未受其他来源条款限制的手绘几何和纹理，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可提供，请署名“安庆江城漫游贡献者”，并注明修改。下方所列的外部数据及其衍生成果各有许可。</p>
+   <dl class="sources">
+    <dt>OpenStreetMap</dt>
+    <dd><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>。底图取自 <a href="https://download.openstreetmap.fr/extracts/asia/china/">OSM France</a> 的<a href="https://download.openstreetmap.fr/extracts/asia/china/anhui.osm.pbf">安徽 PBF</a>。本站使用 2026 年 12 月 15 日快照（序号 7415496），原站会更新。道路、铁路、行政边界、建筑、绿地、码头和水域经裁切、选取、简化和模型化。派生图层可在下方下载。</dd>
+    <dt>GlobalBuildingAtlas</dt>
+    <dd>Zhu, X. X., Chen, S., Zhang, F., Shi, Y. &amp; Wang, Y. (2025). <a href="https://doi.org/10.5194/essd-17-6647-2025" lang="en">GlobalBuildingAtlas: an open global and complete dataset of building polygons, heights and LoD1 3D models</a>. Earth System Science Data, 17, 6647–6668. 使用 <a href="https://doi.org/10.14459/2025mp1782307">GBA.LoD1</a> 的<a href="https://source.coop/tge-labs/globalbuildingatlas-lod1">分区镜像</a>，做了裁切、校准、简化和网格化。依<a href="https://github.com/zhu-xlab/GlobalBuildingAtlas#license-notice">官方说明</a>，数据为 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。<a href="https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon">GBA.ODbLPolygon</a>  是按 ODbL 1.0 分发的轮廓子集，上游包括 OSM 和 <a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft Global ML Building Footprints</a>。本地记录标为 go 的轮廓归在这个子集内，无法逐栋确认更早的来源。建筑高度和三维数据另受非商业条款约束。</dd>
+    <dt>建筑属性与高度</dt>
+    <dd>下列数据经区域裁切、坐标转换、筛选、采样或局部纠偏。除另有说明，各原始记录标注 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。
+     <ul>
+      <li>Yue Zheng、Xucai Zhang、Geng Liu、Yangzi Che、Youli Zeng、Yan Yi、Caigang Zhuang、Xiaoping Liu，<a href="https://zenodo.org/records/18595960">CBMF v2</a>。建筑轮廓、用途与高度。高度上游为 Yangzi Che 等的 <a href="https://doi.org/10.5281/zenodo.11397014">3D-GloBFP</a>。</li>
+      <li>Yecheng Zhang、Huimin Zhao、Ying Long，<a href="https://data.mendeley.com/datasets/b4t2wxhn2y/5">CMAB v5</a>。建筑属性和高度。所用<a href="https://doi.org/10.6084/m9.figshare.27992417.v2">处理版 v2</a> 由原记录链接，该版本的 <a href="https://api.datacite.org/dois/10.6084/m9.figshare.27992417.v2">DataCite DOI 登记</a>列明 CC BY 4.0。</li>
+      <li>Wanben Wu，<a href="https://zenodo.org/records/7064268">CNBH-10 m</a>。取 2020 年 10 米栅格补充高度，每个格网可能覆盖多幢建筑。</li>
+     </ul>
+    </dd>
+    <dt>地形和地表</dt>
+    <dd><a href="https://doi.org/10.5270/ESA-c5d3d65">Copernicus DEM GLO-30</a> 由 <a href="https://registry.opendata.aws/copernicus-dem/">AWS 开放数据</a>取得。地表模型含建筑和植被，已平滑、重采样、修整岸线并局部调整高差。<a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf">产品许可</a>
+     <p class="legal" lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+     <p class="legal" lang="en">The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30</p>
+     <p><a href="https://registry.opendata.aws/sentinel-2/">Sentinel-2 L2A</a> 用于辨认水面和地表分色。取自 2026 年 5、7、9、10 和 12 月的多期数据。<a href="https://ewds.climate.copernicus.eu/licences/ec-sentinel">Sentinel 数据条款</a></p>
+     <p class="legal" lang="en">Contains modified Copernicus Sentinel data 2026</p>
+    </dd>
+    <dt>影像核验和备选数据</dt>
+    <dd>Esri World Imagery 及 Wayback 的不同时相用于目视套合与检查，影像由 Esri、Maxar、Earthstar Geographics 和 GIS 社区等提供。Qian Shi 等的<a href="https://zenodo.org/records/8174931">东亚建筑轮廓 CLSM</a>（CC BY 4.0）及 <a href="https://docs.overturemaps.org/attribution/">Overture Maps Buildings</a> 用于候选轮廓比较，没有作为独立图层叠加。</dd>
+    <dt>渲染和压缩</dt>
+    <dd>网站在浏览器本地读取静态分块。<a href="three.txt">Three.js · MIT</a>，© 2010–2026 three.js authors。<a href="meshopt.txt">meshoptimizer · MIT</a>，© 2016–2026 Arseny Kapoulkine。图形设备不支持 WebGL 2 时会打开道路图。</dd>
+   </dl>
+  </div>
+ </section>
+ <section id="download" class="chapter">
+  <div class="kicker"><svg viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M2 7.6 12 3l10 4.6-10 4.7Zm0 4.7 10 4.6 10-4.6M2 17l10 4.6L22 17"/></svg></div>
+  <div class="prose">
+   <h2>开放图层下载</h2>
+   <p>经处理的地理要素以 GeoJSON 提供，文件用 gzip 压缩。坐标顺序为经度、纬度，基准 WGS 84。各文件分别标明数据库和上游数据的条款。使用 OSM 制作的派生数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。</p>
+   <ul class="downloads">$links</ul>
+   <p class="sub">同一地图对象裁切成多段时可能保留同一 ID。建筑文件含来自 OSM 和 GBA 开放子集的轮廓及高度来源标记，不含非商业高度数值。影像补充水面依据 Sentinel-2 影像提取，以 OSM 湿地筛选部分范围，并扣除已有水域。显示水面的 geometry_source 字段区分 OSM、S2 和两者合并的面，原始编号保存在 source_ids。上游影像适用前述 Sentinel 条款。数据仅对应本场景。</p>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a href="../">回到安庆江城漫游</a><a href="#top">回到顶部</a></footer>
+</body>
+</html>

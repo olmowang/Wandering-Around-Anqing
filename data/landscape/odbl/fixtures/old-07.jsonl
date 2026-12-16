@@ -1,0 +1,12 @@
+{"type":"cross","n":37,"x":-900.43,"z":1817.22,"angle":-1.39519,"width":8.2,"road":8,"mark":2,"active":true}
+{"type":"cross","n":38,"x":-902.88,"z":1831,"angle":1.74641,"width":8.2,"road":8,"mark":0,"active":true}
+{"type":"cross","n":41,"x":-909.54,"z":1823.8,"angle":-3.10352,"width":6.5,"road":802,"mark":1,"active":true}
+{"type":"cross","n":42,"x":-910.05,"z":1871.41,"angle":-1.39519,"width":8.2,"road":8,"mark":2,"active":true}
+{"type":"cross","n":43,"x":-904.79,"z":1889.01,"angle":1.72757,"width":8.2,"road":640,"mark":2,"active":true}
+{"type":"signals","n":4,"x":-905.18,"z":1813.65,"angle":-1.39519,"width":8.2,"road":8}
+{"type":"signals","n":6,"x":-914.8,"z":1867.85,"angle":-1.39519,"width":8.2,"road":8}
+{"type":"lights","n":5,"x":-913.65,"z":1862.07,"angle":1.7464,"side":-1,"style":0}
+{"type":"lights","n":6,"x":-920.86,"z":1902.69,"angle":1.7464,"side":-1,"style":0}
+{"type":"lights","n":479,"x":-1253.5,"z":1653.98,"angle":-1.4689,"side":-1,"style":0}
+{"type":"lights","n":1001,"x":-912.38,"z":1970.16,"angle":-1.414,"side":-1,"style":0}
+{"type":"lights","n":1002,"x":-905.94,"z":1929.42,"angle":-1.414,"side":-1,"style":0}

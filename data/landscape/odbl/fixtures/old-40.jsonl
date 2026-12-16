@@ -1,0 +1,15 @@
+{"type":"cross","n":421,"x":-2721.23,"z":2861.45,"angle":-1.25114,"width":8.2,"road":194,"mark":2,"active":true}
+{"type":"cross","n":422,"x":-2701.63,"z":2875.4,"angle":0.29531,"width":7.81,"road":398,"mark":2,"active":true}
+{"type":"cross","n":423,"x":-2706.92,"z":2865.79,"angle":-1.27533,"width":8.2,"road":544,"mark":0,"active":true}
+{"type":"cross","n":424,"x":-2703.91,"z":2882.88,"angle":0.27196,"width":7.81,"road":550,"mark":0,"active":true}
+{"type":"cross","n":425,"x":-2731.12,"z":2866.33,"angle":-2.80788,"width":8.2,"road":554,"mark":0,"active":true}
+{"type":"cross","n":426,"x":-2731.46,"z":2874.99,"angle":-2.86934,"width":8.2,"road":762,"mark":2,"active":true}
+{"type":"signals","n":58,"x":-2725.42,"z":2857.24,"angle":-1.25114,"width":8.2,"road":194}
+{"type":"lights","n":312,"x":-2702.87,"z":2822.47,"angle":1.8905,"side":1,"style":0}
+{"type":"lights","n":439,"x":-3030.71,"z":2707.9,"angle":0.8309,"side":-1,"style":1}
+{"type":"lights","n":440,"x":-3011.72,"z":2733.95,"angle":1.5282,"side":-1,"style":1}
+{"type":"lights","n":441,"x":-3015.43,"z":2709.69,"angle":0.8309,"side":1,"style":1}
+{"type":"lights","n":442,"x":-3001.16,"z":2745.14,"angle":1.5282,"side":1,"style":1}
+{"type":"lights","n":691,"x":-2904.16,"z":2727.3,"angle":2.1145,"side":-1,"style":0}
+{"type":"lights","n":692,"x":-2930.47,"z":2770.81,"angle":2.1145,"side":-1,"style":0}
+{"type":"lights","n":735,"x":-2708.18,"z":2852.12,"angle":-1.2753,"side":1,"style":0}

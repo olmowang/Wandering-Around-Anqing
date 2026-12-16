@@ -1,0 +1,24 @@
+{
+  "name": "wandering-around-anqing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "安庆江城漫游 · 可按街区协作的纯静态三维老城",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/check.mjs --dist",
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "preview": "node scripts/serve.mjs",
+    "audit:public": "node scripts/audit.mjs --history"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "three": "0.187.0"
+  }
+}

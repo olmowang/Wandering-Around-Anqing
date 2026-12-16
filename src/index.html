@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7ede9">
+<meta name="description" content="在安庆老城的三维地图里，沿江堤看振风塔，转入倒扒狮街，走过城里的老街和渡口。切换晴天、黄昏、夜景与江水丰枯。">
+<title>安庆 · 江城漫游</title>
+<link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app/skin.css">
+<link rel="stylesheet" href="app/music.css">
+<link rel="modulepreload" href="app/start.js">
+</head>
+<body>
+<main id="stage" aria-label="安庆老城三维漫游">
+ <canvas id="city" tabindex="0" aria-label="三维城市场景，拖动旋转，右键平移，滚轮缩放。按问号查看操作。"></canvas>
+ <canvas id="chart" tabindex="0" hidden aria-label="俯视路网，拖动平移，滚轮缩放。点击建筑可查高度。"></canvas>
+ <div id="labels" aria-label="地标注记"></div>
+ <header id="topline">
+  <div class="placard glass" data-avoid>
+   <button id="brand" aria-label="安庆，返回初始视角" title="返回初始视角 H">
+    <img alt="" src="assets/seal.svg" width="35" height="40">
+    <span class="wordmark"><b>安庆</b><small>ANQING</small></span>
+   </button>
+   <span class="vline"></span>
+   <button class="searchOpen" id="searchBtn" title="搜索地标或街道 /" aria-label="搜索地标或街道" aria-expanded="false" aria-controls="directory">
+    <i data-icon="search"></i><span>搜索地标、街道</span><kbd>/</kbd>
+   </button>
+  </div>
+  <div id="environment" data-avoid>
+   <div id="sunGroup" class="glass" role="group" aria-label="天色">
+    <button data-time="sun" aria-pressed="true" title="晴天 1"><i data-icon="sun"></i>晴天</button>
+    <button data-time="dusk" aria-pressed="false" title="黄昏 2"><i data-icon="dusk"></i>黄昏</button>
+    <button data-time="night" aria-pressed="false" title="夜景 3"><i data-icon="night"></i>夜景</button>
+   </div>
+   <button id="clockBtn" aria-label="切换天色" class="glass menuButton" aria-expanded="false" aria-controls="options"><i data-icon="sun"></i><span>晴天</span><i data-icon="down"></i></button>
+   <button id="waterBtn" class="glass menuButton" title="切换江水丰枯 R" aria-expanded="false" aria-controls="options"><i data-icon="water"></i><span>丰水期</span><i data-icon="down"></i></button>
+  </div>
+ </header>
+ <div id="options" class="glass" hidden data-avoid></div>
+ <section id="directory" hidden class="glass drawer" aria-label="探索安庆" data-avoid>
+  <div class="drawerHead"><h2 id="drawerTitle">地标</h2><button class="iconBtn" data-close="directory" title="关闭面板" aria-label="关闭面板"><i data-icon="close"></i></button></div>
+  <div class="findLine"><i data-icon="search"></i><input type="search" id="query" placeholder="地标、街道或别名" aria-label="地标、街道或别名" autocomplete="off" spellcheck="false" maxlength="64"></div>
+  <div id="groups" role="group" aria-label="地标分类"></div>
+  <div id="resultList" class="scroll"></div>
+ </section>
+ <aside id="navigation" aria-label="视角控制" data-avoid>
+  <button id="north" class="glass" aria-label="朝北" title="朝北 N"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+   <g id="dial"><circle cx="22" cy="22" r="18.85" stroke="currentColor" opacity=".43" stroke-width="1.8" stroke-dasharray="1 3.935"/>
+    <circle cx="22" cy="22" r="18.2" fill="none" stroke="currentColor" opacity=".56" stroke-width="3" stroke-dasharray="1 27.59" transform="rotate(-1.5 22 22)"/>
+    <path d="M17 22L22 10.8l5 11.2-5-2Z" fill="#ae432c"/><path d="M17 22L22 33.2l5-11.2-5 2Z" fill="#28554f"/>
+    <path d="M20 8.8v-5l4.1 5v-5" stroke="#953824" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+  </svg></button>
+  <div class="glass navKeys">
+   <button id="home" aria-label="返回初始视角" title="返回初始视角 H"><i data-icon="home"></i></button>
+   <button id="zoomIn" title="拉近 +" aria-label="拉近"><i data-icon="plus"></i></button>
+   <button id="zoomOut" title="拉远 −" aria-label="拉远"><i data-icon="minus"></i></button>
+  </div>
+  <button id="help" class="glass" aria-label="操作说明" title="操作说明 ?" aria-controls="manual" aria-expanded="false"><i data-icon="help"></i></button>
+ </aside>
+ <div id="mapTitle" class="glass" hidden data-avoid><b>老城路网</b><span>虚线内为精细区</span></div>
+ <aside id="manual" class="glass drawer" hidden aria-label="操作说明" data-avoid>
+  <div class="drawerHead"><h2>操作说明</h2><button class="iconBtn" data-close="manual" aria-label="关闭说明"><i data-icon="close"></i></button></div>
+  <div class="scroll instructions">
+   <h3>浏览老城</h3>
+   <p class="only3">按住左键或用单指拖动旋转，右键或双指拖动平移。滚轮或双指捏合缩放。轻点地面可拉近。</p>
+   <p>点击地标读简介，点楼房查高度与来源，点道路看路名。在路网中拖动平移，点击空白位置拉近。</p>
+   <div class="only3">
+    <h3>从空中看老城</h3>
+    <p>「航拍」从江边沿龙山路向北，转过校园和北正街，途经人民路，最后回到振风塔前。可拖动进度条、调速，或拖动画面接手镜头。「巡游」则逐站介绍地标。</p>
+    <p>点音符开启背景音乐和风声。天色改变时曲调随之切换，音量可调。</p>
+    <h3>走到街上</h3>
+    <p>在「步行」里选一条路线。拖动画面环顾，按住前后按钮移动，也可以按播放键自动前行。进度条能跳到沿线任意位置。沿西段江堤走近半圆露台时，可轻点台面走进去看江。</p>
+    <p>自由视角限制在老城附近，越靠近边缘视角越高。点指南针转向北方。</p>
+   </div>
+   <h3>快捷键</h3>
+   <ul>
+    <li>搜索地标或街道<kbd>/</kbd></li>
+    <li>平移或步行<kbd>W A S D</kbd></li>
+    <li class="only3">转动视角<kbd>↑ ↓ ← →</kbd></li>
+    <li>缩放<kbd>+　−</kbd></li>
+    <li>返回初始视角<kbd>H</kbd></li>
+    <li class="only3">切换路网、注记<kbd>M　L</kbd></li>
+    <li class="only3">切换天色、水位<kbd>1 2 3　R</kbd></li>
+    <li class="only3">空中巡航<kbd>F</kbd></li>
+    <li class="only3">播放或暂停<kbd>空格</kbd></li>
+    <li>查看说明、退出当前模式<kbd>?　Esc</kbd></li>
+   </ul>
+   <a href="credits/" class="textLink" target="_blank" rel="noopener">数据与精度 <i data-icon="external"></i></a>
+  </div>
+ </aside>
+ <article id="note" class="glass" hidden data-avoid aria-label="选中信息"></article>
+ <section id="playback" class="glass" hidden data-avoid aria-label="漫游控制"></section>
+ <nav id="dock" class="glass" aria-label="漫游工具" data-avoid>
+  <button id="places" aria-expanded="false" aria-controls="directory"><i data-icon="pin"></i><span>地标</span></button>
+  <button id="walk" aria-expanded="false" aria-controls="directory"><i data-icon="walk"></i><span>步行</span></button>
+  <button id="air" title="空中巡航 F" aria-label="空中巡航"><i data-icon="air"></i><span>航拍</span></button>
+  <button id="tour" title="地标巡游"><i data-icon="tour"></i><span>巡游</span></button>
+  <div class="vline"></div>
+  <button id="mapBtn" aria-pressed="false" title="俯视路网 M"><i data-icon="map"></i><span>路网</span></button>
+  <button id="toggleLabels" aria-pressed="true" title="地图注记 L"><i data-icon="labels"></i><span>注记</span></button>
+ </nav>
+ <footer id="byline" data-avoid>
+  <a href="credits/" target="_blank" rel="noopener">数据与精度<i data-icon="external"></i></a>
+  <span></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap<b class="contributors">贡献者</b></a>
+ </footer>
+ <div id="status" role="status" hidden data-avoid></div>
+ <div id="mapScale" data-avoid hidden></div>
+</main>
+<div id="loading" role="status"><div class="screenwash"></div><div class="bootMark"><img src="assets/seal.svg" alt="" width="42" height="47"><strong>安庆</strong><span>江城漫游</span><i></i></div></div>
+<noscript>打开 JavaScript 后即可浏览安庆老城。</noscript>
+<script type="module" src="app/start.js"></script>
+</body>
+</html>
