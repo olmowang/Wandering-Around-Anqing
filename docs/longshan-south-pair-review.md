@@ -1,0 +1,4 @@
+# 龙山路 · 四中以南的两栋建筑
+- old-27/oc-c1-0454: existing 2 storeys, 6.6 m recorded; narrow ring with muted mixed dark roof, clearly lighter roof panel at the street end.
+- old-27/cb764994: existing 2 storeys, 7.8 m recorded; adjacent bent footprint, charcoal and brown roof zones with a lighter patch at the south west edge. Do not render the connected neighbouring courtyards as the same building.
+- Source inspected: existing locally aligned public satellite tiles, plus the repository's survey polygons and styles. Roof zone positions approximate, no exact façade photos. Sparse window rhythm is an inference, not a site survey. No signs, windows copied from imagery, public labels or asserted current business. Original footprint coordinates and road data untouched. Private source crop not part of patch/preview.

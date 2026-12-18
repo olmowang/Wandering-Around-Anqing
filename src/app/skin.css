@@ -67,6 +67,9 @@ kbd{display:inline-flex;align-items:center;justify-content:center;padding:1px 7p
 #more{width:208px}
 #more button{width:100%;justify-content:flex-start;gap:12px;padding:0 11px}
 #more kbd{margin-left:auto}
+#toggleTraffic small{margin-left:auto;font-size:12px;color:var(--muted)}
+#toggleTraffic[aria-pressed=true] :is(svg,small){color:var(--seal)}
+body.fallback #toggleTraffic,body[data-mode=map] #toggleTraffic{display:none}
 #more button[aria-pressed=false]:is(#toggleLabels){color:var(--muted)}
 #more #toggleLabels[aria-pressed=true] svg{color:var(--seal)}
 #more hr{border:0;border-top:1px solid var(--rule);margin:5px 8px}
@@ -426,4 +429,50 @@ body.hasPanel #status{display:none}
  #byline .joinLink{display:none!important}
  #byline{flex-direction:column;align-items:flex-start;gap:3px}
  #byline span{display:none}
+}
+
+/* Place guestbook and the small counter opposite the attribution strip. */
+#visitors{position:fixed;z-index:6;right:var(--r);bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;padding:5px 9px;color:white;background:#142b30a8;backdrop-filter:blur(10px);border-radius:7px;white-space:nowrap;font-size:12px;line-height:1.25}
+#visitors svg{width:14px;height:14px}
+#visitors b{font-weight:580;font-variant-numeric:tabular-nums}
+.noteTop [data-cmd=comments]{margin:-3px 4px 0 auto;gap:4px;font-size:13px;color:var(--tint);padding:5px 6px;border-radius:8px}
+.noteTop [data-cmd=comments] svg,.guestLabel svg{width:15px;height:15px}
+#guestbook{padding:17px 18px}
+#guestbook .drawerHead{align-items:flex-start;padding-left:0}
+.guestLabel{font-size:12px;display:flex;align-items:center;color:var(--tint);gap:5px;margin-bottom:4px}
+.guestLabel svg{color:var(--seal)}
+#guestbook .scroll{padding:3px;margin:-3px}
+#guestbook :is(textarea,input){display:block;font:inherit;padding:9px 10px;color:var(--ink);background:#fffefb;border:1px solid var(--rule);border-radius:10px;outline:none}
+#guestbook :is(textarea,input):focus{box-shadow:0 0 0 2px #316f612c;border-color:#4a8275}
+#guestBody{resize:none;width:100%;line-height:1.65}
+.guestFields{display:flex;gap:8px;align-items:center;margin:9px 0}
+#guestName{min-width:0;flex:1;height:36px}
+#guestbook small,#guestStatus,#guestbook time{font-size:12px;color:var(--muted)}
+#guestForm button{border-radius:10px;height:36px;background:var(--tint);color:var(--cream);padding:0 12px;font-size:13px}
+#guestStatus.issue{color:var(--seal)}
+#guestList{border-top:1px solid var(--rule);padding-top:13px;margin-top:14px;font-size:13px;color:var(--muted)}
+#guestList article{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;overflow-wrap:anywhere}
+#guestList article+article{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+#guestList strong{color:var(--tint);font-weight:600}
+#guestList time{margin-left:auto}
+#guestList p{width:100%;font-size:14px;color:var(--ink);white-space:pre-wrap;line-height:1.65}
+#guestMore{font-size:13px;color:var(--tint);margin-top:10px;padding:4px}
+@media(min-width:901px) and (min-height:561px){
+ #navigation,body.hasPlayback #navigation{bottom:calc(var(--b) + 25px)}
+}
+@media(max-width:750px) and (orientation:portrait){
+ #visitors{bottom:calc(var(--b) + var(--dockH) + 14px);right:auto;left:var(--x);padding:4px 7px;font-size:11px}
+ body:is(.hasNote,.hasPanel,.hasPlayback,[data-mode=map]) #visitors{display:none}
+ #guestbook{padding:13px}
+ #guestbook :is(textarea,input){font-size:16px}
+ .guestFields{gap:6px}
+ #guestForm button{padding:0 9px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #visitors{right:calc(var(--r) + var(--side) + 10px);bottom:var(--b);padding:4px 6px;font-size:11px}
+ #guestbook{padding:10px}
+}
+@media(max-width:625px) and (orientation:landscape){
+ #visitors{top:calc(var(--t) + var(--barH) + 8px);bottom:auto;right:var(--r)}
+ body:is(.hasPanel,.hasMenu) #visitors{display:none}
 }

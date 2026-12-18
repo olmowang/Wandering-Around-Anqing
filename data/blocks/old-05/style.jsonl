@@ -81,8 +81,7 @@
 {"id":"oc-c3-0637","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":134704112}
 {"id":"cm6822","h":11.2,"source":"rule","levels":3,"kind":"arcade","seed":176208681}
 {"id":"oc-c3-0621","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":155345867}
-{"id":"fr100","h":13.4,"source":"manual","levels":3,"kind":"office","seed":139031637}
-{"id":"fr101","h":11.8,"source":"manual","levels":3,"kind":"arcade","seed":242091488}
+{"id":"fr100","h":39,"source":"rule","levels":11,"kind":"office","seed":139031637}
 {"id":"gb4974","h":7.7,"source":"gba","levels":2,"kind":"arcade","seed":22354501}
 {"id":"fr102","h":11.7,"source":"manual","levels":3,"kind":"arcade","seed":121857631}
 {"id":"fr066","h":11.9,"source":"manual","levels":3,"kind":"arcade","seed":113706494}
@@ -138,7 +137,7 @@
 {"id":"oc-c3-0597","h":15.6,"source":"manual","levels":5,"kind":"block","seed":163520010}
 {"id":"oc-c3-0640","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":140479832}
 {"id":"oc-c3-0629","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":151961421}
-{"id":"gb5092","h":32.2,"source":"gba","levels":8,"kind":"office","seed":3180101}
+{"id":"gb5092","h":46,"source":"rule","levels":11,"kind":"office","seed":3180101}
 {"id":"oc-chun-1097","h":8.9,"source":"manual","levels":2,"kind":"office","seed":211947683}
 {"id":"oc-chun-1087","h":79,"source":"manual","levels":26,"kind":"tower","seed":86570759}
 {"id":"qaG03-042","h":15.2,"source":"manual","levels":5,"kind":"block","seed":188148405}

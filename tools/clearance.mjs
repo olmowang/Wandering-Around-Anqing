@@ -102,9 +102,12 @@ async function test(name,camera){
  g.dispose()
 }
 const raw=new DataView(new Uint8Array(fs.readFileSync(out+'skyline.bin')).buffer)
-for(const [j,[x,z,first,n,,core]] of read(out+'blocks.json').entries()){
- if(core){await test('block/'+j+'.glb',true);continue}
+for(const [j,[,,first,n,,core,mixed]] of read(out+'blocks.json').entries()){
+ if(core)await test('block/'+j+'.glb',true)
+ if(core&&!mixed)continue
+ const fine=mixed?new Set(mixed[4]):null
  for(let i=1;i<=n;i++){
+  if(fine?.has(i-1))continue
   const q=envelope(raw,first+i),r=hypot(q.w,q.d)*.5
   if(q.x+r<x0||q.z+r<z0||q.x-r>x0+w*C||q.z-r>z0+h*C)continue
   const c=cos(q.a),s=sin(q.a)

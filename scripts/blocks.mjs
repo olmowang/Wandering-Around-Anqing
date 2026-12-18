@@ -122,7 +122,9 @@ export async function hydrateBlocks(root,stage){
     key+' · 分块名、大小或中心点异常')
     blockKeys.add(key)
     const dir=join(source,key), plans=readPlans(dir), rows=[]
+    const firstRoute=details.route.length
     readDetails(join(dir,'details.jsonl'),plans,details)
+    const routes=new Map(details.route.slice(firstRoute).map(r=>[r.id,r.values]))
     for (const item of lines(join(dir,'style.jsonl'))){
       const {id,h,source:hs,levels,kind,seed}=item
       const plan=plans.get(id)
@@ -131,11 +133,14 @@ export async function hydrateBlocks(root,stage){
       const {rings,layer,name}=plan
       const {box,roof,changed,center:[cx,cz]}=footprint(plan)
       check(Math.max(Math.abs(cx-x),Math.abs(cz-z))<=size/2+.01,id+' · 中心点已移出 '+key)
-      if (changed) fitRoute(details.route.find(r=>r.id===id)?.values,box)
+      const route=routes.get(id)
+      if (changed) fitRoute(route,box)
+      // A specifically reviewed street facade can be streamed outside a 360 m grid.
+      const fine=Number(near || Boolean(route))
       const index=units.length+1
-      units.push([id,h,hs,layer,kind,levels,name,near])
-      rows.push([index,rings,box,h,levels,kind,seed,near,roof])
-      features.push({index,plan,near,changed,hs})
+      units.push([id,h,hs,layer,kind,levels,name,fine])
+      rows.push([index,rings,box,h,levels,kind,seed,fine,roof])
+      features.push({index,plan,near:fine,changed,hs})
       ids.add(id)
       plans.delete(id)
     }

@@ -1,0 +1,7 @@
+{"id":"renmin-changjiangyue-west","kind":"route","order":900,"values":{"group":"renmin-east","name":"长江悦北排 · 西段西栋","frame":[173,2609,0],"w":62,"d":16,"form":"changjiangyue","opts":{"bays":12,"commercial":false}}}
+{"id":"go1178730150","kind":"route","order":926,"values":{"group":"renmin-east","name":"人民路北侧 · 西段斜角楼","frame":[56.01,2553.325,0],"w":96.26,"d":38.9699999999998,"form":"sheetNorth","opts":{"variant":0}}}
+{"id":"go1178730147","kind":"route","order":938,"values":{"group":"renmin-east","name":"人民路北侧 · 中间折段楼","frame":[-114.05,2560.35,-0.00575],"w":70.02,"d":31.56,"form":"riverMidFront","opts":{"variant":1}}}
+{"id":"go1178730148","kind":"route","order":939,"values":{"group":"renmin-east","name":"人民路北侧 · 东栋","frame":[-27.24,2563,0.00902],"w":54.56,"d":25.92,"form":"riverMidFront","opts":{"variant":2}}}
+{"id":"go1178724607","kind":"route","order":1204,"values":{"group":"renmin-east","name":"人民路东段南侧 · 临街长楼","frame":[-105.85,2622.01,0],"w":78.95,"d":26.4,"form":"renminSouthCampus","opts":{"index":3}}}
+{"id":"go1178724618","kind":"route","order":1205,"values":{"group":"renmin-east","name":"人民路东段南侧 · 双翼楼","frame":[-20.1,2626.44,0],"w":65.23,"d":40.35,"form":"renminSouthCampus","opts":{"index":4}}}
+{"id":"go1178724619","kind":"route","order":1206,"values":{"group":"renmin-east","name":"人民路东段南侧 · 双翼楼","frame":[56.91,2625.16,0],"w":65.92,"d":41.71,"form":"renminSouthCampus","opts":{"index":5}}}

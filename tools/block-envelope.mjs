@@ -23,3 +23,21 @@ export function include(t,X,y,Z){
 export function summary(t,key){
  return {id:t.id,key,excess:+t.out.toFixed(3),farthest:t.pos?.map(x=>+x.toFixed(3)),vertices:t.count,...(t.apron?{mintApron:t.apron,apronMax:+t.apronMax.toFixed(3)}:{})}
 }
+
+// A peripheral tile may contain a few individually reviewed street meshes.
+// Record their exact low-detail offsets and tight world-space culling sphere;
+// the other buildings in the same tile remain regular skyline instances.
+export function streamSubset(rows,data){
+ const offsets=rows.flatMap((r,i)=>r[7]?[i]:[])
+ if(!offsets.length||offsets.length===rows.length)return undefined
+ if(!data.length||data.length%11)throw Error('Invalid partial building geometry')
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
+ for(let i=0;i<data.length;i+=11)for(let axis=0;axis<3;axis++){
+  const a=data[i+axis]
+  lo[axis]=Math.min(lo[axis],a)
+  hi[axis]=Math.max(hi[axis],a)
+ }
+ const center=lo.map((a,j)=>+(a+(hi[j]-a)/2).toFixed(2))
+ const radius=Math.ceil(Math.hypot(...lo.map((a,j)=>(hi[j]-a)/2)))+2
+ return [...center,radius,offsets]
+}

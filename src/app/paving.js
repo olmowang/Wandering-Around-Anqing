@@ -322,6 +322,34 @@ const materialCode=`
    crumb+=.358*fine.g+.378*fine.b+.118*coarse.b;
   }
 
+  if(kind==6.&&u< -12.&&v>76.&&v<130.){
+   // Stone apron in front of the colonnade. Stop the promenade's rhythmic
+   // cross-bands at its edge so they do not run into the building.
+   vec2 plaza=vec2(v-102.6,-u-12.6);
+   float border=abs(plaza.x)-17.6;
+   vec3 granite=paver(plaza,vec2(1.1,.82),0.,.006,eps.yx,joint,height);
+   vec3 slab=vec3(.35,.332,.298)*granite*(1.-.43*joint);
+   float trim=max(cutline(border,.16,av),cutline(plaza.y-1.64,.16,aa));
+   slab=mix(slab,vec3(.216,.224,.218),trim*.81*paint);
+   tone=mix(tone,slab,smoothstep(-.5,.46,plaza.y));
+  }
+  if(old){
+   // Use a common world-space stone field through the four-way junction.
+   // All overlapping strips now agree on both the joints and their relief.
+   vec2 delta=vPos-vec2(-2355.3,2526.6);
+   vec2 plaza=mat2(.664,-.748,.748,.664)*delta;
+   vec2 size=clamp(fwidth(plaza)*.53,vec2(.0012),vec2(3.));
+   float side=max(abs(plaza.x),abs(plaza.y));
+   if(side<4.85){
+    vec3 slab=paver(plaza,vec2(.73,.365),.5,.0055,size,joint,height);
+    float frame=cutline(side-3.285,.175,max(size.x,size.y));
+    vec3 stone=mix(vec3(.303,.286,.25),vec3(.167,.18,.17),frame*.83);
+    float blend=1.-smoothstep(3.55,4.8,side);
+    tone=mix(tone,stone*slab*(1.-.48*joint),blend);
+    aqDepth=mix(aqDepth,height,blend);
+    aqRough=mix(aqRough,.716,blend);
+   }
+  }
   crumb+=fine.g*.21+fine.r*.155+coarse.r*.127;
  }
  aqDepth+=fine.r*.0071+fine.g*.0042+fine.b*.0017;

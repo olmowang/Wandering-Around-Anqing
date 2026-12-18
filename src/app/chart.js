@@ -3,7 +3,7 @@ import {json} from './io.js'
 import {smooth} from './scope.js'
 const {hypot,cos,sin,abs,min,max,PI}=Math
 const ink={land:'#f3f0e9',school:'#ece6d8',hospital:'#f2e4df',religious:'#ece6d5',commercial:'#eee8df',water:'#a9d5dd',park:'#cde1c0',sport:'#c3dbba',parking:'#e4e2db',square:'#eee9df'}
-const focusRoads=['人民路步行街','沿江中路','沿江东路','龙山路','菱湖南路','湖心南路','大南门街','大二郎巷','棋盘山路','宜城路','孝肃路','玉琳路','建设路','沿江西路','倒扒狮步行街','四牌楼街','钱牌楼街','玉虹街','任家坡街','天台里街']
+const focusRoads=['人民路步行街','沿江中路','沿江东路','龙山路','菱湖南路','湖心南路','大南门街','大二郎巷','棋盘山路','宜城路','孝肃路','玉琳路','建设路','沿江西路','倒扒狮步行街','清节堂街','国货街','四牌楼街','钱牌楼街','玉虹街','任家坡街','天台里街']
 const inView=(box,b)=>!(box[0]>b[2]||box[1]>b[3]||box[2]<b[0]||box[3]<b[1])
 const path=(list,closed=true)=>{
  const p=new Path2D()
@@ -49,12 +49,15 @@ export function makeChart(canvas,scope,rows,book){
  let x=scope.center[0],z=scope.center[1],scale=.5,selected=null,low=0,route=null,spot=null,showNames=true
  const roads=[]
  rows.forEach((row,index)=>{
-  const [,name,type,width,,,,line]=row
+  const [code,name,type,width,,,,line]=row
   if(!line.some(([e,n])=>e>-7200&&e<4450&&n<2470&&n>-7050))return
   const major=['motorway','trunk','primary','secondary'].includes(type)
   const id=focusRoads.indexOf(name)
   const group=major?3:type==='tertiary'?2:type==='walk'?0:1
-  const r={...path([line.flatMap(([a,b])=>[10*a,-10*b])],false),index,width,group,name,major,rank:id<0?120-group*8:id}
+  // Keep the historic pedestrian streets continuous through mixed OSM
+  // service / walk classifications. Widths here describe visible paving.
+  const laneWidth=({'w1450146017':5.4,'w1450146018':6.8,'w1450146019':5.9,'w1450146020':5.9,'w303897681':16})[code]
+  const r={...path([line.flatMap(([a,b])=>[10*a,-10*b])],false),index,width:laneWidth||width,group,name,major,paved:!!laneWidth,rank:id<0?120-group*8:id}
   if(name)Object.assign(r,labelAngles(line))
   roads.push(r)
  })
@@ -145,8 +148,15 @@ export function makeChart(canvas,scope,rows,book){
   const width=r=>Math.max(r.group===3?4.6:r.group===2?3.3:1.6,r.width*scale)
   for(let layer=0;layer<2;layer++)for(const r of lines){
    if(scale<.18&&r.group<2)continue
-   const c=r.group===3?'#ffe6ad':r.group===0?'#fffaf0':'#ffffff'
-   line(r,layer?c:r.major?'#d6be8b':'#d3cec4',width(r)+(layer?0:r.major?2.05:1.4))
+   const c=r.group===3?'#ffe6ad':r.paved?'#fff4de':r.group===0?'#fffaf0':'#ffffff'
+   line(r,layer?c:r.major?'#d6be8b':r.paved?'#cbb693':'#d3cec4',width(r)+(layer?0:r.major?2.05:1.4))
+  }
+  if(scale>.74){
+   // A restrained dashed centre distinguishes the connected promenade
+   // from vehicle lanes, without adding another floating map control.
+   ctx.setLineDash([2.6/scale,5.5/scale])
+   for(const r of lines)if(r.paved)line(r,'#c1a77b',min(1.6,scale*.92))
+   ctx.setLineDash([])
   }
   if(scope.ring.length){
    ctx.setLineDash([6/scale,5/scale]);line(edge,'rgba(34,100,83,.55)',1.23);ctx.setLineDash([])
@@ -198,9 +208,10 @@ export function makeChart(canvas,scope,rows,book){
   route=t?.line?{...path([t.line.flatMap(([x,,z])=>[x*10,z*10])],false),a:t.line[0],b0:t.line.at(-1)}:null
   schedule()
  }
- function hit(u,v){
+ function hit(u,v,writing=false){
   const [x,z]=world(u,v),pos={x,z}
-  if(scope.test(x,z).distance>75)return {...pos,far:true}
+  const far=scope.test(x,z).distance>75
+  if(far&&!writing)return {...pos,far:true}
   const point=[x,z,x,z]
   const isIn=t=>inView(point,t.b)&&ctx.isPointInPath(t.p,x,z,'evenodd')
   ctx.save();ctx.resetTransform()
@@ -208,6 +219,7 @@ export function makeChart(canvas,scope,rows,book){
   ctx.restore()
   if(place)return {...pos,place:place.id}
   if(b)return {...pos,building:b.id}
+  if(far)return {...pos,far:true}
   const road=book.nearest(x,z,max(2,4/scale))
   if(road!=null)return {...pos,road}
   return pos

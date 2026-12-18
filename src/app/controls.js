@@ -37,10 +37,10 @@ export function bindControls(guide){
    if(!e.isPrimary&&point.size===0)return
    if(e.pointerType==='mouse'&&e.button!==0&&e.button!==1&&e.button!==2)return
    if(guide.menu||guide.panel){guide.closePanels();return}
-   if(point.size===0){dragged=false;multitouch=false;kind=(e.button===2||e.shiftKey||e.button===1)?'pan':'spin'}
+   if(point.size===0){dragged=false;multitouch=false;kind=(e.button===2||e.ctrlKey||e.shiftKey||e.button===1)?'pan':'spin'}
    if(point.size>1)return
    const {clientX:x,clientY:y}=e
-   point.set(e.pointerId,{x,y,X:x,Y:y})
+   point.set(e.pointerId,{x,y,X:x,Y:y,start:performance.now(),right:e.button===2||e.ctrlKey})
    if(point.size>1){dragged=multitouch=true;pinch=pair();previousTap=null}
    canvas.setPointerCapture(e.pointerId)
    canvas.focus({preventScroll:true})
@@ -67,7 +67,10 @@ export function bindControls(guide){
    if(!p)return
    if(pinch){if(twinFrame)cancelAnimationFrame(twinFrame);pairedMove();pinch=null}
    point.delete(e.pointerId)
-   if(ok&&!multitouch&&!dragged&&e.button===0&&kind==='spin'){
+   if(ok&&!multitouch&&!dragged&&(p.right||e.pointerType==='touch'&&performance.now()-p.start>=500)){
+    previousTap=null
+    guide.tap(p.X,p.Y,true)
+   }else if(ok&&!multitouch&&!dragged&&e.button===0&&kind==='spin'){
     const t=performance.now(),x=e.clientX,y=e.clientY
     if(previousTap&&t-previousTap.t<330&&hypot(previousTap.x-x,previousTap.y-y)<11){
      if(chartOn())chart.zoom(.57,x,y)
@@ -103,7 +106,7 @@ export function bindControls(guide){
   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
   const k=e.key.toLowerCase()
   if(k==='escape'){e.preventDefault();guide.escape();return}
-  if(e.target.matches('input[type=search],textarea,select,[contenteditable=true]'))return
+  if(e.target.matches('input[type=search],input[type=text],textarea,select,[contenteditable=true]'))return
   if(e.target.matches('input[type=range]')&&k.startsWith('arrow'))return
   if(e.target.matches('button,a')&&(k==='enter'||k===' '&&e.target.matches(':focus-visible')&&!guide.tour&&!walk()))return
   if(e.repeat&&!['+','=','-','_'].includes(k))return

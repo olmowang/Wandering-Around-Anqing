@@ -1,3 +1,5 @@
+import {previewCommunity} from './community-local.mjs'
+import {review} from './review.mjs'
 import {createServer} from 'node:http'
 import {createReadStream,existsSync,statSync,realpathSync} from 'node:fs'
 import {join,resolve,sep,extname} from 'node:path'
@@ -6,8 +8,14 @@ import {fileURLToPath} from 'node:url'
 const root=realpathSync(fileURLToPath(new URL('../dist/',import.meta.url)))
 const port=Number(process.env.PORT||4173)
 const types={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.gz':'application/gzip','.bin':'application/octet-stream'}
-const server=createServer((req,res)=>{
+const local=previewCommunity()
+const server=createServer(async(req,res)=>{
  const end=(status)=>{res.writeHead(status);res.end()}
+ if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host))return end(403)
+ try{
+  if(req.url.startsWith('/api/'))return await local.api(req,res)
+  if(/^\/review(?:[/?]|$)/.test(req.url))return await review(req,res,local.query)
+ }catch{return end(500)}
  if(!['HEAD','GET'].includes(req.method))return end(405)
  try{
   const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname)

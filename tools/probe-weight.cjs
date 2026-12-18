@@ -4,7 +4,7 @@ const json=p=>JSON.parse(fs.readFileSync(root+'data/'+p+'.json'))
 const all=fs.readdirSync(root,{recursive:true}).filter(f=>!f.includes('.DS_Store')&&fs.statSync(root+f).isFile())
 function list(){
  const index=json('street-index')
- const wanted=new Set(['data/map/bulk.glb','data/map/lighter.glb','data/map/freight.glb'])
+ const wanted=new Set(['_routes.json','data/map/bulk.glb','data/map/lighter.glb','data/map/freight.glb'])
  for(let row of json('vehicles'))if(row)wanted.add('data/map/'+row[0])
  for(let r of Object.values(index))for(let a of r)wanted.add('data/map/'+a[2])
  for(let item of json('landmarks'))for(let i of [0,1,2])wanted.add('data/marks/'+item.id+'-'+i+'.glb')

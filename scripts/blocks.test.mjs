@@ -6,6 +6,7 @@ import {gzipSync,gunzipSync} from 'node:zlib'
 import {footprint,signature} from './footprint.mjs'
 import {hydrateBlocks} from './blocks.mjs'
 import {toWGS84} from './structure-layer.mjs'
+import {streamSubset} from '../tools/block-envelope.mjs'
 
 const rectangle = (x,z,w,d)=>[[x,z],[x,z+d],[x+w,z+d],[x+w,z]]
 const read = file => JSON.parse(readFileSync(file))
@@ -71,4 +72,40 @@ test('editing one street building updates the model, picker, map and ODbL geomet
   await assert.rejects(hydrateBlocks(root,stage),/重复/)
   lines(join(dir,'hand.jsonl'),{id:'Invalid_ID',rings:[rectangle(-16,-18,12,9)]})
   await assert.rejects(hydrateBlocks(root,stage),/新建筑 ID/)
+})
+
+test('a reviewed route facade can be streamed without refining the whole far block',async t=>{
+  const root=mkdtempSync(join(process.cwd(),'.block-test-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const stage=join(root,'stage')
+  const dir=join(root,'data','blocks','far-042'),data=join(stage,'anqing-river','dist','data')
+  for(const folder of [dir,data,join(stage,'checks')])mkdirSync(folder,{recursive:true})
+  lines(join(dir,'..','index.jsonl'),{key:'far-042',x:0,z:0,size:1680})
+  const reviewed='reviewed',ordinary='ordinary'
+  lines(join(dir,'hand.jsonl'),
+    {id:reviewed,rings:[rectangle(20,10,18,6)]},
+    {id:ordinary,rings:[rectangle(40,10,18,6)]})
+  const style={h:18.5,source:'manual',levels:6,kind:'block',seed:1234}
+  lines(join(dir,'style.jsonl'),{id:reviewed,...style},{id:ordinary,...style})
+  lines(join(dir,'details.jsonl'),{id:reviewed,kind:'route',order:0,values:{
+    frame:[29,13,0],w:18,d:6,form:'service',opts:{}
+  }})
+  writeFileSync(join(stage,'checks','open-layers.json'),JSON.stringify({layers:{}}))
+  const stats=await hydrateBlocks(root,stage)
+  assert.equal(stats.core,1)
+  assert.deepEqual(read(join(data,'units.json')).map(r=>r[7]),[1,0])
+  assert.deepEqual(read(join(stage,'work','oldrows.json'))[0][2].map(r=>r[7]),[1,0])
+})
+
+
+test('mixed tile metadata keeps coarse offsets and centers culling on the actual mesh',()=>{
+  const fine=[1,[],[],10,3,'block',1,1],coarse=[2,[],[],5,1,'block',2,0]
+  const vertex=(x,y,z)=>[x,y,z,0,0,0,0,0,0,0,0]
+  const mesh=[...vertex(100,12,200),...vertex(140,48,220)]
+  const meta=streamSubset([coarse,fine,coarse,fine],mesh)
+  assert.deepEqual(meta.slice(0,3),[120,30,210])
+  assert(meta[3]>Math.hypot(20,18,10))
+  assert.deepEqual(meta[4],[1,3])
+  assert.equal(streamSubset([fine,fine],mesh),undefined)
+  assert.equal(streamSubset([coarse],[]),undefined)
 })

@@ -1,0 +1,5 @@
+{"id":"gb4905","kind":"route","order":1101,"values":{"group":"renmin-east","name":"人民东路99号 · 盛晟C66商业裙楼","frame":[921.03,2517.48,0],"w":175.65,"d":62.42,"form":"renminC66","opts":{}}}
+{"id":"gb4914","kind":"route","order":1231,"values":{"group":"renmin-east","name":"人民东路近曙光路 · 南侧临街长楼","frame":[1237.85,2519.25,-0.488],"w":89.03,"d":20.76,"form":"renminShuguangFront","opts":{"index":0}}}
+{"id":"gb4777","kind":"route","order":1232,"values":{"group":"renmin-east","name":"人民东路近曙光路 · 南侧临街长楼","frame":[1342.78,2463.18,-0.41083],"w":83.45,"d":22.53,"form":"renminShuguangFront","opts":{"index":1}}}
+{"id":"gb4642","kind":"route","order":1233,"values":{"group":"renmin-east","name":"人民东路近曙光路 · 北侧退台高楼","frame":[1318.72,2400.7,-0.40355],"w":70.66,"d":25.44,"form":"renminShuguangFront","opts":{"index":2}}}
+{"id":"gb4776","kind":"route","order":1234,"values":{"group":"renmin-east","name":"人民东路近曙光路 · 曙光苑景西段临街楼","frame":[1209.85,2452.52,-0.45706],"w":114.83,"d":25.47,"form":"renminShuguangYuanjing","opts":{}}}

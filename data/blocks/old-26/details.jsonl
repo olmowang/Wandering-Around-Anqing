@@ -1,0 +1,10 @@
+{"kind":"route","id":"gb2949","order":967,"values":{"group":"longshan-eastrows","name":"gb2949","frame":[-2139.9,1617.51,0.31229],"w":56.92,"d":14.75,"form":"longshanEastrows","opts":{"section":"middle"}}}
+{"kind":"route","id":"gb2930","order":968,"values":{"group":"longshan-eastrows","name":"gb2930","frame":[-2127.12,1597.64,0.37961],"w":79.09,"d":18.03,"form":"longshanEastrows","opts":{"section":"north"}}}
+{"kind":"route","id":"gb2811","order":969,"values":{"group":"longshan-near-linghu","name":"gb2811","frame":[-2145.17,1543.98,0.1961],"w":38.37,"d":15.22,"form":"longshanNearLinghu","opts":{"section":"ochre"}}}
+{"kind":"route","id":"gb2763","order":970,"values":{"group":"longshan-near-linghu","name":"gb2763","frame":[-2137.43,1518.73,-0.00033],"w":50.18,"d":15.6,"form":"longshanNearLinghu","opts":{"section":"slate"}}}
+{"kind":"route","id":"gb2712","order":971,"values":{"group":"longshan-near-linghu","name":"gb2712","frame":[-2136.67,1493.76,0.06873],"w":46.4,"d":12.43,"form":"longshanNearLinghu","opts":{"section":"warm"}}}
+{"kind":"route","id":"gb2676","order":972,"values":{"group":"longshan-near-linghu","name":"gb2676","frame":[-2130.41,1480.25,0.17836],"w":60.55,"d":9.18,"form":"longshanNearLinghu","opts":{"section":"gray"}}}
+{"kind":"route","id":"gb2642","order":973,"values":{"group":"longshan-endpoint","name":"gb2642","frame":[-2205.11,1444.25,1.08551],"w":60.9,"d":19.4,"form":"longshanEndpoint","opts":{}}}
+{"kind":"route","id":"gb2808","order":974,"values":{"group":"longshan-west-rows","name":"gb2808","frame":[-2240.48,1531.3,0.22241],"w":89.66,"d":15.38,"form":"longshanWestRows","opts":{"section":"south"}}}
+{"kind":"route","id":"gb2755","order":975,"values":{"group":"longshan-west-rows","name":"gb2755","frame":[-2236.66,1508.23,0.23573],"w":84.26,"d":12.98,"form":"longshanWestRows","opts":{"section":"middle"}}}
+{"kind":"route","id":"gb2702","order":976,"values":{"group":"longshan-west-rows","name":"gb2702","frame":[-2232.38,1489.11,0.1303],"w":76.17,"d":15.16,"form":"longshanWestRows","opts":{"section":"north"}}}

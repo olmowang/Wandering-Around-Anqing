@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>留言审核 · 安庆江城漫游</title>
+<style nonce="{{nonce}}">
+*{box-sizing:border-box}
+body{background:#e7ede9;color:#1b3936;font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+main{width:min(92%,680px);margin:5vh auto}
+header,nav,footer,article div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header b{font-size:13px;color:#ab492f;letter-spacing:.12em}
+h1,h2,p{margin:0}
+h1,h2{font-family:"Songti SC",STSong,serif;letter-spacing:.04em}
+h1{font-size:27px}
+h2{font-size:19px}
+nav{margin:20px 0 12px}
+button{font:inherit;font-size:14px;color:#1f5a50;border:0;border-radius:10px;padding:7px 14px;background:#fdfcf6;cursor:pointer}
+button:enabled:hover{box-shadow:0 0 0 2px #52827a}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],.approve{color:#fffdf6;background:#1f5a50}
+#refresh,article div{margin-left:auto}
+.reject{color:#9c4028;background:#f7ebe3}
+article{background:#fffef9;border-radius:17px;box-shadow:0 3px 15px #172e3b0d;padding:18px 20px;margin-bottom:12px;overflow-wrap:anywhere}
+article p{white-space:pre-wrap;margin:12px 0 17px}
+small,#status,footer{font-size:13px;color:#536e67}
+#status{margin-bottom:14px}
+</style>
+</head>
+<body>
+<main>
+ <header><h1>江城留言审核</h1><b>{{mode}}</b></header>
+ <nav aria-label="留言状态">
+  <button id="pending" aria-pressed="true">待审核</button>
+  <button id="approved" aria-pressed="false">已通过</button>
+  <button id="refresh">刷新</button>
+ </nav>
+ <p id="status" role="status"></p>
+ <section id="list" aria-label="留言"></section>
+ <footer><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer>
+</main>
+<script nonce="{{nonce}}">
+const $=id=>document.getElementById(id)
+const cursors=[null]
+let state='pending',busy=false
+const date=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Shanghai'})
+function add(parent,tag,text){
+ const el=document.createElement(tag)
+ el.textContent=text
+ parent.append(el)
+ return el
+}
+function item(row){
+ const card=add($('list'),'article','')
+ add(card,'h2',row.title)
+ add(card,'small',row.target+' · #'+row.id)
+ add(card,'p',row.body)
+ const foot=add(card,'footer','')
+ add(foot,'small',(row.author||'匿名')+' · '+date.format(row.created*1000))
+ const actions=add(foot,'div','')
+ function action(label,to){
+  const b=add(actions,'button',label)
+  b.className=to==='approved'?'approve':'reject'
+  b.onclick=()=>{
+   if(to==='rejected'&&!confirm('确定'+label+'这条留言吗？'))return
+   load({id:row.id,from:state,to})
+  }
+ }
+ if(state==='pending')action('通过','approved')
+ action(state==='pending'?'驳回':'撤下','rejected')
+}
+async function request(path,data){
+ const r=await fetch('/review/'+path,{
+  headers:{'X-Review':'1','Content-Type':'application/json'},
+  method:data?'POST':'GET',body:JSON.stringify(data)
+ })
+ if(!r.ok)throw Error(r.status===409?'这条留言已经处理过，请刷新。':'操作未能确认，请刷新后核对。')
+ return r.json()
+}
+async function load(decision){
+ if(busy)return
+ busy=true
+ $('status').textContent=decision?'正在处理…':'正在读取留言…'
+ $('list').replaceChildren()
+ document.querySelector('main').inert=true
+ try{
+  if(decision)await request('decision',decision)
+  while(true){
+   const before=cursors.at(-1)
+   const {items,more}=await request('list?status='+state+(before?'&before='+before:''))
+   if(!items.length&&before){cursors.pop();continue}
+   $('status').textContent=state==='approved'?'撤下后，访客将无法再看到这条留言。':'通过后，留言会在对应地点公开显示。'
+   if(!items.length)$('status').textContent=state==='approved'?'还没有公开留言。':'没有待审核的留言。'
+   items.forEach(item)
+   $('prev').disabled=!before
+   $('next').disabled=!more
+   $('next').onclick=()=>{cursors.push(items.at(-1).id);load()}
+   $('page').textContent='第 '+cursors.length+' 页'
+   break
+  }
+ }catch(err){
+  $('status').textContent=err.message
+  $('prev').disabled=$('next').disabled=true
+  $('page').textContent=''
+ }finally{
+  document.querySelector('main').inert=false
+  busy=false
+ }
+}
+for(const key of ['pending','approved'])$(key).onclick=()=>{
+ $(state).setAttribute('aria-pressed','false')
+ state=key
+ $(state).setAttribute('aria-pressed','true')
+ cursors.length=1
+ load()
+}
+$('prev').onclick=()=>{cursors.pop();load()}
+$('refresh').onclick=()=>{cursors.length=1;load()}
+load()
+</script>
+</body>
+</html>

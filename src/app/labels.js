@@ -13,6 +13,7 @@ export function annotations(guide){
   b.className='poi';b.dataset.place=m.id;b.hidden=true
   const s=document.createElement('span');s.textContent=m.title
   b.append(s);b.addEventListener('click',()=>guide.visit(m));root.append(b)
+  b.addEventListener('contextmenu',e=>{e.preventDefault();guide.commentPlace(m)})
   return {m,b,s}
  })
  function position(item,w,h,flat){

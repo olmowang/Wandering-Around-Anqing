@@ -25,10 +25,8 @@
 {"id":"fr076","h":11.3,"source":"manual","levels":3,"kind":"arcade","seed":17283878}
 {"id":"cb765677","h":11.2,"source":"rule","levels":3,"kind":"arcade","seed":250808710}
 {"id":"oc-c2-0503","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":205909842}
-{"id":"fr078","h":11.1,"source":"manual","levels":3,"kind":"arcade","seed":14342964}
 {"id":"fr077","h":11.8,"source":"manual","levels":3,"kind":"arcade","seed":93159853}
 {"id":"fr079","h":10.5,"source":"manual","levels":3,"kind":"arcade","seed":24510296}
-{"id":"oc-c2-0490","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":256506708}
 {"id":"fr080","h":10.8,"source":"manual","levels":3,"kind":"arcade","seed":246063238}
 {"id":"lane-fourhall","h":18.47,"source":"manual","levels":5,"kind":"office","seed":162372488}
 {"id":"lane-fourentrance","h":3.47,"source":"manual","levels":1,"kind":"office","seed":68007531}
@@ -71,14 +69,8 @@
 {"id":"fr014","h":7.2,"source":"manual","levels":2,"kind":"courtyard","seed":174222869}
 {"id":"fr013","h":7.8,"source":"manual","levels":2,"kind":"courtyard","seed":212276687}
 {"id":"m080","h":7.7,"source":"manual","levels":2,"kind":"courtyard","seed":253634474}
-{"id":"cb765421","h":7.8,"source":"rule","levels":2,"kind":"courtyard","seed":17451539}
 {"id":"cb765473","h":7.3,"source":"checked","levels":2,"kind":"courtyard","seed":267744606}
-{"id":"cm5407","h":7.8,"source":"rule","levels":2,"kind":"courtyard","seed":82402440}
-{"id":"oc-c2-0505","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":138807028}
-{"id":"oc-c2-0506","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":63700274}
 {"id":"oc-c2-0507","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":107139895}
-{"id":"oc-c2-0508","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":146152631}
-{"id":"gb4618","h":8.4,"source":"gba","levels":2,"kind":"arcade","seed":188841954}
 {"id":"oc-c2-0491","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":140191845}
 {"id":"oc-c2-0509","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":247991566}
 {"id":"oc-c2-0510","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":22414551}
@@ -220,3 +212,4 @@
 {"id":"gb5163","h":3.6,"source":"gba","levels":1,"kind":"lane","seed":1325691}
 {"id":"oc-d2-0822","h":12.5,"source":"manual","levels":4,"kind":"block","seed":241826622}
 {"id":"oc-d2-0823","h":12.5,"source":"manual","levels":4,"kind":"block","seed":36639030}
+{"id":"oc-renmin-opera633","h":14.7,"source":"rule","levels":3,"kind":"block","seed":6332957}

@@ -13,9 +13,9 @@
 {"id":"fr091","h":10.8,"source":"manual","levels":3,"kind":"arcade","seed":147779765}
 {"id":"fr092","h":12.3,"source":"manual","levels":3,"kind":"arcade","seed":84379385}
 {"id":"fr093","h":11.8,"source":"manual","levels":3,"kind":"arcade","seed":183089608}
-{"id":"oc-rooftest-1082","h":15.8,"source":"manual","levels":4,"kind":"office","seed":149490503}
+{"id":"oc-rooftest-1082","h":35,"source":"rule","levels":12,"kind":"office","seed":149490503}
 {"id":"cb765212","h":10.3,"source":"cbmf","levels":3,"kind":"arcade","seed":154298787}
-{"id":"oc-c3-0634","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":114323887}
+{"id":"oc-c3-0634","h":4.5,"source":"rule","levels":1,"kind":"lane","seed":114323887}
 {"id":"fr094","h":11.7,"source":"manual","levels":3,"kind":"arcade","seed":135686765}
 {"id":"lane-telewest","h":15.93,"source":"manual","levels":4,"kind":"office","seed":91185252}
 {"id":"cb764910","h":16.4,"source":"cbmf","levels":5,"kind":"block","seed":172668178}
@@ -207,3 +207,4 @@
 {"id":"m066","h":16.4,"source":"manual","levels":5,"kind":"block","seed":212230363}
 {"id":"m067","h":16.4,"source":"checked","levels":5,"kind":"block","seed":232080731}
 {"id":"m065","h":21.6,"source":"checked","levels":7,"kind":"block","seed":15408486}
+{"id":"oc-renmin-theatre559","h":15.4,"source":"rule","levels":4,"kind":"block","seed":5591227}

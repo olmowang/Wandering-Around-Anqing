@@ -85,7 +85,18 @@ function skyline(env,city){
   group.add(o)
  }
  function toggle(tile,visible){
-  if(tile.fine){tile.o.visible=visible;return}
+  if(tile.fine&&!tile.partial){tile.o.visible=visible;return}
+  if(tile.partial){
+   const o=tile.o,m=o.instanceMatrix
+   for(const j of tile.partial){
+    const k=(tile.offset+j)*16
+    if(visible)m.array.set(o.userData.original.subarray(k,k+16),k)
+    else m.array.fill(0,k,k+16)
+    m.addUpdateRange(k,16)
+   }
+   m.needsUpdate=true
+   return
+  }
   const o=tile.o,m=o.instanceMatrix,k=tile.offset*16,n=tile.n*16
   if(visible)m.array.set(o.userData.original.subarray(k,k+n),k)
   else m.array.fill(0,k,k+n)
@@ -96,9 +107,12 @@ function skyline(env,city){
 export async function cityData(){return Promise.all([binary('data/skyline.bin'),json('data/blocks.json')])}
 export function buildCity(env,[buffer,items]){
  const pick=env.structureMat=cityMaterial(env)
- const city=env.city={base:new DataView(buffer),tiles:items.map(([x,z,first,n,size,fine],i)=>({x,z,first,n,size,fine,i,
-  center:new T.Vector3(x,27,z),bounds:new T.Sphere(new T.Vector3(x,40,z),fine?323:1330),used:0,
-  loaded:false,visible:false,error:0})),active:0,queue:[],high:new T.Group(),ready:false,drawn:0,last:-1,issues:[],fetched:0}
+ const city=env.city={base:new DataView(buffer),tiles:items.map(([x,z,first,n,size,fine,mixed],i)=>{
+  const [cx,cy,cz,r,partial]=mixed??[x,40,z,fine?323:1330,null]
+  return {x:cx,z:cz,first,n,size,fine,i,partial,
+   center:new T.Vector3(cx,mixed?cy:27,cz),bounds:new T.Sphere(new T.Vector3(cx,cy,cz),r),used:0,
+   loaded:false,visible:false,error:0}
+ }),active:0,queue:[],high:new T.Group(),ready:false,drawn:0,last:-1,issues:[],fetched:0}
  city.high.name='普通建筑';city.high.renderOrder=-12;env.scene.add(city.high)
  skyline(env,city)
  const frustum=new T.Frustum(),vp=new T.Matrix4(),lastCam=new T.Vector3(1e7,0,0),lastDir=new T.Quaternion(),forward=new T.Vector3()

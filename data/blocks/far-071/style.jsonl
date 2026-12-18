@@ -338,3 +338,7 @@
 {"id":"gb2108","h":22.2,"source":"gba","levels":7,"kind":"block","seed":202651221}
 {"id":"gb2054","h":4.6,"source":"gba","levels":1,"kind":"lane","seed":36152686}
 {"id":"cb370587","h":5.6,"source":"cbmf","levels":2,"kind":"lane","seed":251479939}
+{"id":"gangqing-school-north-gym","h":12.2,"source":"checked","levels":2,"kind":"office","seed":1945661}
+{"id":"gangqing-school-north-hall","h":15,"source":"checked","levels":3,"kind":"office","seed":1945662}
+{"id":"gangqing-school-north-teaching","h":16.4,"source":"checked","levels":4,"kind":"block","seed":1945663}
+{"id":"yilong-north-east-tower","h":51,"source":"checked","levels":17,"kind":"tower","seed":216476905}

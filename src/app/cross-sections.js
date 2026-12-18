@@ -1,3 +1,4 @@
+import {laneSections} from './traffic-lanes.js'
 import * as T from '../lib/three.js'
 import {clamp,mix} from './geo.js'
 import {stair} from './steps.js'
@@ -23,6 +24,7 @@ function median(row,s){
  return a&&b?mix(a,b,n-j):a||b
 }
 export function buildSections(env,rows,sections,group){
+ const paths=env.trafficLanes=new Map()
  const batches=new Map(),material=streetMaterial(env),ground=env.grid.height
  function batch(x,z){
   const u=round(x/705),v=round(z/705),key=u+':'+v
@@ -31,9 +33,13 @@ export function buildSections(env,rows,sections,group){
  }
  for(const [key,[mode,records]]of Object.entries(sections)){
   const ri=+key,[id,name,type,width,lanes,one,,path]=rows[ri]
+  const record=laneSections(paths,id,lanes)
   const {at,L}=sampleWay(path),med=env.dividers[key]
   const walkway=mode<=9,waterfront=mode===11,major=mode===12||mode===11
   const shade=(one?-1:1)*((id==='w458969002'?16:id==='w458968998'?4:mode)*10+lanes)
+  const qing=id==='w1450146017',guohuo=id==='w1450146020',sipai=id==='w1450146019'
+  const theatre=id==='w458969018',promenade=id==='w303897681'
+  const longshan=id==='w313048439'||id==='w424802620'
   const baseY=walkway?.116:major?.164:type==='service'?.096:.119
   let prev=null,block=null,base=0
   for(let it=0;it<records.length;it++){
@@ -41,11 +47,23 @@ export function buildSections(env,rows,sections,group){
    const [ax,az]=at(s-.77),[x,z]=at(s),[bx,bz]=at(s+.77)
    const len=hypot(bz-az,bx-ax)||1
    const nx=(az-bz)/len,nz=(bx-ax)/len,dist=median(med,s)
-   const rim=width*.5
+   // Narrow the carriageway beside the theatre without moving its junctions.
+   const pinch=theatre?clamp(min((s-206)/12,(320-s)/15),0,1):0
+   const rim=width*.5-pinch
    let inside=dist?min(rim,dist*.5+.011):rim,outside=rim
    if(mode===10){inside+=1.03;outside-=.07}
    const bias=walkway?0:(outside-inside)*.5,half=walkway?rim:(outside+inside)*.5
-   const l=left*.05,r=right*.05
+   let l=left*.05,r=right*.05
+   if(theatre){l-=pinch*.96;r-=pinch*.96}
+   // Let the central slabs run through a wider field of edge setts at
+   // entrances. Preserve the lane axis and keep the original drains.
+   if(qing||guohuo||sipai){
+    const mouth=qing?min(s,abs(s-140.63),L-s):min(s,L-s)
+    const flare=1-clamp((mouth-2)/8,0,1)
+    const shoulder=(qing?2.95:3.37)+flare*1.03
+    l=max(l,shoulder);r=max(r,shoulder)
+   }
+   if(promenade&&s>81&&s<125)l=37.12
    const hl=floor((weight%121)/11)*.1,hr=(weight%11)*.1
    const h=waterfront?env.streetHeight:ground
    const centre=ground(x,z)
@@ -70,6 +88,11 @@ export function buildSections(env,rows,sections,group){
     // Extra vertices hold each edge on steep, triangulated ground.
     const gutter=mode===5
     vertex(-l,-.014,0,0,-1)
+    if(promenade){
+     // Extra samples across the bank plaza keep it close to the terrain.
+     const span=l-min(l*.74,5)
+     for(let j=1;j<8;j++)vertex(-l+span*j/8,-.014*(1-j/8))
+    }
     if(gutter){
      vertex(-min(l*.83,1.92),-.017,0,0,-.648)
      vertex(-min(l*.721,1.647),-.034,0,0,-.552)
@@ -100,6 +123,7 @@ export function buildSections(env,rows,sections,group){
     vertex(outside+.052,rightCurb,-1,0,hr)
     vertex(b,.66*rightCurb,0,0,hr)
     vertex(b,-.27,-1,2,hr)
+    record?.(line[3],line[4],line[5])
    }
    const data={line,s,x,z,shade,ri,half,fade,island,nx,nz,dual}
    if(prev){
@@ -114,6 +138,19 @@ export function buildSections(env,rows,sections,group){
       const sx=ground(X-.55,Z)-ground(X+.55,Z),sz=ground(X,Z-.55)-ground(X,Z+.55)
       const q=hypot(sx,1.1,sz)
       chunk.normal.push(sx/q,1.1/q,sz/q)
+     }else if(qing||guohuo||sipai){
+      const sx=ground(X-.6,Z)-ground(X+.6,Z),sz=ground(X,Z-.6)-ground(X,Z+.6)
+      const len=hypot(sx,1.2,sz)
+      chunk.normal.push(sx/len,1.2/len,sz/len)
+     }else if(longshan&&Z>2530){
+      // Tilt the road and kerb lighting to follow the existing descent.
+      // Blend in over 25 m, without moving pavement or car routes.
+      const t=clamp((Z-2530)/25,0,1),w=t*t*(3-2*t)/3
+      const ny=sqrt(1-face*face*.455625)
+      const sx=w*(ground(X-1.5,Z)-ground(X+1.5,Z))
+      const sz=w*(ground(X,Z-1.5)-ground(X,Z+1.5))
+      const u=nx*face*.675+ny*sx,v=nz*face*.675+ny*sz,q=hypot(u,ny,v)
+      chunk.normal.push(u/q,ny/q,v/q)
      }else chunk.normal.push(nx*face*.675,sqrt(1-face*face*.455625),nz*face*.675)
      }
      return first

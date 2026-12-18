@@ -1,3 +1,4 @@
+import {guestbook,countVisitors} from './guestbook.js'
 import {airPose,airDuration,airTitle} from './aerial.js'
 import {json,binary} from './io.js'
 import {clamp} from './geo.js'
@@ -19,7 +20,7 @@ const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(!!yes))
 const svg=(name,label='')=>'<i>'+icon(name)+'</i>'+label
 const {min,max,hypot,round,abs}=Math
 const timeNames={sun:'晴天',dusk:'黄昏',night:'夜景'}
-const simple=s=>s.toLowerCase().replace(/[\s·—、,，.。-]+/g,'').replaceAll('倒爬狮','倒扒狮').replaceAll('振丰塔','振风塔').replaceAll('振峰塔','振风塔')
+const simple=s=>s.toLowerCase().replace(/[\s·—、,，.。-]+/g,'').replaceAll('倒爬狮','倒扒狮').replaceAll('倒趴狮','倒扒狮').replaceAll('清洁堂','清节堂').replaceAll('振丰塔','振风塔').replaceAll('振峰塔','振风塔')
 const small=()=>innerWidth<=750
 const arrow=icon('right'),closeBtn=(cls='')=>'<button class="iconBtn '+cls+'" aria-label="关闭" data-cmd="exit">'+icon('close')+'</button>'
 export async function setup(env){
@@ -31,7 +32,7 @@ export async function setup(env){
  const hits=env?query.selection(env,scope,book):null
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const ui={env,scope,places,paths,book,chart,mode:'scene',selected:null,menu:null,panel:null,names:true,tour:null,clear:false,
-  visit,walk,tap,home,zoom,freeMotion,playPause,escape,closePanels,setTime,setWater,mapMode,open,bare,road,selectUnit,notice}
+  visit,walk,tap,commentPlace,home,zoom,freeMotion,playPause,escape,closePanels,setTime,setWater,mapMode,open,bare,road,selectUnit,notice}
  const labels=annotations(ui)
  ui.labels=labels
  if(env&&window.viewer===env)ui.inspectAt=hits.cast
@@ -41,6 +42,8 @@ export async function setup(env){
  const set=(id,action)=>$(id).addEventListener('click',action)
  goMode('scene')
  const kbd=bindControls(ui)
+ const showThread=guestbook()
+ countVisitors(labels.refresh)
  const flags=new URLSearchParams(location.search)
  function notice(msg,msec=2750){
   clearTimeout(after)
@@ -66,6 +69,7 @@ export async function setup(env){
   }
   hidden('mapTitle',!flat);hidden('mapScale',!flat)
   hidden('directory',!['places','search','walk'].includes(ui.panel))
+  hidden('guestbook',ui.panel!=='guestbook')
   hidden('manual',ui.panel!=='manual');hidden('join',ui.panel!=='join')
   hidden('options',ui.menu!=='scene');hidden('more',ui.menu!=='more')
   root.classList.toggle('hasPanel',!!ui.panel)
@@ -80,9 +84,15 @@ export async function setup(env){
    // Return keyboard focus to the control that opened a closing menu.
    const key=ui.menu==='more'?'moreBtn':'sceneBtn'
    if(ui.menu&&$(ui.menu==='more'?'more':'options').contains(document.activeElement))$(key).focus({preventScroll:true})
+   const leavingGuestbook=ui.panel==='guestbook'
+   if(leavingGuestbook&&!ui.selected){hits?.clear();chart.select(null)}
    ui.panel=null;ui.menu=null
    if(document.activeElement===search)search.blur()
    update()
+   if(leavingGuestbook){
+    const opener=ui.selected&&note.querySelector('[data-cmd=comments]')
+    ;(opener||$(ui.mode==='map'?'chart':'city')).focus({preventScroll:true})
+   }
   }
  }
  function open(key){
@@ -95,7 +105,7 @@ export async function setup(env){
   if(rig?.walker){rig.follow(false);syncBar()}
   ui.panel=key
   hidden('status',true)
-  if(key==='manual'||key==='join'){update();return}
+  if(key==='manual'||key==='join'||key==='guestbook'){update();return}
   search.value='';group='全部'
   const isWalk=key==='walk'
   $('drawerTitle').textContent=isWalk?'步行路线':key==='search'?'搜索安庆':'老城地标'
@@ -108,7 +118,7 @@ export async function setup(env){
   if(key==='search')search.focus({preventScroll:true})
  }
  function showPaths(){
-  result.innerHTML=paths.map(p=>'<button class="result" data-walk="'+p.id+'"><img alt="" width="73" height="54" loading="lazy" src="assets/path-'+p.id+'.webp"><span><strong>'+esc(p.title)+'</strong><small class="walkTip">'+prettyDistance(p.length)+' · '+esc(p.hint)+'</small></span>'+arrow+'</button>').join('')
+  result.innerHTML=paths.map(p=>'<button class="result" data-walk="'+p.id+'"><img alt="" width="73" height="54" loading="lazy" src="assets/path-'+esc(p.cover||p.id)+'.webp"><span><strong>'+esc(p.title)+'</strong><small class="walkTip">'+prettyDistance(p.length)+' · '+esc(p.hint)+'</small></span>'+arrow+'</button>').join('')
  }
  function renderItems(){
   const term=simple(search.value)
@@ -160,7 +170,7 @@ export async function setup(env){
   hits?.mark(building?item.id:null);chart.select(item)
   const kindIcon=mark?'pin':building?'building':'road'
   const title=esc(item.title),area=esc(item.area),more=esc(item.more||item.detail)
-  let markup='<div class="noteTop"><div><div class="sub">'+svg(kindIcon)+area+'</div><h2>'+title+'</h2></div>'+closeBtn()+'</div>'
+  let markup='<div class="noteTop"><div><div class="sub">'+svg(kindIcon)+area+'</div><h2>'+title+'</h2></div><button data-cmd="comments" aria-controls="guestbook" title="查看或写留言">'+svg('labels','留言')+'</button>'+closeBtn()+'</div>'
   markup+='<p'+(building?' class="value"':'')+'>'+esc(item.story)+'</p>'
   if(building)markup+='<p>'+more+'</p>'
   const actions=add.map(([k,name,img])=>'<button class="primary" data-cmd="'+k+'">'+svg(img,name)+'</button>')
@@ -206,15 +216,16 @@ export async function setup(env){
   if(w&&env&&ui.mode!=='walk')links.push(['along','去街上','walk'])
   showInfo(target,links)
  }
- async function selectUnit(id,spot){
+ async function selectUnit(id,spot,writing=false){
   endTour();const current=++token
   hits?.mark(id)
   try{
    const unit=env?await env.city.lookup(id):(await (cache??=json('data/units.json')))[id-1]
    if(current!==token||!unit)return
-   if(unit[0]==='a1136905580'){hits?.clear();showPlace(byID.get('post'));return}
-   if(unit[0].startsWith('oc-mint-')){hits?.clear();showPlace(byID.get('mint'));return}
+   const place=unit[0]==='a1136905580'?'post':unit[0].startsWith('oc-mint-')?'mint':null
+   if(place){hits?.clear();return writing?commentPlace(byID.get(place)):showPlace(byID.get(place))}
    const info=describeUnit(unit,id)
+   if(writing)return comment({...info,spot})
    const add=env&&ui.mode!=='walk'?[['building',ui.mode==='map'?'在三维中查看':'环看楼房','expand']]:[]
    showInfo({...info,spot},add)
   }catch{if(token===current)notice('暂时无法读取这栋楼的资料。')}
@@ -239,18 +250,35 @@ export async function setup(env){
   if(on)notice('点一下画面或按 Esc 恢复界面',2000)
   else{clearTimeout(after);hidden('status',true);labels.refresh()}
  }
- function tap(x,y){
+ function commentPlace(m){comment({...m,kind:'place'})}
+ function comment(item){
+  if(ui.tour)endTour()
+  if(ui.panel||ui.menu)closePanels()
+  if(item!==ui.selected){
+   clearInfo(true)
+   if(item.kind==='building')hits?.mark(item.id)
+   chart.select(item)
+  }
+  open('guestbook')
+  showThread(item)
+ }
+ function tap(x,y,writing=false){
   if(ui.clear){bare(false);return}
   if(ui.panel||ui.menu){closePanels();return}
   if(ui.tour)endTour()
-  const flat=ui.mode==='map',m=flat?chart.hit(x,y):hits.cast(x,y)
+  const flat=ui.mode==='map',m=flat?chart.hit(x,y,writing):hits.cast(x,y,writing)
   if(!m){clearInfo();return}
   if(m.far){clearInfo();notice('已到老城浏览边界，可转动视角看远景。');return}
   if(m.place){
    const site=byID.get(m.place)
-   if(site){showPlace(site);return}
+   if(site)return writing?commentPlace(site):showPlace(site)
   }
-  if(m.building){selectUnit(m.building,m);return}
+  if(m.building){selectUnit(m.building,m,writing);return}
+  if(writing){
+   if(m.road!==undefined&&streets[m.road])return comment({...describeRoad(streets[m.road]),row:streets[m.road]})
+   const road=book.nearest(m.x,m.z,42),name=streets[road]?.[1]
+   return comment({kind:'spot',code:round(m.x/30)+','+round(m.z/30),title:name?name+'附近':'老城一隅'})
+  }
   if(m.road!==undefined){road(m.road,m);return}
   clearInfo()
   if(flat){chart.center(m.x,m.z,chart.scale*1.49);return}
@@ -288,6 +316,7 @@ export async function setup(env){
   if(!button||!item)return
   const k=button.dataset.cmd
   if(k==='exit'){clearInfo();return}
+  if(k==='comments')return comment(item)
   if(k==='more'){
    const extra=note.querySelector('.extra')
    extra.hidden=!extra.hidden;button.setAttribute('aria-expanded',String(!extra.hidden))

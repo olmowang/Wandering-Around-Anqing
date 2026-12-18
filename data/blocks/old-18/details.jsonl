@@ -1,0 +1,13 @@
+{"kind":"route","id":"cb488931","order":958,"values":{"group":"longshan-beyond-xiaosu","name":"cb488931","frame":[-2284.68,1960.01,2.26225],"w":20.91,"d":14.94,"form":"longshanBeyondXiaosu","opts":{"section":"cream"}}}
+{"kind":"route","id":"cb367491","order":959,"values":{"group":"longshan-beyond-xiaosu","name":"cb367491","frame":[-2270.6,1930.47,2.11498],"w":31.37,"d":10.46,"form":"longshanBeyondXiaosu","opts":{"section":"eastStrip"}}}
+{"kind":"route","id":"oc-b2-0190","order":960,"values":{"group":"longshan-beyond-xiaosu","name":"oc-b2-0190","frame":[-2329.87,1930.23,-2.67794],"w":20.06,"d":17.62,"form":"longshanBeyondXiaosu","opts":{"section":"westWedge"}}}
+{"kind":"route","id":"gb3495","order":961,"values":{"group":"longshan-beyond-xiaosu","name":"gb3495","frame":[-2285.77,1853.29,-1.01676],"w":79.21,"d":24.37,"form":"longshanBeyondXiaosu","opts":{"section":"longBlock"}}}
+{"kind":"route","id":"gb3206","order":962,"values":{"group":"longshan-towards-linghu","name":"gb3206","frame":[-2161.76,1740.76,0.21869],"w":43.09,"d":11.85,"form":"longshanTowardsLinghu","opts":{"section":"eastSlate"}}}
+{"kind":"route","id":"gb3182","order":963,"values":{"group":"longshan-towards-linghu","name":"gb3182","frame":[-2237.18,1726.87,0.73501],"w":50.42,"d":17.49,"form":"longshanTowardsLinghu","opts":{"section":"westPale"}}}
+{"kind":"route","id":"gb3106","order":964,"values":{"group":"longshan-towards-linghu","name":"gb3106","frame":[-2224.8,1694.94,0.30893],"w":32.15,"d":15.65,"form":"longshanTowardsLinghu","opts":{"section":"westBrown"}}}
+{"kind":"route","id":"gb3030","order":965,"values":{"group":"longshan-towards-linghu","name":"gb3030","frame":[-2146.97,1665.16,0.31491],"w":49.96,"d":12.74,"form":"longshanTowardsLinghu","opts":{"section":"eastRed"}}}
+{"kind":"route","id":"gb2998","order":966,"values":{"group":"longshan-eastrows","name":"gb2998","frame":[-2139.43,1642.57,0.32987],"w":63.93,"d":11.91,"form":"longshanEastrows","opts":{"section":"south"}}}
+{"kind":"route","id":"gb3278","order":977,"values":{"group":"longshan-east-infill","name":"gb3278","frame":[-2166.86,1771.79,0.09738],"w":37.68,"d":25.09,"form":"longshanEastInfill","opts":{"bend":false}}}
+{"kind":"route","id":"gb3143","order":978,"values":{"group":"longshan-east-infill","name":"gb3143","frame":[-2138.97,1705.92,0.27757],"w":71.75,"d":34.61,"form":"longshanEastInfill","opts":{"bend":true}}}
+{"kind":"route","id":"gb3678","order":979,"values":{"group":"longshan-xiaosu-wing","name":"gb3678","frame":[-2217.66,1937.9,0.58431],"w":98.51,"d":11.06,"form":"longshanXiaosuWing","opts":{}}}
+{"id":"longshan-hotel233","kind":"route","order":985,"values":{"name":"龙山路233号酒店主楼","form":"longshanHotel233","frame":[-2227.1,1656.6,0.292],"w":33.75,"d":16.4,"opts":{}}}

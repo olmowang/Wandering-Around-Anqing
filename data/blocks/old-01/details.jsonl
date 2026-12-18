@@ -1,0 +1,4 @@
+{"id":"oc-c4-0659","kind":"route","order":510,"values":{"name":"安庆市立医院南院区门诊大楼","form":"municipalHospital","frame":[-1505.68,2511.8,0.2557],"w":70.91,"d":41.02,"opts":{"tower":[-1.6,-6.3,52,20.5],"towerOverview":true}}}
+{"id":"gb4952","kind":"route","order":679,"values":{"name":"人民路北侧临街建筑","form":"renminNorthExtension","frame":[-1615.87,2560.54,0.0915],"w":113.7,"d":24.19,"opts":{"profile":3}}}
+{"id":"gb4955","kind":"route","order":771,"values":{"name":"人民路北侧路口既有转角","form":"renminHospitalEast","frame":[-1369.51,2537.81,-1.37624],"w":72.94,"d":30.18,"opts":{"profile":0,"faces":[0,5,6]}}}
+{"id":"cb764811","kind":"route","order":772,"values":{"name":"人民路北侧西端窄体量","form":"renminHospitalEast","frame":[-1286.74,2553.59,-1.56658],"w":24.29,"d":10.56,"opts":{"profile":1,"faces":[0,3]}}}

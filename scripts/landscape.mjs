@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import { dirname, join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { MeshoptEncoder } from 'meshoptimizer'
+import {fitFrontage} from './frontages.mjs'
 import { distanceField, masks } from './coast.mjs'
 
 function files(root, stage) {
@@ -71,7 +72,8 @@ function vectors({ load, site, write }) {
 function streets({ load, rows, folder, json, work }, sources) {
   const records = ordered(folder('odbl/streets'), r => r.order, '道路')
   const roads = [], dividers = {}, paving = {}, decks = {}, lighting = []
-  for (const row of records) {
+  for (const source of records) {
+    const row=fitFrontage(source)
     const { order, osm, name, kind, width, lanes, oneWay, elevation, path } = row
     assert.equal(order, roads.length, '不能改变既有道路顺序')
     assert.equal(osm, sources.roads[order], '道路与 OSM 图层不一致，编号 ' + order)

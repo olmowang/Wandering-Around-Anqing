@@ -1,6 +1,7 @@
+import {longshanPlinth} from './longshan-plinth.mjs'
 import {revised,alongRoute} from './street-buildings.mjs'
 import {cornerReturn,returnWalls} from './qian-corners.mjs'
-import {extent,include,summary} from './block-envelope.mjs'
+import {extent,include,streamSubset,summary} from './block-envelope.mjs'
 import {renjiapo} from './wang-neighbour.mjs'
 import {parishApartment,gardenApartment} from './parish-neighbours.mjs'
 import {westMarket} from './dao-fronts.mjs'
@@ -54,6 +55,10 @@ function overview(offset,rect,base,h,col,rcol,type,seed,levels){
  B[k+14]=type;B[k+15]=seed;B[k+16]=col>>16;B[k+17]=col>>8;B[k+18]=col;B[k+19]=levels
  B[k+20]=rcol>>16;B[k+21]=rcol>>8;B[k+22]=rcol;B[k+23]=0
 }
+// Preserve the lower Qing fork's modeled historic frontage and ridge geometry.
+const qingForkRoofTones=new Map([
+ ['fr019',[0x6b6862,0x605e58]],['fr020',[0x646360,0x565855]],['fr021',[0x515358,0x494b4f]]
+])
 function structure(m,row){
  const [id,rings,rect,h,lv,name,seed,fine,pole]=row,type=names.indexOf(name),r=k=>rand(seed+k*7351)
  const key=registry[id-1][0],front=fronts.get(key),sidewalk=front?.review==='w1450146018',monument=front?.review==='w1450146016'
@@ -111,7 +116,7 @@ function structure(m,row){
  if(key.startsWith('iv')){wall=tint(0xeadccc,.91+.074*r(19));roof=0xc6bfb0}
  if(key.startsWith('wy')){wall=tint(0xe9d4b1,.9+.1*r(19));roof=0xbab4a8}
  if(key.startsWith('yj')){wall=tint(0xd2c1ad,.953+.07*r(19));roof=0xa69788}
- const revisedStreet=fine?revised(key):null
+ const revisedModel=revised(key),revisedStreet=fine?revisedModel:null
  if(revisedStreet){wall=revisedStreet.wall;roof=revisedStreet.roof}
  const levels=max(1,lv),A=cos(a),C=sin(a),side=p=>-(p[0]-x)*C+(p[1]-z)*A,along=p=>(p[0]-x)*A+(p[1]-z)*C
  const typSeed=design
@@ -123,12 +128,20 @@ function structure(m,row){
  const step=[3.16,2.9,3.2,3.23,3.35,2.45,5.22][type]*(.9+.22*r(7))
  const height=p=>eave+pitch*max(0,1-2*abs(side(p))/d)
  m.set(id,type,typSeed)
- overview(id-1,[x,z,w,d,a],g,h,wall,roof,type,typSeed,levels)
+ // For a deep podium with a much narrower upper mass, the one-box distant LOD
+ // tracks the tower silhouette rather than stretching the full footprint to its top.
+ let overviewRect=[x,z,w,d,a]
+ if(revisedModel?.opts.towerOverview){
+  const [u,v,span,depth]=revisedModel.opts.tower,[fx,fz,angle]=revisedModel.frame
+  overviewRect=[fx+u*cos(angle)-v*sin(angle),fz+u*sin(angle)+v*cos(angle),span,depth,angle]
+ }
+ overview(id-1,overviewRect,g,h,wall,roof,type,typSeed,levels)
  B[(id-1)*24+23]=(market?1:0)|(portal?2:0)|(singled?4:0)|corner
  if(!fine)return id
  if(revisedStreet){
   B[(id-1)*24+23]=64
   alongRoute(m,id,type,typSeed,revisedStreet,g,floorY,h,levels,rings)
+  if(key==='cm4601'){m.set(id,type,typSeed);longshanPlinth(m,key,rings[0],g,wall)}
   return id
  }
  if(returnWalls[key]){
@@ -203,6 +216,7 @@ function structure(m,row){
    }
   }
  }
+ if(key==='oc-d1-0779')longshanPlinth(m,key,rings[0],g,wall)
  const faces=triangles(rings)
  const expand=type===1?.40:type===0?.235:type===6?.28:.075
  const projected=(p,s)=>[p[0]-C*s*expand,height(p)-abs(s)*expand*pitch*2/d,p[1]+A*s*expand]
@@ -213,7 +227,7 @@ function structure(m,row){
    if(part.length<3||abs(polyArea(part))<.001)continue
    const uv=part.map(p=>[max(0,along(p)+w*.5),max(0,side(p)+d*.5)])
    const coords=part.map(p=>projected(p,side(p)*2/d))
-   m.face(coords,roof,thin?4:3,uv)
+   m.face(coords,qingForkRoofTones.get(key)?.[dir===1?0:1]??roof,thin?4:3,uv)
   }
  }
  if(pitch&&(market||singled||type===1&&w*d<520&&rings[0].length<9)){
@@ -293,7 +307,9 @@ for(let n=0;n<tileList.length;n++){
  }
  const path=dir+n+'.glb'
  const size=m.write(path,x,z,m.inscriptions?.length ? .006 : .02,{trades:m.trades,foliage:m.foliage,signs:m.inscriptions})
- spec.push([x,z,nid,rows.length,size,+rows.some(b=>b[7])])
+ const row=[x,z,nid,rows.length,size,+rows.some(b=>b[7])]
+ const subset=streamSubset(rows,m.data)
+ spec.push(subset?[...row,subset]:row)
  nid+=rows.length;vert+=m.total;tris+=m.idx.length/3
  bytes+=size;maxFile=max(maxFile,size)
 }

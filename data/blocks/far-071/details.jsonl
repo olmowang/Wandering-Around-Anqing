@@ -1,0 +1,4 @@
+{"id":"gangqing-school-north-gym","kind":"route","order":1240,"values":{"group":"renmin-east","name":"健康路小学港青路校区 · 北侧风雨操场临街翼","frame":[4945.31,1735.84,-0.217],"w":40,"d":36,"form":"renminGangqingNorth","opts":{"wing":"gym"}}}
+{"id":"gangqing-school-north-hall","kind":"route","order":1241,"values":{"group":"renmin-east","name":"健康路小学港青路校区 · 北侧多功能厅","frame":[4973.6,1719.94,-0.217],"w":14.6,"d":14.3,"form":"renminGangqingNorth","opts":{"wing":"hall"}}}
+{"id":"gangqing-school-north-teaching","kind":"route","order":1242,"values":{"group":"renmin-east","name":"健康路小学港青路校区 · 北侧教学翼","frame":[5002.94,1722.98,-0.217],"w":30.7,"d":15,"form":"renminGangqingNorth","opts":{"wing":"teaching"}}}
+{"id":"yilong-north-east-tower","kind":"route","order":1243,"values":{"group":"renmin-east","name":"宜龙滨江上品 · 第一排东侧住宅楼","frame":[4791.95,1759.04,-0.217],"w":29,"d":14.5,"form":"renminYilongNorth","opts":{}}}

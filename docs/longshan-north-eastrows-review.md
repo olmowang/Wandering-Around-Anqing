@@ -1,0 +1,6 @@
+# 龙山路 · 朝菱湖南路方向东侧三排
+Both private sources (Esri z18, Google z19) aligned to two unchanged mapped axes, with separate exact model footprints highlighted by unique colours.
+- gb2998 (old-18, z1642.57): dark low-contrast dark gray/brown roof range, adjacent bright red patches fall outside the orange ring, cannot move them onto this building.
+- gb2949 (old-26, z1617.51): dark gray cap with modest light-gray zone. The larger bright area crosses the cyan ring, and the two images differ in blue/gray appearance. Do not carry that saturated blue or all of the bright field onto this parcel.
+- gb2930 (old-26, z1597.64): bent, gray segmented band. The bright blue east patch grazes its survey line and supplier perspectives differ; Google missing far east edge coverage. Carry neutral shade zoning only, without assigning the ambiguous blue roof or a red roof. Existing style and height entries stay untouched. Exact opening rhythms or current use unverified.
+About 45m center-to-center after the prior batch. The northern road endpoint is another ~224 vertical model metres north (actual curved along-road distance a little longer). Large irregular gb2911 (z1580) and west-side oc-a2-0042/0044 contain multiple roof context; do not flatten. Next clearly separated east sequence farther north is gb2811/gb2763/gb2712/gb2676. No private source pixels included.

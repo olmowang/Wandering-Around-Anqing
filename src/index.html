@@ -30,8 +30,8 @@
 </head>
 <body>
 <main id="stage" aria-label="安庆老城三维漫游">
- <canvas id="city" tabindex="0" aria-label="三维城市场景，拖动旋转，右键平移，滚轮缩放。按问号查看操作。"></canvas>
- <canvas id="chart" tabindex="0" hidden aria-label="俯视路网，拖动平移，滚轮缩放。点击建筑可查高度。"></canvas>
+ <canvas id="city" tabindex="0" aria-label="三维城市场景，拖动旋转，右键单击留言，右键拖动平移，滚轮缩放。按问号查看操作。"></canvas>
+ <canvas id="chart" tabindex="0" hidden aria-label="俯视路网，拖动平移，滚轮缩放。点击建筑可查高度，右键单击留言。"></canvas>
  <div id="labels" aria-label="地标注记"></div>
  <header id="topline">
   <div class="placard glass" data-avoid>
@@ -67,6 +67,7 @@
   <button id="home"><i data-icon="home"></i><span>回到初始视角</span><kbd>H</kbd></button>
   <button id="mapBtn"><i data-icon="map"></i><span>路网</span><kbd>M</kbd></button>
   <button id="toggleLabels" aria-pressed="true"><i data-icon="labels"></i><span>注记</span><kbd>L</kbd></button>
+  <button id="toggleTraffic" hidden aria-pressed="false"><i data-icon="car"></i><span>动态车流</span><small></small></button>
   <button id="tour" aria-pressed="false"><i data-icon="tour"></i><span>地标巡游</span></button>
   <hr>
   <button id="help" aria-controls="manual" aria-expanded="false"><i data-icon="help"></i><span>操作说明</span><kbd>?</kbd></button>
@@ -95,6 +96,7 @@
    <p class="only3">按住左键或用单指拖动旋转，右键或双指拖动平移。滚轮或双指捏合缩放。轻点地面可拉近。</p>
    <p>点击地标读简介，点楼房查高度与来源，点道路看路名。在路网中拖动平移，点击空白位置拉近。</p>
    <div class="only3">
+    <p>沿江中路、沿江东路、人民路（宜城路以东）和菱湖南路有模拟车流。在「更多」中可暂停或恢复，开启系统减少动态效果时默认暂停。</p>
     <h3>从空中看老城</h3>
     <p>「航拍」从江边沿龙山路向北，转过校园和北正街，途经人民路，最后回到振风塔前。可拖动进度条、调速，或拖动画面接手镜头。菜单里的「地标巡游」则逐站介绍地标。</p>
     <p>第一次点击或拖动后开始播放背景音乐和风声，点音符可静音，网页会记住你的选择。天色改变时曲调随之切换，音量可调。</p>
@@ -102,6 +104,9 @@
     <p>在「步行」里选一条路线。拖动画面环顾，按住前后按钮移动，也可以按播放键自动前行。进度条能跳到沿线任意位置。沿西段江堤走近半圆露台时，可轻点台面走进去看江。</p>
     <p>自由视角限制在老城附近，越靠近边缘视角越高。点指南针转向北方。</p>
    </div>
+   <h3>给此处留言</h3>
+   <p>右键单击建筑、地标或街道，或在介绍卡片上点「留言」。手机可长按画面。空地按约 30 米见方分组。留言经站长审核后，会显示在原处的留言簿里。</p>
+   <p>累计访客按浏览器中的随机编号去重。更换设备或清除站点数据后可能再次计数。</p>
    <h3>截图和分享</h3>
    <p>菜单里的「隐藏界面」会收起全部按钮，仍可拖动取景。点一下画面或按 Esc 恢复。「分享」生成的链接带有当前视角、天色和水位。</p>
    <h3>快捷键</h3>
@@ -130,6 +135,18 @@
   </div>
   <div class="joinActions"><button id="copyPrompt"><i data-icon="copy"></i><span>复制模板</span></button><a href="https://github.com/olmowang/Wandering-Around-Anqing" class="textLink" target="_blank" rel="noopener">GitHub 仓库 <i data-icon="right"></i></a></div>
  </aside>
+ <aside id="guestbook" class="glass drawer" hidden data-avoid aria-labelledby="guestTitle">
+  <div class="drawerHead"><div><div class="guestLabel"><i data-icon="pin"></i>此处留言</div><h2 id="guestTitle"></h2></div><button class="iconBtn" data-close="guestbook" aria-label="关闭留言"><i data-icon="close"></i></button></div>
+  <div class="scroll">
+   <form id="guestForm">
+    <textarea id="guestBody" aria-label="留言内容" maxlength="280" rows="3" required placeholder="关于这里，你有什么想说的？"></textarea>
+    <div class="guestFields"><input id="guestName" type="text" maxlength="16" placeholder="署名（选填）" aria-label="署名（选填）" autocomplete="off"><small id="guestLength"></small><button type="submit" disabled>提交留言</button></div>
+    <p id="guestStatus" role="status"></p>
+   </form>
+   <div id="guestList" aria-live="polite"></div>
+   <button id="guestMore" hidden></button>
+  </div>
+ </aside>
  <article id="note" class="glass" hidden data-avoid aria-label="选中信息"></article>
  <section id="playback" class="glass" hidden data-avoid aria-label="漫游控制"></section>
  <nav id="dock" class="glass" aria-label="漫游工具" data-avoid>
@@ -142,6 +159,7 @@
   <span></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap<b class="contributors">贡献者</b></a>
   <span class="joinLink"></span><button id="joinLink" class="joinLink" aria-controls="join">参与共建</button>
  </footer>
+ <div id="visitors" data-avoid title="累计访客，按浏览器去重" hidden><i data-icon="people"></i>累计访客 <b></b></div>
  <div id="status" role="status" hidden data-avoid></div>
  <div id="mapScale" data-avoid hidden></div>
 </main>

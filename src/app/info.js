@@ -6,7 +6,7 @@ const streetType={tertiary:'城区道路',residential:'街巷',service:'支路',
 export function describeUnit(unit,id){
  const [uid,h,via,src,kind,floors,name,fine]=unit
  const title=name||usage[kind]||'普通建筑'
- return {kind:'building',id,title,area:fine?'老城街坊':'外围概略模型',story:'约 '+Number(h).toFixed(1)+' 米'+(floors?'  ·  约 '+floors+' 层':''),
+ return {kind:'building',id,title,area:fine?'街坊建筑':'外围概略模型',story:'约 '+Number(h).toFixed(1)+' 米'+(floors?'  ·  约 '+floors+' 层':''),
   more:uid.startsWith('oc-mint-')?'原造币厂办公楼，2022 年迁至南侧地块。层数含阁楼，轮廓和高度依据规划面积、平移实拍与建成照片估算。':uid.startsWith('oc-chun-')?'参考总平面图、楼层资料和交付实景手工绘制。层数按楼群资料分配，单栋位置与高度为估算。':'高度来自'+(heights[via]||'分类推算')+'，轮廓来自'+(forms[src]||'多源校对')+'。层数与用途为建模参考。',code:uid}
 }
 export function describeRoad(row){

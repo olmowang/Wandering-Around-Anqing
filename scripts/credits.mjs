@@ -19,7 +19,7 @@ export function credits(stage){
    })
    return '<tr><th scope="row">'+label+'</th>'+cells.join('')+'</tr>'
   })
-  return '<table class="stats"><thead><tr><th scope="col">来源</th><th scope="col">老城精细区</th><th scope="col">全场景</th></tr></thead><tbody>'+rows.join('')+'</tbody><tfoot><tr><th scope="row">合计</th><td>'+format(core.length)+'</td><td>'+format(units.length)+'</td></tr></tfoot></table>'
+  return '<table class="stats"><thead><tr><th scope="col">来源</th><th scope="col">精细建模单元</th><th scope="col">全场景</th></tr></thead><tbody>'+rows.join('')+'</tbody><tfoot><tr><th scope="row">合计</th><td>'+format(core.length)+'</td><td>'+format(units.length)+'</td></tr></tfoot></table>'
  }
  const layers=read(join(stage,'checks/open-layers.json')).layers
  const links=Object.entries(files).map(([name,title])=>{

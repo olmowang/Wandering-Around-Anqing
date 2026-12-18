@@ -1,0 +1,10 @@
+{"id":"go1178724602","kind":"route","order":922,"values":{"group":"renmin-east","name":"人民路南侧 · 沿街楼1","frame":[-803.66,2612.96,-0.05632],"w":63.81,"d":22.22,"form":"midSouthRow","opts":{"variant":0}}}
+{"id":"go1178605893","kind":"route","order":923,"values":{"group":"renmin-east","name":"人民路南侧 · 沿街楼2","frame":[-736.99,2611.09,-0.05117],"w":52.14,"d":14.09,"form":"midSouthRow","opts":{"variant":1}}}
+{"id":"go1178724548","kind":"route","order":924,"values":{"group":"renmin-east","name":"人民路南侧 · 沿街楼3","frame":[-659.39,2615.2,0.03482],"w":65.96,"d":16.98,"form":"midSouthRow","opts":{"variant":2}}}
+{"id":"go1178724564","kind":"route","order":925,"values":{"group":"renmin-east","name":"人民路南侧 · 沿街楼4","frame":[-603.49,2613.2,-0.182],"w":34.83,"d":19.23,"form":"midSouthRow","opts":{"variant":3}}}
+{"id":"go1178730005","kind":"route","order":929,"values":{"group":"renmin-east","name":"湖心南路口 · 临街折角楼","frame":[-891.935,2560.7200000000003,0],"w":34.31000000000006,"d":39.74000000000024,"form":"lakefrontNorth","opts":{"variant":0}}}
+{"id":"go1178729976","kind":"route","order":930,"values":{"group":"renmin-east","name":"人民路北侧 · 深进深楼","frame":[-855.23,2567.8,0],"w":30.019999999999982,"d":24.519999999999982,"form":"lakefrontNorth","opts":{"variant":1}}}
+{"id":"go1178724552","kind":"route","order":931,"values":{"group":"renmin-east","name":"人民路北侧 · 窄进深长楼","frame":[-815.975,2572.545,0],"w":45.25,"d":12.430000000000291,"form":"lakefrontNorth","opts":{"variant":2}}}
+{"id":"go1178730004","kind":"route","order":932,"values":{"group":"renmin-east","name":"人民路北侧 · 深色平顶长楼","frame":[-730.8050000000001,2565.115,0],"w":56.370000000000005,"d":28.389999999999873,"form":"lakefrontNorth","opts":{"variant":3}}}
+{"id":"go1178724605-lakefront-split","kind":"route","order":936,"values":{"group":"renmin-east","name":"湖心南路口 · 人民路南侧横楼","frame":[-864.7,2616.4,0],"w":43.9,"d":23.8,"form":"lakeElbowFront","opts":{}}}
+{"id":"pa01","kind":"route","order":1211,"values":{"group":"renmin-east","name":"人民路东段南侧 · 西侧临街长楼","frame":[-548.86,2614.62,-0.01737],"w":52.51,"d":17.82,"form":"renminEastTwins","opts":{"east":false}}}

@@ -6,12 +6,12 @@
 {"id":"gb4261","h":4,"source":"gba","levels":1,"kind":"factory","seed":242449625}
 {"id":"gb4202","h":4.4,"source":"gba","levels":1,"kind":"factory","seed":86785860}
 {"id":"gb4253","h":7.5,"source":"gba","levels":2,"kind":"lane","seed":116106287}
-{"id":"a1302043839","h":11,"source":"gba","levels":3,"kind":"office","seed":96320032}
+{"id":"a1302043839","h":16.9,"source":"manual","levels":3,"kind":"office","seed":96320032}
 {"id":"gb4396","h":6.4,"source":"gba","levels":2,"kind":"block","seed":117765088}
 {"id":"gb4608","h":5.3,"source":"gba","levels":2,"kind":"block","seed":218939615}
 {"id":"gb4602","h":3.2,"source":"gba","levels":1,"kind":"lane","seed":123800717}
 {"id":"gb4563","h":12,"source":"type","levels":4,"kind":"block","seed":139499399}
-{"id":"gb4551","h":11.2,"source":"cnbh","levels":4,"kind":"block","seed":59122860}
+{"id":"gb4551","h":1.85,"source":"manual","levels":1,"kind":"courtyard","seed":59122860}
 {"id":"gb4625","h":12,"source":"type","levels":4,"kind":"block","seed":253138462}
 {"id":"gb4665","h":4,"source":"gba","levels":1,"kind":"lane","seed":37210448}
 {"id":"gb4710","h":5,"source":"gba","levels":2,"kind":"lane","seed":216387193}

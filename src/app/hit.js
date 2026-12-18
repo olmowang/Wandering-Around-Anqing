@@ -3,7 +3,7 @@ import {uniform} from './model.js'
 export function selection(env,scope,roads){
  const ray=new T.Raycaster(),uv=new T.Vector2(),picked=uniform(env,'picked',-1)
  function clear(){picked.value=-1;env.invalidate?.()}
- function cast(x,y){
+ function cast(x,y,writing=false){
   uv.set(x*2/env.screen.w-1,1-y*2/env.screen.h)
   ray.setFromCamera(uv,env.camera)
   ray.far=Math.min(4800,Math.max(2340,env.camera.position.y*2.6))
@@ -19,7 +19,8 @@ export function selection(env,scope,roads){
   const {x:u,y:h,z:v}=main.point,dist=scope.test(u,v).distance
   const point={x:u,y:h,z:v,distance:main.distance}
   if(main.object.userData.landmark)return {...point,place:main.object.userData.landmark}
-  if(dist>71)return {far:true,...point}
+  // Detailed frontage meshes can extend beyond the camera boundary.
+  if(dist>71&&!(writing&&main.object.userData.building))return {far:true,...point}
   if(main.object.userData.building){
    const id=main.object.geometry.attributes.styleId.getX(main.face.a)
    return {...point,building:id}

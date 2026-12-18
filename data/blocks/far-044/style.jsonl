@@ -3,9 +3,6 @@
 {"id":"gb4949","h":17.8,"source":"cmab","levels":6,"kind":"block","seed":54219150}
 {"id":"gb4904","h":6.5,"source":"gba","levels":2,"kind":"lane","seed":127063777}
 {"id":"gb4946","h":7.8,"source":"gba","levels":3,"kind":"block","seed":261142025}
-{"id":"cb764403","h":17,"source":"cbmf","levels":6,"kind":"block","seed":39142201}
-{"id":"cb764431","h":20.8,"source":"cbmf","levels":7,"kind":"block","seed":156526449}
-{"id":"cb764436","h":7.8,"source":"checked","levels":2,"kind":"lane","seed":56911333}
 {"id":"gb5358","h":3,"source":"rule","levels":1,"kind":"lane","seed":226272062}
 {"id":"go1178724673","h":17.4,"source":"cmab","levels":6,"kind":"block","seed":187339387}
 {"id":"go1178724674","h":10.6,"source":"gba","levels":3,"kind":"block","seed":188963130}
@@ -51,3 +48,13 @@
 {"id":"cm12272","h":20.9,"source":"cmab","levels":7,"kind":"block","seed":23353540}
 {"id":"cm12273","h":30.4,"source":"cmab","levels":10,"kind":"block","seed":114429721}
 {"id":"gb5317","h":23.7,"source":"gba","levels":8,"kind":"block","seed":120352811}
+{"id":"renmin-changjiangyue-west-middle","h":30.3,"source":"floors","levels":9,"kind":"block","seed":912620}
+{"id":"renmin-changjiangyue-east-middle","h":83.3,"source":"floors","levels":26,"kind":"tower","seed":912621}
+{"id":"renmin-changjiangyue-east","h":83.3,"source":"floors","levels":26,"kind":"tower","seed":912622}
+{"id":"renmin-48-redbrick","h":16.9,"source":"floors","levels":5,"kind":"office","seed":481958}
+{"id":"renmin-48-bridge-front","h":7.8,"source":"manual","levels":3,"kind":"block","seed":28451370}
+{"id":"renmin-48-bridge-yard","h":7.8,"source":"manual","levels":3,"kind":"block","seed":28451371}
+{"id":"renmin-yintai-corner","h":10,"source":"manual","levels":3,"kind":"office","seed":1640345}
+{"id":"gb4939-east-split","h":10.3,"source":"gba","levels":3,"kind":"block","seed":122886913}
+{"id":"gb5032-east-split","h":19.7,"source":"gba","levels":6,"kind":"block","seed":970324123}
+{"id":"gb4942-east-small-split","h":10,"source":"gba","levels":3,"kind":"office","seed":1640348}

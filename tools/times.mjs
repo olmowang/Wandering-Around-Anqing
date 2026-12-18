@@ -50,11 +50,31 @@ export function times({f,h,base,w,d,wall,roof}){
   coping(g,W0,d0,y,.521,stone)
  }
  const cen=2.525,rad=7.772,angle=.798,width=rad*sin(angle),drum=q.at(cen,0,-rad*cos(angle))
- const C=0xa7c7c8,H0=9.04,P=3.332
+ // The 520 Renmin street photos show pale jade infill behind terracotta
+ // lower bands, gold pilaster caps, and a dark frame around the window pairs.
+ // Road-facing tiers only: the east, rear and all estimated roof depths stay as-is.
+ const C=0xa7c7c8,vermillion=0xb74b3e,lightStone=0xc5b2a4,H0=9.04,P=3.332
  for(let side of sides){
   const start=side<0?-W:cen+width,end=side<0?cen-width:W
   const L=end-start,B=L/5
-  shops(q,start,end,5,5.418,[0x674438,0x4c545c,0x794341,0x405e7e,0x6f584a],side>0?3:2)
+  const shopColors=[0x674438,0x4c545c,0x794341,0x405e7e,0x6f584a]
+  if(side<0){
+   // The west portal is visible in two public street-facing photos.
+   // Trim proportions are visual estimates; the entrance stays in one bay.
+   const bay=q.at(start+B/2,0,0),span=B-.34,charcoal=0x2e3033,bronze=0x937553
+   bay.panel(0,2.133,.19,span-.22,3.88,0x2f3839)
+   windows(bay,0,.27,3.98,.217,span-.55,4,2,0x414a4c)
+   for(const k of sides){
+    bay.block(k*(span/2-.105),.45,.21,.61,0,5.16,charcoal)
+    bay.box(k*(span/2-.232),2.575,.761,.048,5.04,.043,bronze)
+   }
+   bay.box(0,4.597,.46,span,1.12,.59,charcoal)
+   bay.box(0,4.055,.762,span-.37,.052,.045,bronze)
+   for(let j=0;j<4;j++)bay.box(span/2-.63-j*.168,4.587,.762,.052,.783,.045,bronze)
+   bay.box(0,.082,.281,span-.32,.164,.48,granite)
+   // Preserve the original random stream and palette assignments for bays 2–5.
+   shops(q,start+B,end,4,5.418,shopColors.slice(2).concat(shopColors.slice(0,2)),21)
+  }else shops(q,start,end,5,5.418,shopColors,3)
   q.box((start+end)*.5,6.987,.264,L,3.224,.672,0xbca895)
   q.box((start+end)*.5,8.798,.413,L+.061,.313,1.262,pearl)
   for(let i=0;i<5;i++){
@@ -62,15 +82,23 @@ export function times({f,h,base,w,d,wall,roof}){
    for(let j=0;j<4;j++){
     const y=H0+P*j
     b.panel(0,y+1.694,.046,B-.084,3.329,C,5)
+    const red=j<2||(side<0&&i===0)
+    if(red){
+     // Projection of the clad spandrel, interrupted by actual recessed glazing.
+     b.box(0,y+.505,.202,B-.365,.662,.271,vermillion)
+     b.block(0,.157,B*.17,.214,y+.735,y+P-.075,vermillion)
+    }
     for(let k of sides){
      const U=k*B*.316
      if(i===0&&k===-1||i===4&&k===1||j<2&&k===1)continue
-     windows(b,U,y+.182,y+2.667,.138,B*.194,2,2,0x48505a)
+     b.box(U,y+1.751,.104,B*.214,1.909,.151,0x64645f)
+     windows(b,U,y+1.004,y+2.548,.194,B*.181,2,2,0x59656a)
     }
-    b.box(0,y+.206,.106,B,.719,.321,stone)
+    if(!red)b.box(0,y+.206,.106,B,.719,.321,lightStone)
    }
    b.block(-B/2,.127,.432,.517,8.639,s,stone)
-   b.box(-B/2,s-.217,.293,.78,.562,.799,gold)
+   b.box(-B/2,s-.217,.293,.842,.477,.799,gold)
+   b.box(-B/2,s-.492,.259,.644,.105,.582,pearl)
    coin(b,22.374,1.146)
    for(let k=0;k<8;k++){
     const pt=t=>[(B*.5-.219)*cos(t),21.724+1.976*sin(t),.294]
@@ -85,6 +113,7 @@ export function times({f,h,base,w,d,wall,roof}){
    const y=H0+j*P
    b.panel(0,y+1.683,.106,v+.096,P+.023,i===2||i===7?0x515c62:C,5)
    b.box(0,y+.163,.128,v+.113,.781,.327,stone)
+   if(j<2)b.box(0,y+.586,.235,v+.09,.561,.245,vermillion)
   }
   b.box(0,23.912,.144,v+.116,3.561,.367,stone)
   b.box(0,25.538,.206,v+.096,.346,.446,0x878683)

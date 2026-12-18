@@ -45,7 +45,13 @@ export function bank({f,w,d,h,base,wall,roof,lv}){
   a.block(i*2.476,.515,.121,.073,podium-.1,cap-1.09,edge)
  }
  a.panel(0,65.76,.057,17.34,1.506,body,10)
- a.text('交通银行',0,65.735,.096,9.465,1.48,0x445773,0,{modern:true,edge:true})
+ // The street photo establishes the sign layout, not exact dimensions.
+ const crownInk=0x445773,mark=a.at(-4.78,65.77,.08)
+ mark.beam([0,0,0],[0,0,.056],.59,crownInk,22,1,.59,true)
+ mark.beam([0,-.1,.056],[0,-.1,.067],.393,body,22,1,.393,true)
+ mark.panel(.036,-.291,.074,.228,.61,crownInk)
+ a.text('交通银行',.94,65.95,.096,9.18,1.01,crownInk,0,{modern:true,edge:true})
+ a.text('BANK OF COMMUNICATIONS',.94,65.255,.096,9.18,.275,crownInk,0,{modern:true,numerals:true})
  for(let q of [b,c,e]){
   const n=q===c?8:5
   for(let j=0;j<n;j++){

@@ -1,0 +1,11 @@
+{"id":"cb764504","kind":"route","order":610,"values":{"name":"人民路南侧蓝顶临街楼","form":"renminBlueSlab","frame":[-1090.94,2611.45,0.01956],"w":50.7,"d":16.59,"opts":{}}}
+{"id":"go1178729965","order":611,"kind":"route","values":{"name":"人民路蓝顶楼东邻","form":"renminBlueEast","frame":[-1037.99,2610.61,-0.00175],"w":56.13,"d":14.06,"opts":{}}}
+{"id":"gb5084","order":612,"kind":"route","values":{"name":"人民路蓝顶楼南侧院落楼","form":"renminBlueCourt","frame":[-1098.62,2637.14,-0.00043],"w":43.46,"d":12.48,"opts":{}}}
+{"id":"qaG04-137","kind":"route","order":687,"values":{"name":"人民路北侧临街建筑","form":"renminHuxinFront","frame":[-1128.75,2565.15,0.00725],"w":41.41,"d":12.6,"opts":{"profile":0}}}
+{"id":"qaG04-138","kind":"route","order":688,"values":{"name":"人民路北侧临街建筑","form":"renminHuxinFront","frame":[-1086.6,2565.5,0.00964],"w":41.52,"d":12.6,"opts":{"profile":1}}}
+{"id":"cb764714","kind":"route","order":689,"values":{"name":"人民路北侧临街建筑","form":"renminHuxinFront","frame":[-1033.22,2568.73,0.02263],"w":36.97,"d":13.73,"opts":{"profile":2}}}
+{"id":"gb4980","kind":"route","order":690,"values":{"name":"人民路北侧临街建筑","form":"renminHuxinFront","frame":[-977.13,2574.01,-0.14662],"w":47.94,"d":16.24,"opts":{"profile":3}}}
+{"id":"cb764491","kind":"route","order":933,"values":{"group":"renmin-east","name":"湖心南路以西 · 边巷紧凑楼","frame":[-1199.99,2612.26,0],"w":14.79,"d":14.79,"form":"lakewestSouth","opts":{"variant":0}}}
+{"id":"gb5035","kind":"route","order":934,"values":{"group":"renmin-east","name":"湖心南路以西 · 长屋面低楼","frame":[-1160.37,2618.88,0],"w":64.37,"d":15.37,"form":"lakewestSouth","opts":{"variant":1}}}
+{"id":"go1178729957","kind":"route","order":935,"values":{"group":"renmin-east","name":"人民路南侧 · 湖心南路口折角楼","frame":[-980.37,2617.04,0],"w":62.7,"d":29.49,"form":"lakewestSouth","opts":{"variant":2}}}
+{"id":"qaG04-134","kind":"route","order":773,"values":{"name":"人民路北侧浅蓝相间街墙","form":"renminHospitalEast","frame":[-1255.25,2564,0.00966],"w":41.42,"d":12.6,"opts":{"profile":2,"faces":[1]}}}

@@ -9,8 +9,13 @@ const paint={
 // The external gallery has an open back, a recessed opening in each bay
 // and a solid guard panel below the rail. It reads clearly in oblique light.
 export function classroom({f,h,w,d,base,lv,opts,seed}){
- const {school:k,stair=0,compact=false}=opts
- const [rear,balcony,wall,cream,glass,roof]=paint[k]
+ const {school:k,stair=0,compact=false,whiteGallery=false}=opts
+ // 2026 Longshan Road entrance view: pale slabs and nearly continuous recessed
+ // openings on the five-storey north hall. Unseen faces retain the existing
+ // generic window positions, with their palette inferred from the same shell.
+ const [rear,balcony,wall,cream,glass,roof]=whiteGallery
+  ?[0xe1e0d8,0xe0e0d8,0xcecec6,0xeeede7,0x4c5b5d,0x858580]
+  :paint[k]
  const roofY=h-.47,lo=.341,maxD=compact?1.35:2.043
  const D=d-maxD,pitch=(roofY-lo)/lv
  const F=f.at(0,0,-maxD*.5),[a,left,b,right]=faces(F,w,D)
@@ -22,12 +27,13 @@ export function classroom({f,h,w,d,base,lv,opts,seed}){
  for(let j=0;j<lv;j++){
   const Y=lo+j*pitch
   const stripe=j?balcony:wall
+  if(whiteGallery&&j>0)A.box(0,Y+.182,maxD-.065,L-.01,.224,.214,tint(cream,.976))
   A.box(0,Y-.039,.548*maxD,L+.121,.23,maxD*1.157,cream)
   A.panel(0,Y+pitch*.487,.029,L,pitch*.919,tint(rear,.701))
   for(let i=0;i<n;i++){
    const u=(i+.5-n*.5)*p
-   const subs=i%3===1&&p>4.01
-   const w0=p*(subs?.531:.765)
+   const subs=!whiteGallery&&i%3===1&&p>4.01
+   const w0=p*(whiteGallery ? .91 : subs ? .531 : .765)
    windows(A,u+(subs?-.58:0),Y+(j?.9:.702),Y+pitch-.39,.058,w0,subs?4:5,2,tint(glass,.775+rand(seed+53*i+j)*.156))
    if(subs){
     A.panel(u+p*.346,Y+1.278,.052,.975,2.442,iron)
@@ -42,7 +48,7 @@ export function classroom({f,h,w,d,base,lv,opts,seed}){
   }
  }
  for(let j=0;j<=n;j++){
-  A.block((j-n*.5)*p,maxD-.107,.327,.468,.035,roofY+.217,k===4?0xd98c8b:cream)
+  A.block((j-n*.5)*p,maxD-.107,.327,.468,.035,roofY+.217,k===4&&!whiteGallery?0xd98c8b:cream)
   if(k===4)A.block((j-n*.5)*p,maxD+.134,.102,.053,.061,roofY+.227,cream)
  }
  // Window rows on the opposing classroom side remain visible from the next street.

@@ -53,15 +53,8 @@
 {"id":"lane-bank","h":67.2,"source":"manual","levels":17,"kind":"office","seed":53019708}
 {"id":"lane-green","h":30.6,"source":"manual","levels":8,"kind":"office","seed":242624132}
 {"id":"lane-greennorth","h":16.9,"source":"manual","levels":5,"kind":"block","seed":102953417}
-{"id":"fr045","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":107744640}
 {"id":"cb766129","h":11.2,"source":"rule","levels":3,"kind":"arcade","seed":107293041}
 {"id":"cm5414","h":8.3,"source":"cmab","levels":2,"kind":"arcade","seed":254745996}
-{"id":"fr046","h":12.3,"source":"manual","levels":3,"kind":"arcade","seed":35285025}
-{"id":"cb766229","h":16.3,"source":"checked","levels":5,"kind":"block","seed":70900759}
-{"id":"cm5411","h":7.8,"source":"cmab","levels":2,"kind":"arcade","seed":32553427}
-{"id":"oc-c2-0487","h":12.1,"source":"manual","levels":3,"kind":"arcade","seed":24994901}
-{"id":"cb766061","h":11.2,"source":"rule","levels":3,"kind":"arcade","seed":167336697}
-{"id":"oc-c2-0560","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":266388294}
 {"id":"lane-times","h":25.3,"source":"manual","levels":7,"kind":"office","seed":206990740}
 {"id":"lane-corner","h":20.65,"source":"manual","levels":6,"kind":"block","seed":119340681}
 {"id":"lane-gqwest","h":14.953,"source":"manual","levels":4,"kind":"office","seed":63024101}
@@ -93,3 +86,4 @@
 {"id":"cb767349","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":3927213}
 {"id":"cb767378","h":12.4,"source":"cbmf","levels":4,"kind":"block","seed":175605355}
 {"id":"oc-b2-0163","h":12.5,"source":"manual","levels":4,"kind":"block","seed":62128889}
+{"id":"oc-renmin-bank528","h":38.2,"source":"rule","levels":9,"kind":"office","seed":5281227}

@@ -18,3 +18,7 @@
 {"kind":"arcade","id":"oc-dn-1041","order":69,"values":{"review":"dananmen","flavor":4,"angle":0.39859}}
 {"kind":"arcade","id":"oc-dn-1042","order":70,"values":{"review":"dananmen","flavor":2,"angle":1.9743863267948965}}
 {"kind":"arcade","id":"oc-dn-1043","order":71,"values":{"review":"dananmen","flavor":2,"angle":1.9843863267948967}}
+{"kind":"route","id":"cb763954","order":945,"values":{"group":"longshan-approach","name":"cb763954","frame":[-2634.57,2706.75,1.89101],"w":20.91,"d":10.46,"form":"longshanApproach","opts":{"section":"soot"}}}
+{"kind":"route","id":"cb763826","order":946,"values":{"group":"longshan-approach","name":"cb763826","frame":[-2640.05,2725.4,1.79591],"w":10.46,"d":7.47,"form":"longshanApproach","opts":{"section":"paleSide"}}}
+{"kind":"route","id":"cb763755","order":955,"values":{"group":"longshan-bank-end","name":"cb763755","frame":[-2644.22,2737.32,0.8203],"w":7.47,"d":4.48,"form":"longshanBankEnd","opts":{"section":"smallNorth"}}}
+{"kind":"route","id":"cb763509","order":956,"values":{"group":"longshan-bank-end","name":"cb763509","frame":[-2660.16,2779.11,1.6241],"w":6.34,"d":6.34,"form":"longshanBankEnd","opts":{"section":"smallSouth"}}}
