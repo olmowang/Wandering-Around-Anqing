@@ -50,8 +50,9 @@ pnpm run preview
 静态场景可独立运行。留言与访客总数使用同源的可选接口。接口不可用时不显示虚构的访客数，留言会提示服务不可用。
 
 - **本机检查**　运行 `pnpm run preview` 后打开[本机地图](http://127.0.0.1:4173/)和[本地测试审核页](http://127.0.0.1:4173/review)。测试数据仅存于忽略提交的 `.cache/community.sqlite`，不进入网站构建。提交后在审核页刷新，选择通过或驳回。重新打开原处的留言簿查看结果。已通过的留言可撤下。
-- **上线准备**　在单独的 D1 数据库执行 [community.sql](scripts/community.sql)，将库以 `COMMUNITY` 绑定给 Pages 生产环境，随后按原有 Git 集成构建。预览分支不要共用生产数据库。仓库根目录的 `functions/api` 提供公开接口，`dist/_routes.json` 将调用限制为 `/api/*`。无需把登录凭据写进网站。详见 [Pages 绑定](https://developers.cloudflare.com/pages/functions/bindings/)与[路由说明](https://developers.cloudflare.com/pages/functions/routing/)。
-- **线上审核**　只在可信的本机启动，使用已有 D1 读写权限的 cf CLI 登录会话。设置环境变量 `COMMUNITY_D1_ID` 为生产数据库 UUID，运行 `pnpm run review`，打开[线上审核的本机入口](http://127.0.0.1:4174/review)，用完按 Ctrl+C。此服务仅监听本机，不要转发端口。公开网站没有审核接口。
+- **上线准备**　在单独的 D1 数据库执行 [community.sql](scripts/community.sql)，将库以 `COMMUNITY` 绑定给 Pages 生产环境，随后按原有 Git 集成构建。预览分支不要共用生产数据库。仓库根目录的 `functions/api` 提供公开接口，`dist/_routes.json` 将调用限制为 `/api/*`、`/admin` 和 `/admin/*`。无需把登录凭据写进网站。详见 [Pages 绑定](https://developers.cloudflare.com/pages/functions/bindings/)与[路由说明](https://developers.cloudflare.com/pages/functions/routing/)。
+- **线上审核**　打开[审核后台](https://anqing.54gov.com/admin)，使用授权邮箱的验证码或对应的 Cloudflare 账号登录。可在手机上通过、驳回、撤下和翻页，使用完毕可点「退出登录」。不依赖本机服务。
+- **管理员配置**　将站点的 `/admin` 和 `/admin/*` 绑定到同一 Cloudflare Access 自托管应用，仅允许指定的单个邮箱。生产环境配置 `REVIEW_HOST`（站点主机名）、`REVIEW_ISSUER`（含 HTTPS 的 Access 团队域名，无尾斜杠）、`REVIEW_AUD`（该应用的 AUD）和 `REVIEW_OWNER_SHA256`（去除首尾空白、转小写后的邮箱的 UTF-8 SHA-256 小写十六进制摘要）。[服务端验证](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)使用团队公钥；更换管理员需同步更新 Access 策略和环境配置并重新部署。配置缺失时禁止访问。勿将个人邮箱、会话凭据或生产数据库绑定放入仓库和预览环境。
 - **统计口径**　从启用统计起，每个浏览器在当前域名的本地存储中生成随机编号，数据库仅保存其摘要。更换浏览器、域名、设备或清除存储可能重复计数，禁用存储则仅读总数。该值为近似累计访客，无法追溯启用前的访问，也无法完全排除自动请求。
 - **数据范围**　普通楼房按稳定编号、地标按 ID、道路按路段编号归组，其余位置按 30 米网格归组。正文最多 280 字符，署名可不填。留言、审核状态和提交时间保存在数据库。对同一来源作短时限频，记录按小时变化的地址摘要，一小时以上的限频记录在后续提交时清理。驳回或撤下仅改变状态。
 
