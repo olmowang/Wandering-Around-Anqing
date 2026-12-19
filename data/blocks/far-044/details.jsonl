@@ -16,3 +16,10 @@
 {"id":"gb4946","kind":"route","order":928,"values":{"group":"renmin-east","name":"人民路北侧 · 车行入口西边低楼","frame":[278.205,2552.205,0],"w":75.59,"d":37.44999999999982,"form":"sheetNorth","opts":{"variant":2,"streetFinish":{"edges":[4,5],"row":"cloth","upper":"cages","top":3.746}}}}
 {"id":"gb4942","kind":"route","order":940,"values":{"group":"renmin-east","name":"新河桥东 · 北侧西楼","frame":[494.33000000000004,2548.955,0],"w":40.339999999999975,"d":24.970000000000255,"form":"bridgeNorthPair","opts":{"east":false}}}
 {"id":"gb4942-east-small-split","kind":"route","order":941,"values":{"group":"renmin-east","name":"新河桥东 · 北侧浅色楼","frame":[538.0,2554.535,0],"w":36,"d":13.75,"form":"bridgeNorthPair","opts":{"east":true}}}
+{"id":"renmin-48-portico","kind":"route","order":2320,"values":{"group":"renmin-east","name":"48号电商文化园 · 入口连廊","frame":[320,2561.916,0],"w":7.384,"d":5.886,"form":"parkGate","opts":{}}}
+{"id":"gb4904","kind":"route","order":2321,"values":{"group":"renmin-east","name":"旧厂区后排","frame":[289.785,2531.9,0],"w":36.03,"d":9.38,"form":"avenueHouse","opts":{"tone":"annex","front":[1]}}}
+{"id":"gb4879","kind":"route","order":2322,"values":{"group":"renmin-east","name":"旧厂区后排","frame":[339.2,2520.95,0],"w":15.68,"d":12.48,"form":"avenueHouse","opts":{"tone":"annex","front":[1]}}}
+{"id":"cb764471","kind":"route","order":2330,"values":{"group":"renmin-east","name":"渡江路口 · 加油站罩棚","frame":[598.21,2609.22,-0.79038],"w":23.9,"d":17.92,"form":"fillingStation","opts":{}}}
+{"id":"go1178724656","kind":"route","order":2331,"values":{"group":"renmin-east","name":"新河东岸 · 临街后排","frame":[585.055,2641.59,0],"w":87.39,"d":27.24,"form":"avenueHouse","opts":{"tone":"grey","front":[3]}}}
+{"id":"go1178724653","kind":"route","order":2333,"values":{"group":"renmin-east","name":"新河东岸 · 临街后排","frame":[468.105,2642.11,0],"w":42.57,"d":29.88,"form":"avenueHouse","opts":{"tone":"annex","front":[0]}}}
+{"id":"go1178724654","kind":"route","order":2334,"values":{"group":"renmin-east","name":"新河东岸 · 临街后排","frame":[513.585,2636.29,0],"w":38.53,"d":23.66,"form":"avenueHouse","opts":{"tone":"annex","front":[]}}}

@@ -10,7 +10,10 @@ const records=readdirSync(new URL('../data/'+streets,import.meta.url)).filter(f=
 const length=points=>points.slice(1).reduce((s,[x,z],i)=>s+Math.hypot(x-points[i][0],z-points[i][1]),0)
 test('frontage sections cover their streets in order and leave source data intact',()=>{
  const affected=records.filter(row=>fitFrontage(row)!==row)
- assert.equal(affected.length,5)
+ assert.deepEqual(affected.map(row=>row.osm).sort(),[
+  'w458969026','w458969018','w1011269737','w1011269740',
+  'w1011269738','w1011269739','w547968830'
+ ].sort())
  for(const original of affected){
   const source=structuredClone(original),row=fitFrontage(source)
   assert.deepEqual(source,original)

@@ -16,10 +16,70 @@ function ribbons(q,w,x0,x1,rise,bar=0){
  q.box(0,rise-.091,.395,w+.095,.25,.888,ivory)
  q.box(0,rise-1.42,.157,w,.237,.327,rose)
  if(bar===1){
-  q.panel(0,10.011,.211,w+.029,7.151,0x6b443e)
+  q.panel(0,10.011,.211,w+.029,7.151,0x572d31)
   q.box(0,13.611,.259,w+.087,.242,.417,jamb)
   q.box(0,6.347,.337,w+.156,.396,.623,silver)
  }
+}
+// The corner is an LED display. Use an original river skyline here so
+// no single sponsor, dated message or photograph is fixed to the building.
+function cornerScreen(q,w,i){
+ const c=i-9.5,lit=0xe3b976,red=0x843b34
+ for(const y of [6.556,13.414])q.box(0,y,.307,w+.028,.047,.061,lit,0,7)
+ for(const y of [6.773,13.162])q.panel(0,y,.238,w+.034,.023,0x9c6b55)
+ if(i===4||i===15)q.box((i===4?-1:1)*w*.487,9.997,.261,.076,6.922,.079,alloy)
+ for(let k=0;k<7;k++){
+  const x=(k-3)*w/7,seed=i*7+k
+  const height=.154+rand(seed)*.983+(seed%12===0?1.107:0)
+  q.panel(x,7.409+height*.5,.246,w/7+.013,height,seed%5?0x9d5041:0xb76845)
+  if(height>1.35)q.panel(x,7.559+height,.262,.021,.45,lit)
+ }
+ for(let j=0;j<3;j++){
+  const H=t=>7.127+.153*j+.066*sin(1.18*t+j*.3)+.098*sin(.53*t)
+  q.bar([-w*.51,H(c-.5),.293],[w*.51,H(c+.5),.293],.034,.059,j===1?red:lit,1,true)
+ }
+ if(i>=8&&i<=11){
+  q.text('安庆百货'[i-8],0,10.761,.315,1.853,1.934,0xffe4b9,0,{edge:true,bold:true,neon:true})
+  q.panel(0,9.376,.263,w+.036,.038,lit)
+ }else{
+  for(const k of [-1,1]){
+   const y=10.32+(i-4)%3*.197
+   q.panel(k*w*.24,y,.281,.623,.043,lit)
+   q.panel(k*w*.24,y,.282,.043,.457,lit)
+  }
+ }
+}
+function displayWindow(s,v,i){
+ const left=i===2||i===7,W=v-.231
+ s.box(0,2.379,.226,v+.016,4.191,.145,0xcac6b7)
+ s.panel(0,2.271,.304,W,3.618,0x36434a,5)
+ for(const k of [-1,1]){
+  s.box(k*W*.499,2.253,.347,.079,3.836,.128,0x887255)
+  s.box(0,2.271+k*1.84,.344,W+.086,.09,.116,0xc1aa89)
+ }
+ if(left){
+  s.panel(0,2.374,.347,W-.197,3.062,i===7?0x315565:0x873932)
+  s.box(0,.804,.415,W-.291,.322,.181,0x978363)
+  // A folded fan in the two deep poster boxes.
+  for(let j=0;j<13;j++){
+   const a=(j-6)*.163
+   s.bar([0,1.927,.379],[.746*sin(a),1.927+.746*cos(a),.379],.041,.071,0xd8bb84)
+  }
+  s.panel(0,3.072,.38,W*.636,.055,0xd1bd97)
+  s.panel(0,3.301,.38,W*.423,.097,0xd1bd97)
+ }else{
+  s.panel(0,3.622,.326,W-.207,.533,0x46555a)
+  s.box(0,.7,.391,W-.126,.357,.251,0x8b806c)
+  for(const k of [-1,1]){
+   const x=k*.361,y=k<0?1.248:1.48
+   s.box(x,y,.407,.513,2*y-1.702,.116,0x73604f)
+   s.box(x,2*y-.856,.434,.561,.044,.156,0xe7d1a8)
+   s.box(x,2*y-.648,.433,.424,.348,.129,k>0?0xa44f43:0xbfa580)
+   for(const u of [-1,1])s.box(x+.104*u,2*y-.411,.454,.027,.136,.033,alloy)
+   s.box(x,2*y-.342,.454,.233,.024,.038,alloy)
+  }
+ }
+ s.box(0,4.16,.414,v-.426,.059,.091,0xffdfae,0,7)
 }
 function waveEntry(e){
  // Glazed moving-stair hood and yellow fascia at the base of the east return.
@@ -42,7 +102,7 @@ export function xinbai({f,h,w,d,base,opts,roof,wall}){
  for(let j=0;j<=16;j++)p.push([U+R*sin(j*PI/32),V+R*cos(j*PI/32)])
  p.push([W,-D])
  f.prism(p,base,lid,marble,roof)
- const q=f.at(0,0,D),u=f.at(W,0,V,-PI/2)
+ const q=f.at(0,0,D)
  const a=-W+4.1,L=U-a
  // Main front, entry fan, glass doors and shallow covered sidewalk.
  for(let i=0;i<19;i++){
@@ -53,6 +113,11 @@ export function xinbai({f,h,w,d,base,opts,roof,wall}){
  }
  windows(q,(U+a)/2,.22,5.184,.077,L-.038,32,3,0x57626a)
  windows(q,-4.865,7.458,14.173,.112,29.156,17,4,0x868278)
+ for(let j=0;j<29;j++){
+  const x=(U+a)*.5+(j-14)*L/29
+  q.box(x,2.515,.213,.071,5.092,.218,0x7d7d71)
+  if(j%3===0)q.box(x,4.868,.356,.923,.126,.187,0xffdfa2,0,7)
+ }
  q.box(-4.567,5.435,.833,32.27,.369,2.426,0xaa8667)
  q.box(-4.567,5.685,1.188,32.411,.158,2.023,0xcdb680)
  q.box(-4.616,6.318,.396,31.96,1.254,.638,0xad4133)
@@ -85,13 +150,8 @@ export function xinbai({f,h,w,d,base,opts,roof,wall}){
   s.box(0,5.691,.273,v+.064,.522,.721,rose)
   s.box(-v*.496,2.765,.133,.049,5.391,.082,0x817868)
   for(const y of [.351,1.29,3.427,4.819])s.box(0,y,.165,v+.042,.066,.107,0x827d6e)
-  if(i%4===2)s.box(0,3.583,.221,v-.13,1.946,.142,0x81604b)
-  if(i>3&&i<16){
-   for(const z of [6.472,13.462])s.box(0,z,.349,v+.047,.042,.072,0xcfaa68,0,7)
-   for(let j=0;j<3;j++)s.box(0,7.21+.267*j,.228,v+.051,.029,.031,0x885c46)
-   const p=k=>[k*v*.51,9.239+.896*Math.sin(.626*(i+k*.5)),.297]
-   s.bar(p(-1),p(1),.131,.126,0xb18c60)
-  }
+  if(i===2||i===5||i===7||i===10||i===12)displayWindow(s,v,i)
+  if(i>3&&i<16)cornerScreen(s,v,i)
   ribbons(s,v,U+t,U+t+v,lid+.752,i>3&&i<16?1:0)
  }
  curves(f,U,V,R,0,PI/2,16,panel)
@@ -136,6 +196,20 @@ export function xinbai({f,h,w,d,base,opts,roof,wall}){
  t.box(0,34.719,.359,10.73,1.473,.241,0x55727d)
  t.box(-.72,9.227,.564,11.845,11.332,.64,0x817b74)
  t.box(-9.472,9.124,.511,6.355,11.107,.528,0x9d574e)
+ // Frame the stair return in blue glass and pale perforated stone panels.
+ for(let j=0;j<7;j++)for(const k of [-1,1]){
+  const y=15.645+j*3.191
+  t.panel(-8.532+k*1.763,y,.692,1.067,3.123,0x4c6269,5)
+  t.box(-8.532+k*2.48,y,.634,.219,3.12,.287,0xbfb9aa)
+  for(const n of [-1,0,1])t.panel(-8.522+k*.557,y+n*.639,.791,.326,.063,0xafa592)
+ }
+ for(let j=0;j<8;j++){
+  const a=.608*j
+  t.panel(-9.522,6.108+a,.823,4.817-.171*j,.117,0xb76950)
+ }
+ for(const x of [-11.973,-6.923])t.box(x,9.161,.88,.068,10.675,.061,0xd3bda6)
+ t.panel(-9.476,12.213,.841,3.442,.157,0xe2ccad)
+ t.panel(-9.476,11.693,.841,1.874,.137,0xd6bd99)
  t.box(-.72,14.565,.769,11.969,.391,.735,silver)
  t.text('HUAWEI',-.662,9.026,.935,7.625,1.337,0xe8e2d8,0,{modern:true,edge:true,numerals:true})
  for(let x of [23.96,26.42]){

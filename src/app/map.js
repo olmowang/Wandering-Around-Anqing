@@ -1,3 +1,4 @@
+import {joinXinhe} from './renmin-bridge.js'
 import {binjiang} from './longshan.js'
 import {indexedBounds} from './occlusion.js'
 import {riverStages,floodMargin} from './river.js'
@@ -157,7 +158,7 @@ function renderRoads(rows,env,profile,sections){
     const cross=side<0?-(inner+medianPaving+pathWidth):outer+pav+pathWidth
     const X=x-dz/len*cross,Z=z+dx/len*cross
     const hh=(type==='primary'||type==='secondary'||type==='tertiary')?env.streetHeight(X,Z):height(X,Z)
-    const y=heights?heights[i]:roadGrade(id,hh,X,Z,raised)+(raised?.18:major?.165:walk?.095:.12)
+    const y=heights?heights[i]:joinXinhe(id,X,roadGrade(id,hh,X,Z,raised)+(raised?.18:major?.165:walk?.095:.12))
     const k=at+(side<0?0:3)
     samples[k]=X;samples[k+1]=y;samples[k+2]=Z
     samples[at+(side<0?6:7)]=cross-bias

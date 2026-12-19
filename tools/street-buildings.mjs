@@ -1,3 +1,7 @@
+import {xieShuiSpan,xieShuiGate} from './renmin-xieshui.mjs'
+import {yingjiangFu,yingjiangPortal,yingjiangHall} from './yingjiang-fu.mjs'
+import {fillingStation} from './renmin-station.mjs'
+import {renminGate} from './renmin-gate.mjs'
 import {avenueHouse,fitStreet,lakeCorner} from './renmin-avenue.mjs'
 import {entryPavilion,hospitalCorner} from './renmin-foyers.mjs'
 import {longRow} from './longshan-shops.mjs'
@@ -69,7 +73,7 @@ import {hotel529} from './hotel-529.mjs'
 import {bank528} from './bank-528.mjs'
 import {opera633} from './opera-633.mjs'
 import {theatre559} from './theatre-559.mjs'
-import {renmin48} from './renmin-48.mjs'
+import {renmin48,parkGate} from './renmin-48.mjs'
 import {bridgeYard} from './renmin-48-bridge.mjs'
 import {bridgeEast} from './renmin-bridge-east.mjs'
 import {yinTaiCorner} from './renmin-yintai-corner.mjs'
@@ -100,6 +104,12 @@ const palette={
  renminHospitalEast:[renminHospitalEast,0xaaa499,0x898579],
  renminSouthCampus:[renminSouthCampus,0xb7aa97,0x81796f],
  renminC66:[renminC66,0xa39b8e,0x777571],
+ xieShuiSpan:[xieShuiSpan,0xbabbb3,0x878985],
+ xieShuiGate:[xieShuiGate,0xbabbb3,0x878985],
+ yingjiangFu:[yingjiangFu,0xb39372,0x777675],
+ yingjiangPortal:[yingjiangPortal,0xb4a18e,0x74716f],
+ yingjiangHall:[yingjiangHall,0x7b8b8d,0x96958f],
+ fillingStation:[fillingStation,0xd3d2cb,0xada998],
  yinTaiCorner:[yinTaiCorner,0xb8afa0,0x5e5751],
  dujiangRow:[dujiangRow,0xbcb6a8,0x605a53],
  dujiangSouth:[dujiangSouth,0xb9ad96,0x756d61],
@@ -111,6 +121,7 @@ const palette={
  bridgeYard:[bridgeYard,0xaaa294,0x72706a],
  renminMidNorth:[renminMidNorth,0xb7ab9b,0x7c7368],
  longshanBranch:[longshanBranch,0xd0c8b5,0x88857c],
+ parkGate:[parkGate,0x78412a,0x674337],
  renmin48:[renmin48,0xa26d55,0x57514d],
  theatre559:[theatre559,0xa9a69e,0xa65239],
  longshanEastrows:[longshanEastrows,0xbab3a8,0x625a54],
@@ -145,6 +156,7 @@ const palette={
  longshanNorth:[longshanNorth,0xbcb6a6,0x79736a],
  renminHuxinFront:[renminHuxinFront,0xa99f92,0x665c5b],
  xiaosuCorner:[xiaosuCorner,0xb9aca0,0x77776f],
+ renminGate:[renminGate,0x875347,0x675a4d],
  avenueHouse:[avenueHouse,0xb8ac9e,0x676966],
  lakeCorner:[lakeCorner,0xc7bba4,0x716f6a],
  entryPavilion:[entryPavilion,0x818586,0x617779],

@@ -1,3 +1,6 @@
+import {xinheGrounds} from './renmin-grounds.mjs'
+import {renminSpan,bridgeHeight} from '../anqing-river/dist/app/renmin-bridge.js'
+import {renminBridge} from './renmin-bridge.mjs'
 import {binjiang} from '../anqing-river/dist/app/longshan.js'
 import {makeBinjiang} from './binjiang.mjs'
 import {read,save,Mesh,H,out,mix,clamp,tint,rand,polyArea} from './geometry.mjs'
@@ -44,6 +47,10 @@ function compile(j){
  if(!(j in spec)&&r!==2)return
  const points=roadAxis(row),len=points.length,labels=spec[j]||[6.3,true],water=labels[0],city=labels[1]
  if(len<2)return
+ if(renminSpan.includes(id)){
+  grades[j]=points.map(([x])=>round(bridgeHeight(x)*1000)/1000)
+  return
+ }
  if(id===binjiang){
   const y=makeBinjiang(batch(...points[0]),rows)
   grades[j]=points.map(()=>round(y*100)/100)
@@ -148,11 +155,18 @@ function compile(j){
 }
 for(let j=0;j<rows.length;j++)compile(j)
 banks()
+// A separate near tile keeps the detail precision through both forecourts.
+// Small railing-only tiles are not included in the published street index.
+const xinhe=new Mesh()
+xinhe.name='人民路桥与新河两岸'
+renminBridge(xinhe)
+xinheGrounds(xinhe)
+sections.set('xinhe',{m:xinhe,X:480,Z:2581,local:false,range:737,radius:307})
 const manifest=[]
-for(const {m,X,Z,local} of sections.values()){
+for(const {m,X,Z,local,range,radius} of sections.values()){
  if(!m.total)continue
  const name='b'+manifest.length+'.glb',size=m.write(out+'map/'+name,X,Z,.009)
- manifest.push([X,Z,name,size,local?490:2480,local?482:1610])
+ manifest.push([X,Z,name,size,range??(local?490:2480),radius??(local?482:1610)])
 }
 save(out+'grades.json',grades);save(out+'elevated.json',manifest)
 console.log('bridge axes',Object.keys(grades).length,'files',manifest.length,'bytes',manifest.reduce((s,a)=>s+a[3],0))

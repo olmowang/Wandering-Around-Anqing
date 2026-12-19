@@ -1,3 +1,5 @@
+import {shrubbery} from './planting.mjs'
+import {renminGrounds} from './renmin-grounds.mjs'
 import {schoolStreet} from './jin-grounds.mjs'
 import {qingPassages} from './qing-passages.mjs'
 import {bankPlaza} from './bank-528.mjs'
@@ -51,11 +53,34 @@ for(const [x,z,a] of read('work/chun-planters.json')){
  f.box(0,.124,0,5.875,.386,1.91,0xa7a094)
  f.box(0,.345,0,6.03,.126,2.08,0xd1cdc2)
  f.box(0,.429,0,5.517,.097,1.558,0x615744)
- for(let j=-4;j<=4;j++)if(j)f.box(.591*j,.507+.071*rand(j+414),0,.636,.48+rand(j+818)*.188,1.534,tint(0x637643,.847+.315*rand(j+17)))
+ if(z<2610){
+  // The low planting and semicircular iron arches are visible from
+  // above the junction. Keep the plinth out of the centre walk.
+  for(const k of [-1,1])shrubbery(f.at(k*1.489,0,0),2.292,1.307,.465,.467,round(x*13+k),0x5b793e)
+  const marble=0x475850
+  for(const v of [-.194,.194]){
+   for(const k of [-1,1])f.box(k*2.15,1.14,v,.069,1.53,.073,marble)
+   const point=j=>[2.15*Math.cos(j*Math.PI/16),1.904+1.541*Math.sin(j*Math.PI/16),v]
+   for(let j=0;j<16;j++){
+    f.bar(point(j),point(j+1),.076,.097,marble)
+    if(v>0&&j%2===0){
+     const [u,y]=point(j)
+     f.box(u,y,0,.063,.081,.448,marble)
+    }
+   }
+  }
+  for(let i=0;i<14;i++){
+   const x=-2.41+i*.371
+   for(let s of [-1,1])f.pole(x,.648*s,.674,.944+rand(i+19)*.093,.094,(i+s)%3?0x984639:0xddae52,6,1,.172)
+  }
+ }else{
+  for(let j=-4;j<=4;j++)if(j)f.box(.591*j,.507+.071*rand(j+414),0,.636,.48+rand(j+818)*.188,1.534,tint(0x637643,.847+.315*rand(j+17)))
+ }
 }
 schoolStreet(groups.get('-2496,1872').m)
 qingPassages(groups.get('-2496,2496').m)
 bankPlaza(new Frame({mesh:groups.get('-2496,2496').m,lod:2}))
+renminGrounds(groups)
 const tiles=[]
 let tris=0
 for(const {x,z,m,file} of groups.values()){

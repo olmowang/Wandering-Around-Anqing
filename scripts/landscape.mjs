@@ -110,7 +110,9 @@ function streets({ load, rows, folder, json, work }, sources) {
   json('fixture', {
     cross: groups.cross.filter(r => r.active).map(crossing),
     signals: groups.signals.map(r => [r.x, r.z, r.angle, r.width, r.road]),
-    lights: groups.lights.filter(r=>!inLongshanRoad(r.x,r.z)).map(r => [r.x, r.z, r.angle, r.side, r.style]),
+    lights: groups.lights.filter(r=>!inLongshanRoad(r.x,r.z)).map(r => [
+      // Keep the lamp on the west edge of the school crossing.
+      r.n===954 ? -637.46 : r.x, r.z, r.angle, r.side, r.style]),
     roads: lighting
   })
   // 保留原始测量数值的精度书写，尤其是湖岸法线分量中的负零。
@@ -166,7 +168,7 @@ function objects({ load, rows, folder, site, work }) {
   })))
   // The south-facing sign, zebra crossing and the narrow commercial
   // entrance occupy former inferred planting positions. Keep the other rows.
-  const cornerGaps=new Set([5450,5485,5486,5504,5278,5311,5312,3356,3357,3388,9768,9769,9813])
+  const cornerGaps=new Set([5450,5485,5486,5504,5278,5311,5312,3356,3357,3388,9768,9769,9813,14025])
   const trees = ordered(folder('trees'), r => r[0], '树木')
     .filter(([n,x,z])=>!cornerGaps.has(n)&&!inLongshanRoad(x,z))
   const woods = Buffer.alloc(trees.length * 8)

@@ -1,3 +1,4 @@
+import {eastLanding,joinXinhe,bridgeHeight,renminSpan} from './renmin-bridge.js'
 import {isLongshan,longshanSection,approach} from './longshan.js'
 import {laneSections} from './traffic-lanes.js'
 import * as T from '../lib/three.js'
@@ -41,6 +42,8 @@ export function buildSections(env,rows,sections,group){
   const qing=id==='w1450146017',guohuo=id==='w1450146020',sipai=id==='w1450146019'
   const theatre=id==='w458969018',promenade=id==='w303897681'
   const longshan=isLongshan(id)
+  const east=id==='w303897682'||id==='w547968829'
+  const landing=east||eastLanding(id),span=renminSpan.includes(id)
   const baseY=walkway?.116:major?.164:type==='service'?.096:.119
   let prev=null,block=null,base=0
   for(let it=0;it<records.length;it++){
@@ -56,7 +59,6 @@ export function buildSections(env,rows,sections,group){
    // On Renmin East the two mapped axes are only about 7.5 m apart.
    // Retain three lanes on either side and the crossings. Shorten the
    // outer asphalt to leave the setback before the existing tree line.
-   const east=id==='w303897682'||id==='w547968829'
    if(east){
     const blend=clamp(min(s,L-s)/21,0,1)
     outside=mix(outside,4.728,blend)
@@ -81,7 +83,7 @@ export function buildSections(env,rows,sections,group){
    let height=baseY
    if(mode===9&&s>185)height=.143
    const dual=one&&(dist>0||join)
-   const fade=floor(weight/121)*.1
+   const fade=east&&x>411?1:floor(weight/121)*.1
    const island=join?0:dual?dist-2*inside:0
    let line=[]
    function vertex(u,up=0,face=0,zone=0,trans=0){
@@ -92,7 +94,7 @@ export function buildSections(env,rows,sections,group){
      y=mix(stair.low,stair.top,q)-height-.009
     }
     if(waterfront&&nz>.64&&u>0)y=max(y,h(x,z))
-    const Y=approach(id,X,Z,ground,y+height+up)
+    const Y=span?bridgeHeight(X)+up:landing?joinXinhe(id,X,y+height)+up:approach(id,X,Z,ground,y+height+up)
     const point=[X,Y,Z,u-bias,zone,trans,face]
     line.push(point)
    }

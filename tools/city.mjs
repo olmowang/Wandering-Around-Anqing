@@ -160,7 +160,7 @@ function structure(m,row){
   B[(id-1)*24+23]=64;mintHouse(m,id,g,floorY);return id
  }
  if(key.startsWith('oc-chun-')){
-  B[(id-1)*24+23]=64;handOver(m,id,typSeed,rings,rect,g,floorY,h,levels);return id
+  B[(id-1)*24+23]=64;handOver(m,id,typSeed,rings,rect,g,floorY,h,levels,key);return id
  }
  if(/^oc-eastcourt-107[12]$/.test(key)){
   B[(id-1)*24+23]=64

@@ -1,10 +1,11 @@
 // Project actual gables and roof surfaces into a small, conservative camera
 // height field. Separately test 3-height swept walks against the source triangles.
+import {neighbourAudit} from './neighbour-audit.mjs'
 import {bookSpacing} from './book-spacing.mjs'
 import {Footway} from '../anqing-river/dist/app/paths.js'
 import {geometry} from '../anqing-river/dist/app/model.js'
 import {envelope} from '../anqing-river/dist/app/city.js'
-import {out,read,save} from './geometry.mjs'
+import {out,read,save,H} from './geometry.mjs'
 import * as T from '../anqing-river/dist/lib/three.js'
 import fs from 'node:fs'
 const {min,max,ceil,round,floor,sin,cos,hypot,abs}=Math
@@ -14,7 +15,9 @@ const spots=new Map(),trails=read(out+'paths.json'),errors=[]
 const key=(x,z)=>(x>>3)+(z>>3)*4096
 const meters=(n,d)=>Math.floor((n-d)/C)
 const swept=[]
-const aisle=bookSpacing(read(out+'units.json'))
+const units=read(out+'units.json')
+const aisle=bookSpacing(units)
+const neighbours=neighbourAudit(read('work/oldrows.json'),units,read('work/along-route.json'),H)
 for(const trail of trails){
  let s=0
  for(let j=1;j<trail.line.length;j++){
@@ -106,6 +109,7 @@ function face(source,unit,camera=true){
 async function test(name,camera){
  const g=await geometry(new Uint8Array(fs.readFileSync(out+name)).buffer)
  aisle.inspect(name,g)
+ if(name.startsWith('block/'))neighbours.inspect(g)
  const p=g.attributes.position,ids=g.index.array,sty=g.attributes.styleId
  for(let j=0;j<ids.length;j+=3){
   const i=ids[j]
@@ -136,6 +140,10 @@ for(const [,,name] of read(out+'street-index.json').quays)if(name.startsWith('r'
 for(const [,,name] of read(out+'street-index.json').yards)await test('map/'+name,false)
 const bookLane=aisle.verify()
 console.log('劝业场右巷',bookLane)
+const report=neighbours.report()
+save('checks/neighbours.json',report)
+console.log('临街立面与邻楼',JSON.stringify(report))
+if(!report.vertices||report.conflicts.length)throw Error('检查临街建筑与邻楼的间距，详见 neighbours.json')
 // Pack nonnegative heights into length, value pairs. Keep the table small
 // enough to decode synchronously without an image or a canvas readback.
 const stream=[]

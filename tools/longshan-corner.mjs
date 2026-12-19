@@ -330,7 +330,7 @@ export function mintWing({f,w,d,h,base,roof}){
   if(j===1)continue
   const L=q.width,n=Math.max(3,Math.round(L/2.87))
   if(j===0){
-   shops(q,-L/2,L/2,4,4.21,[0x424242,0x64594f,0x474a47,0x76736c])
+   shops(q,-L/2+.185,L/2-.109,4,4.21,[0x424242,0x64594f,0x474a47,0x76736c])
    q.box(0,3.918,.331,L,.927,.649,0xd4d3c7)
    for(let i=0;i<4;i++){
     const x=L*((i+.5)/4-.5)

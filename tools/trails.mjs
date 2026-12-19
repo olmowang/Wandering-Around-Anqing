@@ -176,7 +176,7 @@ export function paths(){
   longshan(),{...bridgeTrail(),aliases:'天桥 龙山路天桥'},innerTrail(),...schoolWalks(),
   {...neighbourhood('bank528','徽商银行 · 人民路广场','从步行街走近柱廊，经西侧拱窗到自助银行。',bankApproach(),3,21),aliases:'人民路528号 徽商银行安庆分行'},
   {...neighbourhood('xinhua','劝业场 · 书店门前','从人民路转进小广场，绕过树池，看新华书店的三连拱。',bookApproach(),31,11),aliases:'前言后记 新华书店 劝业场'},
-  {...neighbourhood('xinhuali','劝业场 · 书店右巷','从小广场转向住宅，沿着书店的侧墙往里走。',bookLane(),9,12,.58),aliases:'书店右侧 住宅 书店旁巷'},
+  {...neighbourhood('xinhuali','劝业场 · 书店右巷','从小广场转向住宅，沿着书店的侧墙往里走。',bookLane(),23,9,.58),aliases:'书店右侧 住宅 书店旁巷'},
   sample('renmin','人民路步行街','沿步行街向东，经过劝业场旧址。',renmin,13,1125,312,0,2,2.87),
   renminEast(),
   sample('waterfront','沿江路堤顶','从大堤上看振风塔和下游的桥。',top,-1613,-640,-1495,0,2,.51),

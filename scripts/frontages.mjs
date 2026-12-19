@@ -1,3 +1,4 @@
+import {renminSpan} from '../src/app/renmin-bridge.js'
 // Local display adjustments only. Keep source ways, order and the downloadable
 // geographic layer intact. Distances along a section are in decimetres.
 const metres=([x,z],[u,v])=>Math.hypot(u-x,v-z)
@@ -36,11 +37,16 @@ export function fitFrontage(row){
   })
   return {...row,path:line,section:[14,records.concat(tail)]}
  }
+ if(renminSpan.includes(osm)){
+  // Use the same coloured lane surface across the expansion joints. The
+  // independent bridge generator supplies both pavements and the railings.
+  return {...row,section:[12,samples(path,s=>[Math.round(s*10),0,0,1210])]}
+ }
  if(['w1011269738','w1011269739','w547968830'].includes(osm)){
-  // Continue the detailed sidewalks beyond the bridge. Leave the bridge
-  // itself and all elevated decks to the deck generator.
+  // The bridge ends are uninterrupted carriageway. Fade crosswalks and
+  // kerbs only at the road junctions, not at the expansion joints.
   const dual=!!row.oneWay
-  const nodes=dual?[0,166]:[0,189,537,749,791]
+  const nodes=dual?[osm==='w1011269738'?0:166]:[0,189,537,749,791]
   const records=samples(path,d=>{
    const edge=Math.min(...nodes.map(s=>Math.abs(s-d)))
    const curb=Math.round(10*ramp(edge,6,13)),paint=Math.round(10*ramp(edge,9,19))

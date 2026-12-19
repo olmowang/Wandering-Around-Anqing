@@ -1,2 +1,4 @@
 {"id":"gb4892","kind":"route","order":911,"values":{"group":"renmin-east","name":"渡江路东北后一排 · 西楼","frame":[670.21,2518.175,-0.072],"w":50.379999999999995,"d":17.670000000000073,"form":"dujiangRow","opts":{"front":false,"east":false}}}
 {"id":"gb4892-east-split","kind":"route","order":912,"values":{"group":"renmin-east","name":"渡江路东北后一排 · 东楼","frame":[734.865,2513.935,-0.072],"w":64.93000000000006,"d":17.63000000000011,"form":"dujiangRow","opts":{"front":false,"east":true}}}
+{"id":"gb4834","kind":"route","order":2323,"values":{"group":"renmin-east","name":"旧厂区后排","frame":[340.76,2499.105,0],"w":31.36,"d":18.73,"form":"avenueHouse","opts":{"tone":"annex","front":[4]}}}
+{"id":"gb4891","kind":"route","order":2332,"values":{"group":"renmin-east","name":"新河东岸 · 临街后排","frame":[554.055,2519.335,0],"w":87.83,"d":21.75,"form":"avenueHouse","opts":{"tone":"annex","front":[0,1,2]}}}

@@ -103,6 +103,64 @@ export function exchange({f,w,d,base,h,roof}){
   f.pole(x,-d/2+.57,top,h+.9+rand(i+114)*1.87,.072,iron,6)
  }
 }
+// The exchange itself is seen above a separate, shallower shopfront.
+// Doors, display cabinets and the stone threshold are schematic.
+function hallBays(u){
+ for(let j=0;j<9;j++){
+  const x=-19+j*4.703,y=u.hill(x,.652)+.179
+  const a=u.at(x,y,0),H=2.887-y
+  if(H<1.667)continue
+  a.block(0,.257,.281,.464,-.194,H+.234,0x9a9b95)
+  a.box(0,.337,.244,.385,.728,.596,0x6e7170)
+  a.box(0,H-.056,.316,.417,.134,.627,silver)
+  a.box(0,H-.319,.407,.147,.31,.176,0xe6dfca,0,7)
+  if(j===8)continue
+  const q=a.at(2.354,0,.164),W=4.384
+  q.box(0,.054,.21,W+.055,.168,.659,0x93938c)
+  q.box(0,H-.101,.207,W+.161,.235,.315,dark)
+  q.box(0,H-.151,.477,W-.294,.047,.063,0xe6e3d3,0,7)
+  const entry=j===2||j===3||j===7
+  if(entry){
+   q.box(0,H-.185,.716,W+.147,.167,1.621,0x7e817f)
+   q.box(0,H-.219,1.527,W+.085,.196,.101,0x2e5374)
+   q.box(0,H-.283,1.183,W-.673,.067,.116,0xffe2ae,0,7)
+   q.box(0,.065,.94,W+.127,.163,1.271,granite)
+   q.box(0,.089,1.663,W+.08,.105,.043,0xadaea1)
+  }
+  for(let k=0;k<4;k++){
+   const x=W*(k-1.5)/4
+   q.panel(x,H*.491,.13,W/4-.066,H*.894,k===0||k===3?0x445663:0x395268,5)
+   q.box(x-W/8,H*.5,.183,.056,H-.137,.047,0x9e9d98)
+   if(entry){
+    q.box(x,1.018,.205,W/4,.101,.035,0x306a9e)
+    q.box(x,1.042,.227,.481,.028,.022,pearl)
+   }
+  }
+  if(entry){
+   for(const v of [-1,1]){
+    q.box(v*.113,1.248,.342,.053,.733,.054,pearl)
+    for(const y of [.916,1.589])q.box(v*.113,y,.281,.061,.053,.174,silver)
+   }
+  }else{
+   q.box(0,.449,.282,W-.325,.517,.226,0x556571)
+   for(let k=0;k<3;k++){
+    const x=1.357*(k-1)
+    q.box(x,.894,.303,1.174,.328,.223,0x969c99)
+    q.box(x,1.081,.295,1.248,.052,.327,pearl)
+    for(let l=0;l<3;l++){
+     const t=q.at(x+(l-1)*.333,1.232,.317)
+     t.box(0,0,0,.171,.242,.073,0x383d41)
+     t.panel(0,0,.056,.136,.187,0x6595ae,7)
+    }
+   }
+  }
+  for(let n=0;n<3;n++)q.box(-1.374+1.364*n,4.085,.827,.773,.055,.146,0xdedfcf,0,7)
+  if(j===0||j===5){
+   q.panel(-1.533,1.564,.257,.803,1.362,0x326493)
+   for(let i=0;i<4;i++)q.panel(-1.511,1.992-i*.154,.269,i?.517:.674,.047,0xc5d7d8)
+  }
+ }
+}
 export function telebase({f,w,d,base,h,wall,roof}){
  const [a,b,c,e]=faces(f,w,d)
  f.block(0,0,w,d,base,h-.39,wall,roof)
@@ -115,7 +173,19 @@ export function telebase({f,w,d,base,h,wall,roof}){
    u.box(-6.651,3.65,.481,25.427,1.451,.517,0x285681)
    u.text('中国电信',-7.872,3.629,.772,5.77,1.017,0xf6f5eb,0,{modern:true,neon:true})
    u.text('营业厅',-2.451,3.618,.782,2.478,.787,0xe8ecf1,0,{modern:true})
-   for(let j=0;j<9;j++)u.box(-19+j*4.703,1.649,.271,.243,3.188,.437,0x78848a)
+   hallBays(u)
+   for(const k of [-1,1])u.box(-6.641,3.647+k*.683,.784,25.39,.083,.068,0x7392aa)
+   for(let i=0;i<29;i++){
+    const x=(i-14)*1.443
+    u.box(x,8.383,.124,.059,8.017,.139,0x72858e)
+    if(i%6===3){
+     for(let j=0;j<2;j++){
+      const y=6.456+j*3.944
+      u.panel(x+.672,y,.136,1.226,.799,dark)
+      u.bar([x+.071,y+.334,.317],[x+1.267,y+.334,.317],.237,.144,0x81949c)
+     }
+    }
+   }
   }
  }
  coping(f,w,d,h-.331,.36,silver)

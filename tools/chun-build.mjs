@@ -1,9 +1,10 @@
+import {chamferCanopy,podiumWalk} from './chun-front.mjs'
 // The light perimeter piers and open lintels above the slab are strongly
 // visible from Renmin Road. Keep these even outside the near-window range.
 // Heights and joint lines estimated from 2025 photographs.
 import {Frame,quadUV,PI,cos,sin,tint,min,max,round,hypot} from './architecture.mjs'
 const shell=0xf1f2ec,stone=0xcfd7da,dark=0x5b717e,steel=0x8192a1,glass=0x364c59
-export function handOver(m,id,seed,rings,rect,ground,base,h,levels){
+export function handOver(m,id,seed,rings,rect,ground,base,h,levels,key){
  const [x,z,w,d,a]=rect,f=new Frame({mesh:m,lod:2},x,ground,z,a)
  const slab=levels>=17,low=levels<=3,rooftop=0xb1b1a9
  const phase=5*(3+(seed%42))
@@ -36,6 +37,11 @@ export function handOver(m,id,seed,rings,rect,ground,base,h,levels){
     }
     for(let j=2;j<levels;j++)F.box(0,j*h/levels,.124,L+.01,.327,.34,0x53616c)
    }
+   if(key==='oc-chun-1095'&&(i===0||i===1)){
+    podiumWalk(F,L,n,floor,true)
+    if(i===0)chamferCanopy(F,L)
+   }
+   if(key==='oc-chun-1097'&&i===1)podiumWalk(F,L,n,floor)
    F.box(0,h-.13,.11,L+.122,.536,.342,stone)
    F.box(0,h+.138,.09,L+.18,.14,.381,0xdfdfd5)
    if(!low&&L>10){
@@ -72,6 +78,7 @@ export function handOver(m,id,seed,rings,rect,ground,base,h,levels){
   F.box(0,plinth-.739,.19,w+.41,.245,.499,steel)
   F.box(0,3.83,.311,w+.4,.278,.854,dark)
   for(let j=-4;j<=4;j++)F.block(w*j/8,.104,.327,.241,-.11,plinth-.56,steel)
+  if(side&&key==='oc-chun-1087')podiumWalk(F,w,8,3.92)
   if(!side){
    F.box(0,3.289,1.134,w*.264,.268,2.348,0x546065)
    F.box(0,3.24,2.312,w*.27,.15,.172,0xbdc4c1)

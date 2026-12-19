@@ -1,3 +1,4 @@
+import {brownShops} from './renmin-towers.mjs'
 import {facesInClear} from './frontage-space.mjs'
 // The dated street views give shop colours, balcony types and relative
 // spacing, not the current occupants. Record which edge faces the road,
@@ -11,7 +12,7 @@ const dark=0x485053,trim=0xd2cec1,silver=0xadaeaa,red=0x9f3a2d
 const finishes={
  olive:[0xaaa68b,0x74736d],slate:[0x979998,0x646768],grey:[0xb7b6ac,0x65655d],
  pharmacy:[0xaeae9e,0x6c716d],bright:[0xc5b6a6,0x7e7162],clay:[0x956855,0x786259],
- slim:[0xd0cabc,0x797771],hotel:[0xb3a898,0x746e62],round:[0xb7ab98,0x7b6f69],sand:[0xcab696,0x90786a],
+ schoolSide:[0xdbd9d1,0x8f8c83],darkGallery:[0x5f4e43,0x716357],campusPink:[0xc69077,0x846c5e],slim:[0xd0cabc,0x797771],hotel:[0xb3a898,0x746e62],round:[0xb7ab98,0x7b6f69],sand:[0xcab696,0x90786a],
  yard:[0xb6aca1,0x696461],plain:[0xbdb6a7,0x77736a],annex:[0xc9c3b3,0x767673]
 }
 const shopTypes={
@@ -138,48 +139,6 @@ function stoneEntry(q,h){
  }
  for(const k of [-1,1])q.pole(k*w*.426,.996,y-.228,h,.216,0x9e8576,10)
 }
-function brownShops(q,first,top,n,seed){
- const w=q.width,count=max(2,round(w/4.464)),span=w/count
- const darkBase=0x554337
- for(let i=0;i<count;i++){
-  const x=span*(i+.5-count*.5),g=q.hill(x,.402)+.197,high=first+2.052
-  const a=q.at(x,0,.31)
-  a.box(0,(high+g)/2,-.071,span-.03,high-g,.571,darkBase)
-  windows(a,0,g+.06,g+2.839,.265,span-.416,4,2,0x3a4746)
-  for(let k=-2;k<=2;k++)a.box(k*(span-.424)*.248,g+1.477,.318,.068,2.947,.066,0x726653)
-  a.box(-span*.478,(high+g)/2,.177,.263,high-g,.327,0x786255)
-  a.box(0,first-.141,.292,span-.237,.976,.202,i%5===1?0x9d3e35:0xb49b53)
-  if(i%3===1)a.text(['茶饮','便民店','家居','餐饮'][(seed+i)%4],0,first-.156,.413,span*.562,.521,0xffecd0,0,{modern:true})
-  windows(a,0,first+.597,high-.218,.241,span*.706,3,1,0x405055)
-  a.box(0,high-.134,.309,span,.168,.431,0x947664)
- }
- const plinth=first+2.052,rise=(top-plinth)/(n-2)
- if(n<=2||rise<1.35)return
- for(let j=0;j<count;j++){
-  const x=(j+.5-count/2)*span
-  q.box(x-span/2,(plinth+top)*.5,.292,.296,top-plinth,.656,0x8d604c)
-  for(let k=0;k<n-2;k++){
-   const y=plinth+rise*k
-   const t=k*37+j*7+seed,bay=span-.492
-   q.box(x,y+.216,.209,span,.436,.414,0x996e55)
-   const col=tint(0x50606a,.706+.467*rand(t))
-   const a=q.at(x,0,.248),height=rise-.739
-   sash(a,0,y+rise*.56,.064,bay-.149,height,4,0x5b5551,col,{sill:.114,flat:true})
-   a.box(0,y+.414,.161,bay,.152,.412,0x735442)
-   a.box(0,y+rise-.096,.184,bay+.164,.174,.319,0x7e563e)
-   if(t%5===1||t%11===3)grille(a,0,y+rise*.561,bay-.082,height+.14,.405)
-   else{
-    a.box(0,y+.981,.273,bay,.053,.051,0x474441)
-    for(let i=-3;i<=3;i++)a.panel(i*bay*.132,y+.749,.278,.026,.532,0x554c44)
-    if(t%7===1){
-     a.bar([-.264,y+1.797,.416],[1.221,y+1.797,.416],.029,.031,0x655044)
-     a.panel(.218,y+1.405,.422,.746,.784,t%3?0x9e7366:0xaab1b8)
-    }
-   }
-   if(t%9===1)ac(q,min(1.05,bay*.28),y+.812,.563)
-  }
- }
-}
 function oldWindows(q,start,cap,lv,v,hue){
  const n=max(1,round(q.width/3.017)),width=q.width/n,rows=max(lv-1,1),step=(cap-start)/rows
  for(let j=0;j<rows;j++){
@@ -196,7 +155,24 @@ export function avenueHouse({f,h,base,lv,rings,seed,opts}){
  const r=rings[0],cap=h-.284,s=opts.tone,[wall,roof]=finishes[s]
  f.m.prism(rings,f.y+base,f.y+cap,wall,roof)
  for(let i=0;i<r.length;i++){
-  for(const q of facesInClear(f.edge(f.inv(...r[i]),f.inv(...r[(i+1)%r.length])),2.12)){
+  const entire=f.edge(f.inv(...r[i]),f.inv(...r[(i+1)%r.length]))
+  const visible=facesInClear(entire,2.12)
+  // A low adjoining service wing hides the foot of the wall only. Keep
+  // the upper, pink classroom ribbons visible from the school entrance.
+  if(opts.tallEdge===i){
+   const n=max(1,round(entire.width/3.963)),span=entire.width/n
+   const dy=(cap-5.19)/5
+   for(let j=0;j<5;j++){
+    const h=5.19+dy*j
+    entire.box(0,h+.344,.097,entire.width,.157,.307,0xe8bc95)
+    for(let k=0;k<n;k++){
+     const x=(k+.5-n/2)*span
+     sash(entire,x,h+dy*.586,.048,span*.76,dy*.578,3,0xcfcac0,0x4a5e63,{flat:true})
+    }
+   }
+   continue
+  }
+  for(const q of visible){
    const w=q.width
    if(w<.641)continue
    q.box(0,h-.247,.136,w+.061,.182,.326,tint(wall,.86))
@@ -212,6 +188,69 @@ export function avenueHouse({f,h,base,lv,rings,seed,opts}){
     continue
    }
    const Y=bottom+min(3.644,(cap-bottom)*.468)
+   if(s==='darkGallery'){
+    const n=max(1,round(w/4.116)),span=w/n
+    for(let j=0;j<n;j++){
+     const a=q.at(span*(j+.5-n/2),bottom,0)
+     const H=cap-bottom
+     a.box(0,H*.5,.059,span-.029,H,.227,0x59483e)
+     a.box(-span*.466,H*.5,.218,.281,H,.446,0x6f594c)
+     windows(a,0,.139,2.947,.224,span-.613,4,2,0x384847)
+     for(let k=-2;k<=2;k++)a.box(k*(span-.562)*.247,1.498,.244,.063,2.924,.092,0x927963)
+     for(let k of [-1,1])a.box(k*.117,1.232,.381,.052,.816,.136,0xab906c)
+     a.box(0,3.669,.239,span-.189,1.214,.386,0x57443a)
+     a.box(0,3.071,.321,span-.356,.071,.351,0xa48a66)
+     sash(a,0,5.707,.153,span*.669,1.847,3,0x797471,0x4b5558)
+     for(let k=-5;k<=5;k++)a.box(span*.067*k,5.24,.436,.031,.868,.042,0x928074)
+     a.box(0,5.66,.439,span*.693,.053,.073,0x938371)
+    }
+    q.box(0,cap-.153,.243,w,.146,.553,0x77634d)
+    if(opts.main)q.text('滨江至尊',0,bottom+3.684,.472,w*.849,.818,0xdfac53,0,{edge:true})
+    else if(w>6)q.text('商 业 服 务',0,bottom+3.684,.47,w*.493,.631,0xe0b670,0,{modern:true})
+    continue
+   }
+   if(s==='schoolSide'){
+    // The pale low wing in the recent gate view has a continuous high
+    // band and metal grilles. Retain the old footprint behind the wall.
+    const n=max(1,round(w/3.68)),p=w/n
+    for(let i=0;i<n;i++){
+     const a=q.at((i+.5-n/2)*p,bottom,0)
+     const H=cap-bottom
+     a.box(0,H*.5,.078,p-.016,H,.226,tint(wall,.923+rand(i+37)*.082))
+     sash(a,0,1.65,.193,p*.733,1.47,4,0xc5c2b7,0x637571,{sill:.172})
+     grille(a,0,1.692,p*.778,1.543,.386)
+     sash(a,0,H*.728,.183,p*.877,1.613,4,0xc4c1b3,0x53656a,{flat:true})
+     if(i===0)ac(a,.36,H*.472,.296)
+    }
+    for(let y of [bottom+.316,bottom+2.961,cap-.102])q.box(0,y,.226,w+.028,.14,.581,0x989388)
+    q.box(0,cap-.569,.192,w-.089,.474,.135,0xc5c0b5)
+    continue
+   }
+   if(s==='campusPink'){
+    const dy=(cap-bottom)/lv,cols=max(1,round(w/3.54)),pitch=w/cols
+    const west=opts.sideWing==='west'
+    if(west){
+     q.box(0,cap-.003,.192,w+.199,.445,.776,0xd2b29f)
+     q.box(0,cap-.246,.388,w+.147,.098,.412,0x776357)
+     q.pole(w*.439,.209,bottom-.476,cap,.074,0x887d73,7)
+     q.box(0,bottom+.115,.124,w,.612,.217,0x947360)
+    }
+    for(let j=0;j<lv;j++){
+     const a=bottom+j*dy
+     if(west&&j>=lv-2)q.box(0,a+dy*.463,.014,w-.017,dy,.123,0xcccbc3)
+     q.box(0,a+.215,.074,w,.159,.237,j%2?0xe2b089:0xd6ab90)
+     for(let k=0;k<cols;k++){
+      const x=(k+.5-cols/2)*pitch
+      if(west){
+       const exposed=k===0||k===cols-1
+       sash(q,x,a+dy*.547,.113,pitch*(j>=lv-2?.885:.721),dy*.549,4,0xd5cebd,0x516764,{sill:.257})
+       if(j===0)grille(q,x,a+dy*.552,pitch*.749,dy*.61,.426)
+       if(exposed&&j>0&&(k+j)%2)ac(q,x+.451,a+dy*.174,.254)
+      }else sash(q,x,a+dy*.557,.071,pitch*.687,dy*.6,3,0xc8c5b7,0x4c6266,{flat:true})
+     }
+    }
+    continue
+   }
    if(s==='annex'){
     oldWindows(q,bottom,cap,lv+1,seed,wall)
     if(w>9.67)q.box(-w*.236,bottom+2.735,.544,5.132,.184,1.093,0x7d8d91)
@@ -219,7 +258,10 @@ export function avenueHouse({f,h,base,lv,rings,seed,opts}){
    }
    if(s==='round'){
     oldWindows(q,Y,cap,lv,seed,wall)
-    if(i===0)q.box(0,(cap+Y)/2,.111,w-.247,cap-Y,.133,0xa9937b)
+    for(let k=0;k<lv-1;k++){
+     const y=Y+(k+.917)*(cap-Y)/(lv-1)
+     q.box(0,y,.229,w+.055,.144,.514,k===lv-2?0x8b6652:0xbdbdb2)
+    }
    }else if(s==='pharmacy'&&w>14){
     groundLevel(q,Y,'alarm',seed)
     greenGlass(q,Y,cap)
@@ -361,7 +403,43 @@ export function fitStreet({f,rings,h,lv,seed,opts}){
    const s=plan.row,y=q.hill(0,.396),top=y+(plan.top??3.675),v=seed+edge*97
    if(s==='glass'){glassShops(q,top,v);continue}
    if(s==='podium'){brownShops(q,top,cap,lv,v);continue}
+   if(s==='officeRow'){
+    const p=w/Math.max(1,round(w/4.197))
+    for(let i=0;i<w/p-.03;i++){
+     const n=i*p-w/2+p*.5
+     q.box(n,(cap+y)*.5,.284,p-.026,cap-y,.51,i%6<2?0xb7c4bc:0x96b2ac)
+     const t=q.at(n,0,.567),step=(cap-top)/(lv-1)
+     t.box(0,(top+y)*.5,.071,p-.287,top-y-.093,.177,0x777572)
+     if(i%3===0){
+      windows(t,0,y+.247,top-.33,.176,p-.441,4,2,0x405558)
+      for(let k of [-1,1])t.box(k*.098,y+1.38,.231,.029,1.06,.091,silver)
+     }else for(let k=0;k<14;k++)t.panel(0,y+.38+k*.199,.184,p-.387,.028,0x53534f)
+     for(let j=0;j<lv-1;j++){
+      const h=top+(j+.535)*step
+      sash(t,0,h,.052,p*.641,step*.513,3,0xc6cbc3,0x556768,{flat:true})
+      if((i*11+19*j)%6===1)ac(t,p*.286,h-.861,.097)
+     }
+     t.box(-p*.47,(y+cap)*.5,.094,.237,cap-y,.248,0xc8ccc1)
+     if(i%3===1)t.pole(-p*.404,.134,top,cap,.051,silver,6)
+    }
+    q.box(0,top+.348,.639,w,.663,.743,0xaabdb9)
+    q.box(0,cap-.373,.619,w,.152,.547,0xd2d2c5)
+    continue
+   }
    if(s==='porch'){
+    const cols=max(1,round(w/4.491)),span=w/cols
+    for(let i=0;i<cols;i++){
+     const a=q.at((i+.5-cols/2)*span,y,.104)
+     a.box(0,1.637,.041,span-.148,2.757,.115,0x4a4a43)
+     a.box(-span*.467,1.789,.234,.397,3.644,.635,0xaca69b)
+     if(i%4){
+      for(let j=-5;j<=5;j++)a.box(j*(span-.505)/11,1.581,.235,.071,2.718,.077,silver)
+      for(let j of [.351,.614,2.789])a.box(0,j,.231,span-.23,.085,.092,0x686860)
+     }else{
+      for(let j of [-1,1])a.box(j*span*.337,.686,.545,.126,1.167,.126,0xc68c2c)
+      a.box(0,2.894,.439,span-.32,.157,.087,0xbba646)
+     }
+    }
     for(let i=0;i<lv-1;i++){
      const dy=(cap-top)/(lv-1),cy=top+dy*(i+.534)
      q.box(0,cy,.24,w-.11,dy*.673,.15,0x434849)
@@ -369,6 +447,13 @@ export function fitStreet({f,rings,h,lv,seed,opts}){
      for(let j=0;j<=w/5.54;j++)q.box(w*.5-.57-j*5.54,cy,.324,.304,dy,.267,0xb8b6ae)
     }
     q.box(0,top+.083,.587,w,.436,1.15,0x706e65)
+    for(let j=0;j<cols;j++){
+     const x=(j+.5-cols/2)*span
+     for(let k=0;k<lv-1;k++)for(const dh of [.677,.997]){
+      const h=top+(cap-top)*k/(lv-1)+dh
+      q.box(x,h,.459,span,.043,.074,0x868985)
+     }
+    }
     if(w>14)q.text('停 车 场',0,top+.08,1.192,3.12,.392,0xf0dec5,0,{modern:true})
     continue
    }

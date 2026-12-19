@@ -1,11 +1,11 @@
-// Three positively aligned street hulls. Existing skyline estimates are kept.
-// Construction imagery only grounds precinct-level colors and bay rhythm;
+// Three paper-mill-site frontages. Height is estimated from window rows.
+// The three original IDs are kept separately, without adjoining tower numbers;
 // no building numbers, leases, exact floor counts or back wall claims.
 import {min,max,round,tint,polyArea} from './architecture.mjs'
 const styles=[
- [0xc1b29a,0x88867d,0x646e6e],
- [0xbcaf9a,0x77766e,0x61716f],
- [0xbeb29c,0x828076,0x627474]
+ [0x976e5c,0x786d63,0xcba584],
+ [0x8c6457,0x776a61,0xcba584],
+ [0x976754,0x746960,0xcba584]
 ]
 export function riverMidFront({f,w,d,h,lv,base,rings,opts}){
  const k=opts.variant,[stone,roof,teal]=styles[k],casing=0xcfc0a7,plinth=0x897f70,window=0x59676f
@@ -23,6 +23,11 @@ export function riverMidFront({f,w,d,h,lv,base,rings,opts}){
   const e=f.edge(p[i],p[(i+1)%p.length]),front=e.c>.68&&e.z>2557
   const n=max(1,round(e.width/(front?(k===1?6.4:5.7):6.8))),pitch=e.width/n
   const wide=min(2.85,pitch*.58),ht=rise*.52
+  if(!front){
+   for(let j=0;j<=n;j++)e.box((j/n-.5)*e.width,(baseT+top)*.5,.137,.348,top-baseT,.273,j%2?teal:stone)
+   for(let j=0;j<nf;j++)e.box(0,baseT+j*rise+.123,.172,e.width,.141,.372,0x765447)
+   e.box(0,top-.195,.144,e.width,.332,.479,0xc09577)
+  }
   if(front){
    e.box(0,baseT-.11,.13,e.width,.26,.46,plinth)
    e.box(0,top-.18,.11,e.width,.175,.33,0x989489)

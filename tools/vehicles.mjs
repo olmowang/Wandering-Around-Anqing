@@ -1,3 +1,4 @@
+import {stationaryVehicles} from './renmin-layout.mjs'
 import {chain,schoolApproach,street,westLane} from './jin-streets.mjs'
 import {appendFileSync} from 'node:fs'
 import {bridgePoint,bridgeAngle,bridgeWalk} from '../anqing-river/dist/app/longshan.js'
@@ -199,4 +200,10 @@ for(const [p,s,u,angle,k] of [[jin,186,2.83,0,2],[jin,172.1,2.92,0,0],
  [west,33.51,2.175,0,0],[west,55.61,-1.97,PI,1]]){
  stationary(p,s,u,angle,k,.19)
 }
+stationaryVehicles((x,z,a,kind)=>{
+ const dx=cos(a),dz=sin(a)
+ const pitch=(H(x+dx,z+dz)-H(x-dx,z-dz))*.5
+ const offset=kind>5&&x> -1428&&z>2573&&z<2582?.266:.166
+ park(x,H(x,z)+offset,z,atan2(dz,dx),pitch,kind)
+})
 appendFileSync(out+'vehicles.bin',Buffer.concat(parked))

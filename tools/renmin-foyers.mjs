@@ -87,7 +87,21 @@ export function hospitalCorner({f,rings,h,base,lv,seed}){
     const x=(k+.5-count*.5)*w/count
     retailBay(q.at(x,0,0),w/count,lo,ground-1.5,seed+43*j+k,{sign:'',color:0x78382e,stock:false})
    }
-   if(w>8)q.text(j?'银 行':'餐 饮',0,ground-.697,1.199,Math.min(7.415,w*.44),.965,j?0x4a4541:0x8c2423,0,{modern:true})
+   if(w>11.4&&j===1){
+    // The eastern frontage in the May 2022 Yicheng Road crossing image.
+    q.text('中国工商银行',1.93,ground-.682,1.217,Math.min(8.187,w*.452),.902,0x343634,0,{modern:true})
+    q.text('ICBC',-4.21,ground-.687,1.217,2.269,.756,0x343634,0,{modern:true})
+    const seal=q.at(-2.722,ground-.689,1.207)
+    for(let k=0;k<20;k++){
+     const at=i=>[.486*Math.cos(i*Math.PI/10),.486*Math.sin(i*Math.PI/10),0]
+     seal.bar(at(k),at(k+1),.098,.082,0xab302d)
+    }
+    for(const s of [-1,1])seal.box(0,s*.262,0,.52,.097,.064,0xab302d)
+    seal.box(0,0,0,.108,.562,.074,0xab302d)
+    q.box(0,ground-1.43,1.216,w-.271,.086,.093,0xa72a27)
+   }else if(w>8){
+    q.text('ICBC',0,ground-.681,1.219,3.157,.788,0x4a4541,0,{modern:true})
+   }
   }
  }
 }
