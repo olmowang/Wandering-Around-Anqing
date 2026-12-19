@@ -1,5 +1,6 @@
+import {moziParking} from './mozi-layout.mjs'
 import {stationaryVehicles} from './renmin-layout.mjs'
-import {chain,schoolApproach,street,westLane} from './jin-streets.mjs'
+import {chain,schoolApproach,street,westLane,courtFrame,landingFloor} from './jin-streets.mjs'
 import {appendFileSync} from 'node:fs'
 import {bridgePoint,bridgeAngle,bridgeWalk} from '../anqing-river/dist/app/longshan.js'
 import {save,Mesh,out,H,read} from './geometry.mjs'
@@ -171,7 +172,7 @@ for(const [x,z,angle,n] of [
  [-2309.1,1957.4,-1.013,5],[-2296.1,1974.6,.635,7],
  [-2454.98,2321.36,.379,7],[-2442.49,2326.33,.379,6],
  [-2430.57,2330.45,.379,5],[-2401.9,2343.03,.379,5],
- [-2281.7,2438.2,2.124,3],[-2301.04,2467.3,2.124,2],
+ [-2301.04,2467.3,2.124,2],
  [-2313.31,2486.31,2.13,2],
  // South and north sides of the bookshop. Leave the centre entrance,
  // the heritage plaque and both accessible ramps clear.
@@ -181,6 +182,12 @@ for(const [x,z,angle,n] of [
   const X=x+i*1.34*cos(angle),Z=z+i*1.34*sin(angle)
   park(X,H(X,Z)+.133,Z,angle-.91,0,i%3?6:7)
  }
+}
+// Parallel to the narrow east row. Keep the handlebars clear of both
+// shop thresholds and the central path after position quantisation.
+for(const s of [20.78,23.289,25.757]){
+ const a=.55374,u=2.088,x=-2271.1+u*cos(a)-s*sin(a),z=2415.7+u*sin(a)+s*cos(a)
+ park(x,H(x,z)+.166,z,a+PI/2,0,s>25?7:6)
 }
 // Short scooter stands, clear of the school junction and the stair landing.
 const jin=chain(street(read(out+'roads.json'))),gao=chain(schoolApproach),west=chain(westLane)
@@ -200,10 +207,35 @@ for(const [p,s,u,angle,k] of [[jin,186,2.83,0,2],[jin,172.1,2.92,0,0],
  [west,33.51,2.175,0,0],[west,55.61,-1.97,PI,1]]){
  stationary(p,s,u,angle,k,.19)
 }
+// One bike is on the sloping ramp. The other two are on the lower
+// apron. Sample the surface at the stored, third-metre coordinates.
+for(const [u,v,a,kind,ramp] of [[1.194,-2.014,-1.588,6,true],[-2.913,-6.048,-1.606,7,false],[5.011,-8.93,-1.332,6,false]]){
+ const [X,Z,t]=courtFrame
+ const x=round((X+u*cos(t)-v*sin(t))*3)/3,z=round((Z+u*sin(t)+v*cos(t))*3)/3
+ const y=ramp?landingFloor(x,z,H)+.024:H(x,z)+.173
+ const theta=t+a
+ park(x,y,z,atan2(sin(theta),cos(theta)),ramp?.046:0,kind)
+}
 stationaryVehicles((x,z,a,kind)=>{
  const dx=cos(a),dz=sin(a)
  const pitch=(H(x+dx,z+dz)-H(x-dx,z-dz))*.5
  const offset=kind>5&&x> -1428&&z>2573&&z<2582?.266:.166
  park(x,H(x,z)+offset,z,atan2(dz,dx),pitch,kind)
 })
+moziParking((x,z,a,kind)=>{
+ const X=round(x*3)/3,Z=round(z*3)/3,dx=cos(a),dz=sin(a)
+ park(X,H(X,Z)+.172,Z,a,(H(X+dx,Z+dz)-H(X-dx,Z-dz))*.5,kind)
+})
+// Short scooter groups beside the arched entrance and the glazed return.
+// Leave breaks for the door centre lines, trees, controls and the side lane.
+for(const [u,s,n] of [[-10.48,126.88,3],[-10.905,161.56,4],[-11.276,184.51,4],[-11.861,210.141,2],
+ [-12.039,216.22,4],[12.334,134.376,4],[12.892,156.379,3],[13.211,168.19,3],[13.192,182.31,3],
+ [12.283,201.993,2],[13.741,210.726,2],[12.915,215.814,3],[13.459,227.11,3]]){
+ for(let i=0;i<n;i++){
+  const [X,Z]=bridgePoint(u,s+i*1.39),x=round(3*X)/3,z=round(3*Z)/3
+  const a=bridgeAngle+(u>0?-.31:PI-.553)+.052*(i%3)
+  const dx=cos(a),dz=sin(a),pitch=(H(x+dx,z+dz)-H(x-dx,z-dz))*.5
+  park(x,H(x,z)+.219,z,atan2(dz,dx),pitch,i%2?6:7)
+ }
+}
 appendFileSync(out+'vehicles.bin',Buffer.concat(parked))

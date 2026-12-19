@@ -22,3 +22,14 @@ test('相邻格的阳台穿墙会报出稳定 ID，屋顶以上与共墙取整�
  assert.equal(r.conflicts[0].pair,'home / shop')
  assert.equal(r.conflicts[0].depth,.412)
 })
+test('树干和斜停车辆使用交付坐标，院内空地可以种树',()=>{
+ const row=[1,[rect(0,10),rect(3,7,2,6).reverse()],[],10,3,'lane',51,1,[1,4]]
+ const a=neighbourAudit([[0,0,[row]]],[['shop']],{shop:{group:'qingjie'}},()=>19)
+ const forest=Buffer.alloc(16),park=Buffer.alloc(12)
+ forest.writeInt16LE(15,0);forest.writeInt16LE(12,2)
+ forest.writeInt16LE(1,8);forest.writeInt16LE(11,10)
+ park.writeInt16LE(15,0);park.writeInt16LE(-2,2);park[10]=7
+ assert.deepEqual(a.streetObjects(forest,park).conflicts.map(d=>d.kind),['tree'])
+ park.writeInt16LE(15708,4)
+ assert.deepEqual(a.streetObjects(forest,park).conflicts.map(d=>d.kind),['tree','vehicle'])
+})

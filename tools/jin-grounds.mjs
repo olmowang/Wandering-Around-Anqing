@@ -1,3 +1,4 @@
+import {drying,yardGreen,yardPlanter,landingRail,overhead} from './court-details.mjs'
 // Private lanes are sketched only in the ground mesh. Keep the interpolated
 // height at each vertex, particularly on the climb beyond the double bend.
 import {Frame,H,read,rand,tint,stairs} from './architecture.mjs'
@@ -148,47 +149,55 @@ function splitCourt(f){
  const rise=2.232,z0=-6.62,run=4.22
  for(let j=0;j<21;j++){
   const z=2.45-j*.44,l=rampHeight(z)
-  q.block(0,z,4.58,.452,-1.124,l,0x909796,0xabb0ae)
+  q.block(0,z,4.58,.452,-1.124,l,0x909796,tint(0x969d9b,.95+.075*rand(j+15)))
   for(let i=-3;i<4;i++)q.box(i*.616+(j%2)*.113,l+.007,z,.012,.013,.444,0x8f9794)
  }
  const y=rampHeight(z0),a=q.at(0,y,0)
- a.block(0,z0-run-1.605,13.19,3.46,-1.76,rise,slate,0xb2b9b5)
+ // Fit the back of the landing to the oblique rear wall. A rectangular
+ // platform here would continue through the west end of that building.
+ a.prism([[-5.327,-10.362],[-5.327,-10.249],[-1.696,-10.246],[-1.684,-10.807],
+  [6.383,-10.807],[6.383,-14.379],[.035,-13.451],[-1.959,-12.41]],-1.768,rise,slate,0xb0b6b1)
  stairs(a.at(-.214,0,z0),2.76,rise,run,{n:13,c:0x9da2a0,side:.174})
+ for(let i=0;i<13;i++){
+  const y=rise*(i+1)/13
+  a.box(-.214,y-.016,z0-(i+.003)*run/13,2.737,.045,.049,0xc1c1b9)
+  a.box(-.214,y+.006,z0-(i+.281)*run/13,2.724,.016,.027,0x747c79)
+ }
  for(const s of [-1,1]){
   const x=s*1.619-.214
   for(let j=0;j<=13;j++)a.box(x,rise*j/13+.522,z0-j*run/13,.041,1.01,.041,iron)
   for(let h of [.174,1.05])a.bar([x,h,z0],[x,rise+h,z0-run],.071,.061,iron)
-  const col=a.at(s*4.05,0,z0-run-.03)
-  col.block(0,-1.69,4.747,3.62,-1.637,rise+.519,0xb9c3c0)
-  col.box(0,rise+.542,.01,4.84,.109,.56,0xe1ddcc)
-  for(let j=0;j<11;j++){
-   col.box(0,j*.266,.153,4.731,.021,.016,0x757b72)
-   for(let i=-3;i<=3;i++)col.box(i*.617+(j%2)*.315,j*.266+.133,.155,.014,.249,.017,0x8d918a)
-  }
-  rails(col,0,0,rise+.552,4.736,.838,.174,iron)
+  a.bar([x,.158,z0],[x,rise+.158,z0-run],.221,.236,0xe0e1d9,1,true)
+  a.box(x,.28,z0,.204,.649,.193,0xccd0c6)
+  const right=s===1
+  const col=a.at(right?3.903:-3.619,0,right?-10.748:-9.989)
+  landingRail(col,right?4.859:3.279,rise+.517,s)
  }
+ yardGreen(a.at(-2.862,.049,-8.119),0x786d5d,76)
+ yardGreen(a.at(2.412,.057,-7.328),0x8e5241,27)
  for(let j=0;j<4;j++){
   const z=1.552-j*2.01,v=.48-.046*z,b=q.at(2.205,v,z,PI/2)
   b.block(0,0,2.03,.186,-1.158,.078,0x777f7b,0xe9e5d9)
   rails(b,0,0,.075,2.023,1.036,.145,iron)
   if(j!==1){
-   const c=[0xc4baaa,0xd5ceb9,0x97aeb9,0xcac6b9][j]
-   b.box(-.129,.695,.008,1.121,.887,.151,c)
-   for(let i=0;i<7;i++)b.box(i*.165-.634,.697,-.085,.119,.867,.037,tint(c,.9+.16*rand(i+j)))
+   const c=[0xddd4c4,0xd5ceb9,0x9eb2bc,0xebe7df][j]
+   drying(b.at(-.037,1.112,.017),j===0?1.633:1.379,j===0?.968:.896,c,
+    j===2?0x647991:j===3?0xaf774e:0)
   }
  }
  q.pole(-.79,.384,.317,.391,.327,0x686761,17)
  q.pole(-.79,.384,.394,.407,.277,0x5a5953,17)
  for(let i=-2;i<=2;i++)q.box(-.79,.414,.384+i*.088,.396,.012,.012,0x74736a)
  // Shaded planter, light masonry wall and the top guardrail.
- const yard=q.at(-4.79,-.317,-3.87)
- yard.block(0,-.56,.78,6.78,-.839,2.792,0xa29c8b)
- yard.box(0,2.835,-.546,.839,.143,6.859,0x817c71)
- for(let j=0;j<8;j++){
-  const l=yard.at(0,0,j*.667-2.434)
-  l.pole(0,0,2.886,3.287+.327*rand(j),.491,tint(0x55713f,.73+rand(j*7+81)*.551),8,1,.293)
+ yardPlanter(q)
+ // The brick apron sits below the ramp and continues to the stair foot.
+ plane(q,4.116,-7.854,5.178,4.837,.147,0x8b7063)
+ plane(q,-2.985,-6.293,1.651,6.894,.163,0x878d8b)
+ for(let k=0;k<14;k++){
+  const z=-5.73-k*.316
+  plane(q,4.141,z,4.989,.021,.164,0x675e54)
  }
- for(const [x,z,h]of [[3.728,-7.81,2.191],[4.55,-7.44,2.923],[3.889,-9.857,2.29]]){
+ for(const [x,z,h]of [[4.087,-7.937,2.318],[5.811,-7.096,3.097],[3.963,-9.747,2.406]]){
   const b=q.at(x,q.hill(x,z)+.1,z)
   b.pole(0,0,-.147,h,.091,0x725741,7,1,.142)
   for(let j=0;j<21;j++){
@@ -197,13 +206,9 @@ function splitCourt(f){
    r.bar([0,0,0],[0,dy+.25,.653*u],.024,.025,0x657441)
   }
  }
- for(const h of [4.76,5.01,5.18]){
-  for(let j=0;j<4;j++){
-   const pt=i=>[-6+i*3,h+.083*(i-2)**2,-7.68-i*.713]
-   q.beam(pt(j),pt(j+1),.025,iron,4)
-  }
- }
- for(let k=0;k<3;k++)flowerBox(a.at(3.69+k*.83,.29,-8.7),.783)
+ overhead(q)
+ for(let k=0;k<3;k++)flowerBox(a.at(3.69+k*.83,.037,-8.7),.783)
+
 }
 export function schoolStreet(mesh){
  const f=new Frame({mesh,lod:2}),j=street(read(out+'roads.json'))

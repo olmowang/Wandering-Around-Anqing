@@ -1,2 +1,5 @@
 {"kind":"route","id":"cm4601","order":957,"values":{"group":"longshan-bank-end","name":"cm4601","frame":[-2726.38,2827.92,-1.25114],"w":53.15,"d":19.54,"form":"longshanBankEnd","opts":{"section":"corner"}}}
 {"kind":"route","id":"oc-d1-0778","order":1116,"values":{"group":"longshan-south","name":"oc-d1-0778","frame":[-2720.698,2719.667,2.063282],"w":13.959,"d":78.241,"form":"cutFront","opts":{"section":"blue"}}}
+{"kind":"route","id":"oc-d1-0779","order":2450,"values":{"group":"longshan-south","name":"oc-d1-0779","frame":[-2728.573,2741.327,0.539626],"w":84.797,"d":21.139,"form":"riverShops","opts":{"section":"blue"}}}
+{"kind":"route","id":"gb5389","order":2451,"values":{"group":"longshan-south","name":"gb5389","frame":[-2757.136,2770.713,-2.624942],"w":97.415,"d":28.001,"form":"riverShops","opts":{"section":"education"}}}
+{"kind":"route","id":"ls-west-schoolbook","order":2455,"values":{"group":"longshan-south","name":"ls-west-schoolbook","frame":[-2709.046,2792.904,-1.219044],"w":18.725,"d":8.902,"form":"riverShops","opts":{"section":"shop"}}}

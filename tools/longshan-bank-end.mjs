@@ -1,6 +1,5 @@
-// Southern Longshan approach to the river. Aerial views agree on a rounded
-// corner terrace, not on a dome or sign. Keep its surveyed faceted exterior.
-import {ordinary,windows,max,round,tint} from './street-walls.mjs'
+import {roundRiverEnd,riverCorner,cornerTop} from './river-corner.mjs'
+import {ordinary,windows,max,round} from './street-walls.mjs'
 import {polyArea,triangles,split} from './geometry.mjs'
 const roofs={
  smallNorth:[0x565156,0x6b6262,0xada699],
@@ -19,13 +18,17 @@ function zone(f,tris,low,high,c,...planes){
 }
 export function longshanBankEnd({f,h,base,lv,wall,rings,opts}){
  const [cap,patch,trim]=roofs[opts.section],corner=opts.section==='corner'
+ if(corner)rings=roundRiverEnd(rings)
  const upper=h-(corner?.34:.22)
  f.m.prism(rings,base+f.y,upper+f.y,wall,cap)
  const tris=triangles(rings)
  if(corner){
-  // Restrained muted strips and a flat pale south terrace, no invented turret.
+  // Keep the two roof colours inside the clipped envelope.
   zone(f,tris,upper-.012,h,patch,p=>p[0]+2722.8,p=>p[1]-2810,p=>2825-p[1])
   zone(f,tris,upper-.011,h-.04,0xc2b9a9,p=>p[1]-2837.7,p=>p[0]+2738.2)
+  riverCorner({f,rings,h:upper,lv,wall})
+  cornerTop(f,rings,h,wall)
+  return
  }else{
   zone(f,tris,upper-.01,h,patch,p=>f.inv(...p)[0]+.60,p=>f.inv(...p)[1]+.12)
  }
@@ -34,8 +37,7 @@ export function longshanBankEnd({f,h,base,lv,wall,rings,opts}){
  for(let k=0;k<edge.length;k++){
   const q=f.edge(edge[k],edge[(k+1)%edge.length])
   if(q.width<1.35)continue
-  const south=q.z>2836
-  const front=corner?south||-Math.sin(q.a)>.65:-Math.sin(q.a)<-.52
+  const front=-Math.sin(q.a)<-.52
   const n=max(1,round(q.width/(front?2.76:3.37))), span=q.width/n
   ordinary(q,0,.16,upper-.25,.017,q.width-.14,n,lv,wall)
   q.box(0,upper-.057,.027,q.width-.04,.147,.102,trim)
@@ -43,10 +45,9 @@ export function longshanBankEnd({f,h,base,lv,wall,rings,opts}){
   const step=(upper-.43)/lv
   for(let j=1;j<lv;j++){
    const floor=step*j
-   if(corner&&south&&j>=2)q.box(0,floor-.029,.056,q.width-.04,.11,.154,tint(trim,j%2?.94:1))
    for(let i=0;i<n;i++){
     const y=floor+step*.46,x=(i-(n-1)/2)*span,H=Math.min(1.42,step*.46)
-    windows(q,x,y-H*.5,y+H*.5,.039,span*(corner&&south?.75:.54),2,1,corner&&south?0x5e696d:0x727779)
+    windows(q,x,y-H*.5,y+H*.5,.039,span*.54,2,1,0x727779)
    }
   }
  }

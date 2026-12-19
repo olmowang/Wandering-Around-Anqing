@@ -168,7 +168,7 @@ function objects({ load, rows, folder, site, work }) {
   })))
   // The south-facing sign, zebra crossing and the narrow commercial
   // entrance occupy former inferred planting positions. Keep the other rows.
-  const cornerGaps=new Set([5450,5485,5486,5504,5278,5311,5312,3356,3357,3388,9768,9769,9813,14025])
+  const cornerGaps=new Set([5450,5451,5452,5485,5486,5504,5278,5311,5312,3356,3357,3388,9768,9769,9813,14025])
   const trees = ordered(folder('trees'), r => r[0], '树木')
     .filter(([n,x,z])=>!cornerGaps.has(n)&&!inLongshanRoad(x,z))
   const woods = Buffer.alloc(trees.length * 8)

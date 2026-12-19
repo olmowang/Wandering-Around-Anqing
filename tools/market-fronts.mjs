@@ -61,10 +61,10 @@ export function shutters(q,w,start,seed,street){
  const n=Math.max(1,Math.round(w/3.9)),b=w/n
  for(let j=0;j<n;j++){
   const x=b*(j+.5-n/2),p=q.at(x,start,0),v=seed%323+j*9
-  const c=street==='alley'?0x3f5569:colors[v%colors.length]
+  const c=street==='alley'?[0x3f5569,0x917748,0x40574c,0x354c72,0x843d35][v%5]:colors[v%colors.length]
   const top=2.59+.18*rand(v)
   p.panel(0,top*.5,.042,b-.1,top,0x343735)
-  if(rand(v+4)<.32){
+  if(rand(v+4)<(street==='alley'?.53:.32)){
    p.panel(0,top*.5,.088,b-.32,top-.05,0x958e7c)
    for(let i=1;i<21;i++)p.panel(0,top*i/21,.115,b-.32,.028,0x6c685d)
   }else{
@@ -86,6 +86,14 @@ export function shutters(q,w,start,seed,street){
   if(street!=='rear'&&j%3===1){
    p.box(-b*.35,2.05,.583,.066,.82,.58,0x493c36)
    p.box(-b*.35,2.05,.589,.092,.711,.486,0xd6c5a0)
+   p.box(-b*.35,2.493,.424,.081,.074,.851,iron)
+   for(const k of [-1,1]){
+    const sign=p.at(-b*.35,2.05,.589,k*Math.PI/2)
+    const words=label.replaceAll(' ','')
+    if(words.length===1)sign.text(words,0,0,.069,.361,.463,0x6a402d)
+    else for(let m=0;m<2;m++)sign.text(words[m],0,.139-.278*m,.069,.257,.25,0x6a402d)
+    for(const dy of [-.296,.296])sign.panel(0,dy,.053,.372,.034,0x936241)
+   }
   }
  }
 }

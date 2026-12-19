@@ -152,7 +152,7 @@ function schoolWalks(){
  return [
   {...neighbourhood('jinsheng','近圣街 · 高琦小学','从龙山路进近圣街，拐进高琦巷，上坡到校门前。',[start,first,[-2462.36,1977.56],[-2465.21,1976.71],...gate.slice(1),[-2572.91,1984.63]],148,6),aliases:'高崎小学 高琦巷 高琦小学'},
   {...neighbourhood('yangjia','近圣街 · 杨家塘','沿近圣街往西北走，在坡上转进住宅巷。',[start,first,turn,...westLane],160,4),aliases:'近圣街西段'},
-  neighbourhood('jinli','近圣街 · 居民院巷','穿过两排老楼，到高低两层的院子看石阶。',courtLane,34,6,.27)
+  neighbourhood('jinli','近圣街 · 居民院巷','穿过两排老楼，到高低两层的院子看石阶。',courtLane,35.13,4,.27)
  ]
 }
 // North pavement of Renmin Road. The stored direction is westbound,
@@ -172,7 +172,7 @@ function renminEast(){
 export function paths(){
  return [
   sample('dao','倒扒狮步行街','从龙山路拾级上牌坊，沿缓坡走向国货街。',dao,1.9,dao.lengthM,2.1,0,9,.82,.895,[228,...dao.stations.slice(1,-1)]),
-  {...sample('qingjie','清节堂街 · 通往倒扒狮','从人民路南下，经国货街街口转入倒扒狮，再到龙山路。',qingDao,1.8,junction+dao.lengthM-1.9,3.5,0,1,.58,.88,qingDaoBreaks),cover:'dao'},
+  sample('qingjie','清节堂街 · 通往倒扒狮','从人民路南下，经国货街街口转入倒扒狮，再到龙山路。',qingDao,1.8,junction+dao.lengthM-1.9,3.5,0,1,.58,.88,qingDaoBreaks),
   longshan(),{...bridgeTrail(),aliases:'天桥 龙山路天桥'},innerTrail(),...schoolWalks(),
   {...neighbourhood('bank528','徽商银行 · 人民路广场','从步行街走近柱廊，经西侧拱窗到自助银行。',bankApproach(),3,21),aliases:'人民路528号 徽商银行安庆分行'},
   {...neighbourhood('xinhua','劝业场 · 书店门前','从人民路转进小广场，绕过树池，看新华书店的三连拱。',bookApproach(),31,11),aliases:'前言后记 新华书店 劝业场'},

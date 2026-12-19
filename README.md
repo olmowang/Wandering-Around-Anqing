@@ -8,7 +8,9 @@
 
 精细范围约 4.47 平方公里，西至四方城一带，北至菱湖南路，东至棋盘山路，南抵长江。边界参考现有道路和江岸线，部分以折线连接。外围用于交代山、水、桥和城市轮廓。模型综合不同年代的资料，楼高、屋面、材质、岸坡和水位含估算，只适合非商业文化展示。
 
-沿街细化的批次、覆盖范围和未核实事项见[街区补丁索引](docs/street-patch-index.md)。
+[走近劝业场右巷](https://anqing.54gov.com/?walk=xinhuali&step=4.239,0,-53.521,10&time=sun) · [从近圣街上坡](https://anqing.54gov.com/?walk=jinsheng&time=sun) · [清节堂内街](https://anqing.54gov.com/?walk=qingnei&time=sun) · [滨江桥上望江](https://anqing.54gov.com/?walk=binjiang&time=sun) · [人民路 528 号](https://anqing.54gov.com/?walk=bank528&time=sun) · [人民路东段](https://anqing.54gov.com/?walk=renmindong&time=sun)
+
+搜索“高琦小学”“墨子巷口”“天桥”或“劝业场”，选择带“街景视角”的结果，可直接进入相应路段。沿街细化的依据、年代和未核实范围见[街景核对记录](docs/longshan-qingjie-renmin-field-review.md)及[早期补丁索引](docs/street-patch-index.md)。
 
 ## 在本机打开
 

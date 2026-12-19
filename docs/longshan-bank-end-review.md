@@ -1,3 +1,6 @@
 # 龙山路 · 沿江路口北侧三处
+
+> 本文保留该阶段的照片依据和模型状态。后续改动及估算范围见[街景核对记录](longshan-qingjie-renmin-field-review.md)。
+
 The official geographic transport layer identifies the southern junction of 龙山路 at the separation of 沿江西路 and 沿江中路. Private WGS84 aligned z19 and Esri z18 (bounding box 117.03118E,30.50417N to 117.03292E,30.50550N) support the west corner cm4601 (center 117.03157156,30.50449113), its flattened pale terrace at the southeast corner, and narrow mixed-colored wings. Both providers show a curved-looking corner with horizontal divisions, but differ on a bright spot; no dome, logo, address or use is inferred. The model retains the surveyed faceted outer ring and existing seven-storey envelope, with simple terrace and strip proportions.
 On the east side, cb763755 and cb763509 (z2737 and z2779) are distinct low frontage patches; dark gray / weathered brown roof colours are approximate. Existing heights and storeys retained. They are not assigned a school identity. Nearby oc-d1-0801 is an uncertain model fragment inside a much longer L-shaped school-side cover; a five-storey façade is not supported by overhead images, so it is left unchanged. gb5416 is much farther from the curb and behind buildings, so skipped. No road, embankment, terrain, shade trees or allied geometry modified. All reference imagery remains private.

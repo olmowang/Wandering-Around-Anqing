@@ -1,3 +1,4 @@
+import {riverJunction} from './river-junction.mjs'
 import {shrubbery} from './planting.mjs'
 import {renminGrounds} from './renmin-grounds.mjs'
 import {schoolStreet} from './jin-grounds.mjs'
@@ -33,6 +34,7 @@ for(const [x,z,v,p,seed,file] of read('work/grounds.json')){
 // The narrow wings between the pairs of tiled roofs are open covered
 // passages. Retain their voids instead of adding very small houses.
 const court=groups.get('-2496,3120')
+if(court)riverJunction(court.m)
 if(court)for(const [x,z,l,a] of read('work/passages.json')){
  const f=new Frame({mesh:court.m,lod:0},x,H(x,z)+.079,z,a).set(9,51)
  const L=l*.5+.38

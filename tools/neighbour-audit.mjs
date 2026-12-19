@@ -2,6 +2,7 @@
 // cut into another house. Check the delivered vertices against the wall
 // polygons of adjoining buildings across tiles. Coplanar party walls are
 // allowed. Ignore the centimetre-scale error in the quantised meshes.
+import {moziReturns} from './mozi-layout.mjs'
 import {neighbourIndex} from './frontage-space.mjs'
 const {min,max}=Math
 export function insidePlan(ring,x,z){
@@ -36,7 +37,7 @@ export function neighbourAudit(tiles,units,sites,height){
   const xs=rings[0].map(p=>p[0]),zs=rings[0].map(p=>p[1])
   const ground=rings[0].map(([x,z])=>height(x,z))
   const y=height(pole[0],pole[1]),grade=spec?.opts?.grade??(y+.65*(max(y,max(y,...ground)-.4)-y)+.1)
-  lookup.set(rings[0],{key,id,rings,review:reviewed(spec)||/^oc-chun-(?:1095|1087|1097)$/.test(key),left:min(...xs),right:max(...xs),
+  lookup.set(rings[0],{key,id,rings,review:reviewed(spec)||moziReturns.includes(key)||/^oc-chun-(?:1095|1087|1097)$/.test(key),left:min(...xs),right:max(...xs),
    north:min(...zs),south:max(...zs),base:min(...ground,y)-.44,top:grade+h-.073})
  }
  const link=(a,b)=>{
@@ -51,6 +52,36 @@ export function neighbourAudit(tiles,units,sites,height){
    if(a.left>b.right+3||b.left>a.right+3||a.north>b.south+3||b.north>a.south+3)continue
    link(a,b);link(b,a);checked.add(a.id);checked.add(b.id)
   }
+ }
+ // Tree centres and parking transforms are packed in thirds of a metre.
+ // Read those exact values, including source trees kept in the generated
+ // strip around a changed building. Test the trunk and vehicle footprint,
+ // not the canopy or a vegetation tile's broad bounding sphere.
+ const plots=[...lookup.values()].filter(v=>v.review)
+ function streetObjects(woods,parking){
+  if(woods.length%8||parking.length%12)throw Error('树木或车辆数据不完整')
+  const conflicts=[]
+  function check(x,z,kind,reach,points){
+   for(const b of plots){
+    if(x<b.left-reach||x>b.right+reach||z<b.north-reach||z>b.south+reach)continue
+    if(points().some(([X,Z])=>inset(b.rings,X,Z)>.018))conflicts.push({kind,x,z,building:b.key})
+   }
+  }
+  for(let i=0;i<woods.length;i+=8){
+   const x=woods.readInt16LE(i)/3,z=woods.readInt16LE(i+2)/3
+   check(x,z,'tree',.33,()=>[[x,z],...[0,1,2,3,4,5,6,7].map(j=>[x+.33*Math.cos(j*Math.PI/4),z+.33*Math.sin(j*Math.PI/4)])])
+  }
+  for(let i=0;i<parking.length;i+=12){
+   const x=parking.readInt16LE(i)/3,z=parking.readInt16LE(i+2)/3
+   const a=parking.readInt16LE(i+4)/1e4,k=parking[i+10],c=Math.cos(a),s=Math.sin(a)
+   const [l,w]=k>5?[.947,.343]:k===4?[5.21,1.23]:[2.377,1.012]
+   check(x,z,'vehicle',l+w,()=>{
+    const pts=[]
+    for(const side of [-w,0,w])for(let j=-4;j<=4;j++)pts.push([x+j*l*c/4-side*s,z+j*l*s/4+side*c])
+    return pts
+   })
+  }
+  return {plots:plots.length,trees:woods.length/8,parked:parking.length/12,conflicts}
  }
  let vertices=0
  function inspect({attributes:{position:p,styleId}}){
@@ -72,5 +103,5 @@ export function neighbourAudit(tiles,units,sites,height){
   return {buildings:checked.size,pairs:adjacent.reduce((t,v)=>t+v.length,0)/2,vertices,
    conflicts:[...errors.values()].sort((a,b)=>b.depth-a.depth)}
  }
- return {inspect,report}
+ return {inspect,report,streetObjects}
 }

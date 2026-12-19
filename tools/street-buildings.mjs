@@ -8,6 +8,7 @@ import {longRow} from './longshan-shops.mjs'
 import {xiaosuCorner} from './xiaosu-corner.mjs'
 import {shopRow} from './renmin-shops.mjs'
 import {schoolLane} from './jin-facades.mjs'
+import {moziLanding} from './mozi.mjs'
 import {cutFront,qingRow} from './market-fronts.mjs'
 import {longshanHotel233} from './longshan-hotel233.mjs'
 import {renminShuguangYuanjing} from './renmin-shuguang-yuanjing.mjs'
@@ -33,6 +34,7 @@ import {longshanTowardsLinghu} from './longshan-towards-linghu.mjs'
 import {longshanBeyondXiaosu} from './longshan-beyond-xiaosu.mjs'
 import {longshanXiaosuWing} from './longshan-xiaosu-wing.mjs'
 import {renminQingEastTerrace} from './renmin-qing-east-terrace.mjs'
+import {riverShops} from './river-shops.mjs'
 import {longshanBankEnd} from './longshan-bank-end.mjs'
 import {longshanNorthwest} from './longshan-northwest.mjs'
 import {qingEastLane,qingNotchedRoof} from './qing-east-lane.mjs'
@@ -134,6 +136,7 @@ const palette={
  longshanBeyondXiaosu:[longshanBeyondXiaosu,0xb9b2a6,0x645e55],
  longshanXiaosuWing:[longshanXiaosuWing,0xbcb4a6,0x716a62],
  renminQingEastTerrace:[renminQingEastTerrace,0xaaa7a0,0xb7b4ab],
+ riverShops:[riverShops,0xc1b7a6,0x5c5953],
  longshanBankEnd:[longshanBankEnd,0xb9b0a0,0x635950],
  longshanNorthwest:[longshanNorthwest,0xbdb6ab,0x645e59],
  qingEastLane:[qingEastLane,0xaaa397,0x45484f],
@@ -165,6 +168,7 @@ const palette={
  shopRow:[shopRow,0xb8ab95,0x72675e],
  schoolLane:[schoolLane,0xc2b9a7,0x746e61],
  cutFront:[cutFront,0xb6ac9e,0x68635f],
+ moziLanding:[moziLanding,0xb5b0a6,0x565654],
  qingRow:[qingRow,0xb9b2a5,0x54565a],
  bank528:[bank528,0xc5baaa,0x66625c],
  opera633:[opera633,0xbdb5a7,0x9a685b],

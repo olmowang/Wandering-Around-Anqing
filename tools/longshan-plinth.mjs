@@ -5,8 +5,8 @@ const targets={
  'cm4601':[[-2723.97,2851.74],[-2709.17,2807.02],1.1],
  'oc-d1-0779':[[-2697.63,2772.18],[-2690.85,2751.6],-.045]
 }
-export function longshanPlinth(m,id,ring,g,colour){
- const [a,b,cap]=targets[id]
+export function longshanPlinth(m,id,ring,g,colour,trimmedStart){
+ const [original,b,cap]=targets[id],a=trimmedStart??original
  const same=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<.035
  const i=ring.findIndex((p,k)=>same(p,a)&&same(ring[(k+1)%ring.length],b))
  if(i<0)throw Error('longshan plinth frontage moved: '+id)

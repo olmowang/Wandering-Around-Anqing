@@ -1,3 +1,4 @@
+import {shrubbery} from './planting.mjs'
 import {mix,clamp,rand} from './geometry.mjs'
 import {bench,walkAxis,parkY} from './garden-grade.mjs'
 import {west,east,profile,axis,between,bearing} from './bank-shape.mjs'
@@ -98,6 +99,16 @@ for(let j=0;j<350;j++){
   const d=5.93+land*.36
   addTree(x,p.road+d,p.path+.21,5.07+rand(j*27)*3.42,j%3?2:1,.861)
  }
+}
+// Broken hedge and sparsely planted trees at the foot of Longshan.
+// The green slope is on the city side of the wall, behind the curb.
+for(let j=0;j<36;j++){
+ const x=-2746.72+j*2.081,q=profile(x)
+ if(between(x,2.88)||flightAt(x,2.168)||accessAt(x,2.767)||q.inner<7.29)continue
+ const d=q.inner-.892,z=q.road+d
+ const a=bearing(x,v=>v.road+v.inner)
+ if([2,5,10,17,20,28,33].includes(j))addTree(x,z,q.path+.256,5.86+rand(j+227)*1.894,0,.866)
+ if(j%6!==3)shrubbery(anchor(x,z,q.path+.137,a,1),2.113,1.043,0,.934+.298*rand(30+j),232+j,0x516538)
 }
 // Willows on the wide bank beyond the lookout. In the 2024 high-water
 // photograph the water is already above the lower promenade.

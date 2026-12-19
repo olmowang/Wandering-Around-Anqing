@@ -1,4 +1,6 @@
+import {moziReturns} from './mozi-layout.mjs'
 import {neighbourIndex} from './frontage-space.mjs'
+import {moziReturn} from './mozi.mjs'
 import {longshanPlinth} from './longshan-plinth.mjs'
 import {revised,alongRoute} from './street-buildings.mjs'
 import {cornerReturn,returnWalls} from './qian-corners.mjs'
@@ -143,7 +145,7 @@ function structure(m,row){
  if(revisedStreet){
   B[(id-1)*24+23]=64
   alongRoute(m,id,type,typSeed,revisedStreet,g,floorY,h,levels,rings,neighbours(rings[0]))
-  if(key==='cm4601'){m.set(id,type,typSeed);longshanPlinth(m,key,rings[0],g,wall)}
+  if(key==='oc-d1-0779'){m.set(id,type,typSeed);longshanPlinth(m,key,rings[0],g,wall)}
   return id
  }
  if(returnWalls[key]){
@@ -218,10 +220,15 @@ function structure(m,row){
    }
   }
  }
- if(key==='oc-d1-0779')longshanPlinth(m,key,rings[0],g,wall)
+ if(moziReturns.includes(key))moziReturn(m,key,rings[0],g,eave-g,typSeed,neighbours(rings[0]))
  const faces=triangles(rings)
  const expand=type===1?.40:type===0?.235:type===6?.28:.075
- const projected=(p,s)=>[p[0]-C*s*expand,height(p)-abs(s)*expand*pitch*2/d,p[1]+A*s*expand]
+ const projected=(p,s)=>{
+  // The rear eave of the Daobashi corner shop faces a 20 cm party gap.
+  // Leave the original tiled overhang on the street side only.
+  const e=key==='fr021'&&s<0?.112:expand
+  return [p[0]-C*s*e,height(p)-abs(s)*e*pitch*2/d,p[1]+A*s*e]
+ }
  for(const tri of faces){
   if(!pitch){m.face(tri.map(p=>horizontal(p,ridge)),roof,2,null,[0,1,0]);continue}
   for(const dir of [-1,1]){

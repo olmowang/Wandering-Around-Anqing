@@ -191,8 +191,19 @@ export function shopRow({f,rings,base,h,lv,opts,seed}){
      a.box(0,y*.491,.105,pitch-.43,y,.241,0x4a4c45)
      a.panel(0,y*.49,.262,1.86,2.6,0x384946,5)
      a.box(0,y-.219,.643,pitch-.243,.161,1.287,0x847668)
+     const floor=a.hill(0,.366)+.164
+     a.box(0,floor+.065,.63,pitch-.367,.196,.844,0x928a7e)
+     for(const k of [-1,1]){
+      a.box(k*.879,floor+1.307,.366,.076,2.527,.088,0x8f8c84)
+      a.box(k*.078,floor+1.226,.434,.044,.623,.062,0xc6bd9e)
+     }
+     for(let i=-3;i<=3;i++)a.box(i*.212,floor+1.307,.368,.027,2.528,.037,0x656c65)
+     for(const h of [.356,.638,2.317,2.642])a.box(0,floor+h,.376,1.877,.049,.053,0x878980)
+     a.box(-1.189,floor+1.541,.27,.292,.574,.233,0x9b9383)
+     a.panel(-1.189,floor+1.667,.404,.16,.136,0x414446)
+     a.box(0,y-.324,.813,.639,.063,.121,0xf2daa6,0,7)
     }else retailBay(a,pitch,a.hill(0,.5)+.184,y,t,{tone:s==='tea'?1:0,
-     awning:(s==='tea'||s==='corner'||t%5===3)&&!homes,blade:t%5===1,
+     awning:(s==='tea'||s==='corner'||t%5===3)&&!homes,blade:!homes&&t%5===1,
      shut:homes&&t%3===0,sign:homes?'':undefined,jamb:cap})
     const dy=(top-y-.19)/max(lv-1,1)
     for(let k=0;k<lv-1;k++){

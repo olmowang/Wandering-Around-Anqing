@@ -128,6 +128,19 @@ const materialCode=`
     white=mix(white,max(dashed,max(divider,endMark)),bays);
     yellow=cutline(u+halfW-.195,.07,aa);
     mark=max(mark,bays);
+    // The southbound carriageway ends at the floodwall. Its outer
+    // lane turns right and its inner lane turns left along the river.
+    if(s>194.&&s<233.&&dot(vPos-vec2(-2644.008,2640.61),vec2(.95668,.29114))< -1.81){
+     float tail=1.-smoothstep(.084,.094+aa,abs(u));
+     float X=inward<halfW?halfW*.5-inward:inward-halfW*1.5;
+     float Y=s-214.5;
+     float shaft=max(abs(X)-.159,abs(Y+1.14)-1.498);
+     float arm=max(abs(Y-.192-X*.62)-.194,abs(X-.417)-.568);
+     float tip=max(max(abs(Y-.801)-(.739-X*.506),X-1.46),.394-X);
+     float turn=1.-smoothstep(-aa,aa,min(shaft,min(arm,tip)));
+     white=max(white,max(tail,turn));
+     mark=1.;
+    }
    }
    if(slope){
     // Renjiapo. The southern lane is continuous past the T junction facing the mansion.

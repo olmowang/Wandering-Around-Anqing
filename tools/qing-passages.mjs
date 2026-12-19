@@ -1,8 +1,10 @@
+import {moziOrigin,courtBays,courtTrees} from './mozi-layout.mjs'
 // Visible paving between the rows, not new roads in the geographic archive.
 // Local axes start at the north mouth. The first cross passage stops at a
 // rear court and the middle one ends on the existing Qianpailou junction.
 import {Frame,H,rand,tint} from './architecture.mjs'
 export function qingPassages(m){
+ westCourt(m)
  const f=new Frame({mesh:m,lod:2},-2271.1,0,2415.7,Math.atan2(36.6,59.2))
  const point=(u,s,h)=>[u,H(...f.xz(u,s))+h,s]
  const strip=(l,r,t,b,dy,c)=>{
@@ -37,5 +39,41 @@ export function qingPassages(m){
   for(const k of [-1,1])for(const j of [-1,1])a.box(.283*k,.364,.667*j,.042,.77,.042,0x4c4940)
   a.box(0,.736,0,.631,.087,1.467,0xa5815d)
   for(let j=-2;j<=2;j++)a.box(.026,.85,j*.271,.52,.14,.244,j%2?0xb3966a:0x777f61)
+ }
+}
+function westCourt(m){
+ const [X,Z,a]=moziOrigin,q=new Frame({mesh:m,lod:2},X,0,Z,a)
+ const v=(x,z,dy)=>[x,q.hill(x,z)+dy,z]
+ const band=(x0,x1,z0,z1,h,c)=>{
+  const count=Math.ceil((x1-x0)/2)
+  for(let i=0;i<count;i++){
+   const a=x0+(x1-x0)*i/count,b=x0+(x1-x0)*(i+1)/count
+   q.face([v(a,z0,h),v(a,z1,h),v(b,z1,h),v(b,z0,h)],c,9)
+  }
+ }
+ for(let j=0;j<5;j++)band(20.61,46.72,.294+1.978*j,2.272+1.978*j,.124,0x99948b)
+ for(const u of courtBays){
+  for(const s of [-1,1]){
+   const x=u+1.343*s
+   band(x-.042,x+.042,3.86,9.15,.151,0xd6ceba)
+   const b=q.at(...v(u+.654*s,8.844,.129))
+   b.box(0,.074,0,.733,.158,.207,0x484944)
+   for(const d of [-1,1])b.box(d*.204,.088,0,.114,.161,.218,0xc3933e)
+  }
+  band(u-1.342,u+1.342,9.064,9.157,.151,0xddd8c9)
+ }
+ band(18.35,50.33,.12,.328,.141,0x797875)
+ for(let k=0;k<5;k++){
+  const x=22.6+k*5.46
+  band(x-.434,x+.434,.12,.333,.153,0x383e3f)
+  for(let j=-5;j<=5;j++)band(x+j*.071-.018,x+j*.071+.018,.13,.321,.161,0x80817d)
+ }
+ for(const [x,z] of courtTrees){
+  const local=q.at(...v(x,z,.118))
+  local.box(0,.034,0,1.039,.073,1.033,0x655847)
+  for(const k of [-1,1]){
+   local.box(k*.531,.096,0,.104,.173,1.176,0xa9a39b)
+   local.box(0,.088,k*.534,.957,.158,.104,0xb1aba2)
+  }
  }
 }

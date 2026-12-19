@@ -26,3 +26,6 @@
 {"kind":"route","id":"ls-west-blue","order":1111,"values":{"group":"longshan-south","name":"ls-west-blue","frame":[-2683.211,2717.738,1.866497],"w":17.604,"d":6.302,"form":"cutFront","opts":{"section":"blue"}}}
 {"kind":"route","id":"oc-d1-0801","order":1113,"values":{"group":"longshan-south","name":"oc-d1-0801","frame":[-2657.502,2749.396,1.866385],"w":39.409,"d":8.484,"form":"cutFront","opts":{"section":"school"}}}
 {"kind":"route","id":"oc-d1-0789","order":1119,"values":{"group":"longshan-south","name":"oc-d1-0789","frame":[-2653.147,2832.016,1.890539],"w":28.347,"d":38.76,"form":"cutFront","opts":{"section":"lane"}}}
+{"kind":"route","id":"ls-red-return","order":2452,"values":{"group":"longshan-south","name":"ls-red-return","frame":[-2663.446,2778.901,1.865895],"w":19.341,"d":14.227,"form":"riverShops","opts":{"section":"brick"}}}
+{"kind":"route","id":"ls-south-inn","order":2453,"values":{"group":"longshan-south","name":"ls-south-inn","frame":[-2671.904,2807.765,0.295782],"w":10.916,"d":17.53,"form":"riverShops","opts":{"section":"white"}}}
+{"kind":"route","id":"ls-south-wing","order":2454,"values":{"group":"longshan-south","name":"ls-south-wing","frame":[-2677.992,2826.906,-2.84494],"w":9.955,"d":21.836,"form":"riverShops","opts":{"section":"inn"}}}
