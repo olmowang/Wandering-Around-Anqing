@@ -1,3 +1,4 @@
+import {hotelWing,hotelWingFace} from './yicheng-hotel.mjs'
 import {brownShops} from './renmin-towers.mjs'
 import {facesInClear} from './frontage-space.mjs'
 // The dated street views give shop colours, balcony types and relative
@@ -152,10 +153,12 @@ function oldWindows(q,start,cap,lv,v,hue){
  }
 }
 export function avenueHouse({f,h,base,lv,rings,seed,opts}){
+ if(opts.yichengWing)rings=[hotelWing(rings[0]),...rings.slice(1)]
  const r=rings[0],cap=h-.284,s=opts.tone,[wall,roof]=finishes[s]
  f.m.prism(rings,f.y+base,f.y+cap,wall,roof)
  for(let i=0;i<r.length;i++){
   const entire=f.edge(f.inv(...r[i]),f.inv(...r[(i+1)%r.length]))
+  if(opts.yichengWing&&i>=8){hotelWingFace(entire,i,h);continue}
   const visible=facesInClear(entire,2.12)
   // A low adjoining service wing hides the foot of the wall only. Keep
   // the upper, pink classroom ribbons visible from the school entrance.

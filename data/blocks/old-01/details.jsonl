@@ -1,6 +1,6 @@
 {"id":"oc-c4-0659","kind":"route","order":510,"values":{"name":"安庆市立医院南院区门诊大楼","form":"municipalHospital","frame":[-1505.68,2511.8,0.2557],"w":70.91,"d":41.02,"opts":{"tower":[-1.6,-6.3,52,20.5],"towerOverview":true}}}
 {"id":"gb4952","kind":"route","order":679,"values":{"name":"人民路北侧临街建筑","form":"renminNorthExtension","frame":[-1615.87,2560.54,0.0915],"w":113.7,"d":24.19,"opts":{"profile":3}}}
-{"id":"gb4955","kind":"route","order":771,"values":{"name":"人民路北侧路口既有转角","form":"renminHospitalEast","frame":[-1369.51,2537.81,-1.37624],"w":72.94,"d":30.18,"opts":{"profile":0,"faces":[0,5,6],"streetFinish":{"edges":[0,5,6],"row":"porch","upper":"porch","top":3.72}}}}
+{"kind":"route","id":"gb4955","order":771,"values":{"group":"renmin-east","name":"人民路北侧路口既有转角","frame":[-1369.509,2537.812,1.765345],"w":72.945,"d":30.182,"form":"yichengRow","opts":{}}}
 {"id":"cb764811","kind":"route","order":772,"values":{"name":"人民路北侧西端窄体量","form":"renminHospitalEast","frame":[-1286.74,2553.59,-1.56658],"w":24.29,"d":10.56,"opts":{"profile":1,"faces":[0,3],"streetFinish":{"edges":[0],"row":"food","upper":"office","top":3.44}}}}
 {"kind":"route","id":"oc-c4-0686","order":1711,"values":{"group":"renmin-foyers","name":"oc-c4-0686","frame":[-1556.619,2565.647,-2.783589],"w":9.161,"d":7.244,"form":"shopRow","opts":{"section":"tea","front":[0,1]}}}
 {"kind":"route","id":"cb764720","order":1712,"values":{"group":"renmin-foyers","name":"cb764720","frame":[-1534.16,2565.005,0.366613],"w":8.957,"d":5.976,"form":"shopRow","opts":{"section":"yard","front":[1,2]}}}
@@ -9,10 +9,12 @@
 {"kind":"route","id":"oc-c4-0663","order":1717,"values":{"group":"renmin-foyers","name":"oc-c4-0663","frame":[-1455.898,2537.455,-2.879649],"w":37.814,"d":16.902,"form":"hospitalCorner","opts":{}}}
 {"kind":"route","id":"oc-c4-0687","order":1901,"values":{"group":"renmin-east","name":"oc-c4-0687","frame":[-1510.816,2533.821,-0.141399],"w":25.549,"d":7.231,"form":"avenueHouse","opts":{"tone":"annex","front":[0,3]}}}
 {"kind":"route","id":"oc-c4-0662","order":1902,"values":{"group":"renmin-east","name":"oc-c4-0662","frame":[-1433.218,2495.456,-1.249176],"w":74.972,"d":22.702,"form":"avenueHouse","opts":{"tone":"annex","front":[]}}}
-{"kind":"route","id":"oc-c4-0680","order":1908,"values":{"group":"renmin-east","name":"oc-c4-0680","frame":[-1317.264,2545.588,-2.958482],"w":15.895,"d":27.776,"form":"avenueHouse","opts":{"tone":"annex","front":[]}}}
+{"kind":"route","id":"oc-c4-0680","order":1908,"values":{"group":"renmin-east","name":"oc-c4-0680","frame":[-1324.785,2544.585,0.006926],"w":39.886,"d":19.474,"form":"renminMast","opts":{}}}
 {"kind":"route","id":"cb764673","order":1909,"values":{"group":"renmin-east","name":"cb764673","frame":[-1286.83,2575.626,1.53199],"w":10.568,"d":8.456,"form":"avenueHouse","opts":{"tone":"pharmacy","front":[0]}}}
 {"kind":"route","id":"cb764656","order":1910,"values":{"group":"renmin-east","name":"cb764656","frame":[-1262.514,2579.366,1.598842],"w":6.062,"d":21.129,"form":"avenueHouse","opts":{"tone":"pharmacy","front":[1]}}}
-{"kind":"route","id":"cm8276","order":1911,"values":{"group":"renmin-east","name":"cm8276","frame":[-1351.863,2618.179,0.026526],"w":55.433,"d":14.0,"form":"avenueHouse","opts":{"tone":"hotel","front":[7,8]}}}
+{"kind":"route","id":"cm8276","order":1911,"values":{"group":"renmin-east","name":"cm8276","frame":[-1351.863,2618.179,0.026526],"w":55.433,"d":14.0,"form":"avenueHouse","opts":{"tone":"hotel","front":[7,8],"yichengWing":true}}}
 {"kind":"route","id":"cm8278","order":1912,"values":{"group":"renmin-east","name":"cm8278","frame":[-1290.088,2610.194,3.13979],"w":50.145,"d":12.339,"form":"avenueHouse","opts":{"tone":"clay","front":[1]}}}
 {"kind":"route","id":"cb764362","order":1929,"values":{"group":"renmin-east","name":"cb764362","frame":[-1382.989,2637.967,-0.158448],"w":38.026,"d":13.738,"form":"avenueHouse","opts":{"tone":"annex","front":[]}}}
 {"kind":"route","id":"cb764428","order":1930,"values":{"group":"renmin-east","name":"cb764428","frame":[-1317.245,2627.01,1.550439],"w":21.13,"d":4.221,"form":"avenueHouse","opts":{"tone":"plain","front":[1]}}}
+{"kind":"route","id":"renmin-anqing-hotel","order":2500,"values":{"group":"renmin-east","name":"安庆宾馆 · 宜城路口","frame":[-1404.815,2634.081,-0.743564],"w":63.818,"d":24.264,"form":"yichengHotel","opts":{}}}
+{"kind":"route","id":"renmin-anqing-side","order":2501,"values":{"group":"renmin-east","name":"renmin-anqing-side","frame":[-1422.141,2666.109,0.055261],"w":21.002,"d":17.53,"form":"avenueHouse","opts":{"tone":"grey","front":[0]}}}

@@ -4,7 +4,7 @@ import {markingMaterial} from './apron.js'
 import {waterfrontProps} from './bank-props.js'
 import * as T from '../lib/three.js'
 import {binary,json} from './map.js'
-import {geometry,cityMaterial} from './model.js'
+import {geometry,cityMaterial,mountRailGlass} from './model.js'
 import {Kit,frontFrame,release,tint} from './kit.js'
 import {rand} from './geo.js'
 const {hypot,abs,cos,sin}=Math
@@ -148,6 +148,7 @@ export async function furnishings(env){
    const mesh=t.mesh=new T.Mesh(g,/^[rf]\d/.test(t.path)?river:t.range?shoreMat:mat);mesh.name=g.name
    mesh.receiveShadow=true;mesh.castShadow=!!t.range;mesh.renderOrder=1;mesh.visible=t.used;group.add(mesh)
    for(const p of g.userData.signs||[])mesh.add(inscription(p,env))
+   t.glass=mountRailGlass(mesh)
    env.river.link(mesh)
   }).catch(e=>{t.failed=true;console.error('地面细节',t.path,e)})
   .finally(()=>{t.pending=false;street.pending--})
@@ -173,6 +174,7 @@ export async function furnishings(env){
   if(street.bytes>cacheLimit){
    for(const t of tiles.filter(t=>!t.used&&t.mesh).sort((a,b)=>a.last-b.last)){
     for(const c of t.mesh.children)if(c.userData.text){c.geometry.dispose();c.material.map.dispose();c.material.dispose()}
+    if(t.glass){t.glass.geometry.dispose();t.glass.material.dispose();t.glass=null}
     t.mesh.geometry.dispose();t.mesh.removeFromParent();t.mesh=null
     street.bytes-=t.bytes
     if(street.bytes<=cacheLimit)break

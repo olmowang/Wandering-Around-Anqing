@@ -1,3 +1,4 @@
+import {yichengSquare} from './yicheng-square.mjs'
 // Surfaces are fitted to the grid at short intervals. Lane markings follow
 // the same grades as the parked models and stop at the pedestrian boundary.
 import {Frame,H,rand,tint} from './architecture.mjs'
@@ -225,7 +226,7 @@ function forecourts(at){
  bins(at(-1341.75,2580.73))
  cabinet(at(-1375.61,2580.437),1.29)
  stop(at(-1355.328,2580.786,.015),4.23)
- for(const x of [-1388.9,-1376.8])hedgerow(at(x,2576.49,.017),4.459,1.776,.631)
+ hedgerow(at(-1376.8,2576.49,.017),4.459,1.776,.631)
  // Rental bicycle and scooter racks sit behind the tactile paving.
  for(const [x,z,a,n] of bikeRows){
   const p=at(x,z,a),length=n*1.364+.24
@@ -352,6 +353,7 @@ export function renminGrounds(groups){
   return new Frame({mesh:cell.m,lod:2},x,H(x,z)+.156,z,a).set(9,44)
  }
  courtyard(at)
+ yichengSquare(at)
  shoppingCrossing(at)
  forecourts(at)
  easternEdge(at)

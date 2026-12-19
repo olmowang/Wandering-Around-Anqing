@@ -612,4 +612,5 @@ export function mountRailGlass(mesh){
  const o=new T.Mesh(g,mat)
  o.name='连廊玻璃';o.renderOrder=3;o.raycast=()=>{}
  mesh.add(o)
+ return o
 }

@@ -34,6 +34,8 @@ import {longshanTowardsLinghu} from './longshan-towards-linghu.mjs'
 import {longshanBeyondXiaosu} from './longshan-beyond-xiaosu.mjs'
 import {longshanXiaosuWing} from './longshan-xiaosu-wing.mjs'
 import {renminQingEastTerrace} from './renmin-qing-east-terrace.mjs'
+import {renminMast,yichengRow} from './yicheng-north.mjs'
+import {yichengHotel} from './yicheng-hotel.mjs'
 import {riverShops} from './river-shops.mjs'
 import {longshanBankEnd} from './longshan-bank-end.mjs'
 import {longshanNorthwest} from './longshan-northwest.mjs'
@@ -136,6 +138,9 @@ const palette={
  longshanBeyondXiaosu:[longshanBeyondXiaosu,0xb9b2a6,0x645e55],
  longshanXiaosuWing:[longshanXiaosuWing,0xbcb4a6,0x716a62],
  renminQingEastTerrace:[renminQingEastTerrace,0xaaa7a0,0xb7b4ab],
+ renminMast:[renminMast,0xe3e1d8,0xbfc1bb],
+ yichengRow:[yichengRow,0xbfb9ae,0x958f84],
+ yichengHotel:[yichengHotel,0x817976,0x8b9599],
  riverShops:[riverShops,0xc1b7a6,0x5c5953],
  longshanBankEnd:[longshanBankEnd,0xb9b0a0,0x635950],
  longshanNorthwest:[longshanNorthwest,0xbdb6ab,0x645e59],
