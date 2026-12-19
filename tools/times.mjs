@@ -1,4 +1,4 @@
-// The published 67.1 x 78.6 m envelope is not the footprint of a solid box.
+// The full frontage is set back from the pedestrian street, alongside the bank.
 // The forecourt, recessed side, skylights and two roof wings use different heights.
 import {PI,cos,sin,round,min,max,abs,rand,tint,quadUV,iron,granite,jamb,silver,ink,sides,faces,fascia,windows,ordinary,vent,pent,shops,coping,curves,sash,ac} from './street-walls.mjs'
 const stone=0xd2beb3,pearl=0xe4d9c8,rust=0x9a3a2e,glass=0x9dbec0,gold=0xc99a42
@@ -33,17 +33,17 @@ function coin(q,y,r=1.049){
  }
 }
 export function times({f,h,base,w,d,wall,roof}){
- const W=w/2,D=d/2,s=24.82,p=[[-W,D],[W,D],[W,-D+2.112],[20,-D],[-19.4,-D],[-19.4,5.5],[-W,5.5]]
+ const W=w/2,D=d/2,s=24.82,p=[[-W,D],[W,D],[W,-D+2.9],[16.85,-D],[-W+6.7,-D],[-W+6.7,D-33.5],[-W,D-33.5]]
  f.prism(p,base,8.424,stone,roof)
  const main=f.at(0,0,D-14.88),q=f.at(0,0,D)
  main.block(0,0,w,29.76,8.18,s,stone,roof)
- const rear=f.at(6.622,0,-14.911)
- rear.block(0,0,51.86,45.7,8.18,19.61,wall,roof)
- rear.block(-3.68,.15,12.482,45.79,19.602,20.76,roof)
- for(let [g,W0,d0,y]of [[main,w,29.76,s],[rear,51.86,45.7,19.61]]){
+ const depth=d-29.76,rear=f.at(3.35,0,-D+depth/2)
+ rear.block(0,0,w-6.7,depth,8.18,19.61,wall,roof)
+ rear.block(-3.68,.15,12.482,depth-.5,19.602,20.76,roof)
+ for(let [g,W0,d0,y]of [[main,w,29.76,s],[rear,w-6.7,depth,19.61]]){
   for(let [j,a]of faces(g,W0,d0).entries()){
    if(!j)continue
-   const z=j===2&&g===rear?1.683:.04
+   const z=.04
    ordinary(a,0,.143,y-.351,z,a.width-.49,round(a.width/3.751),g===main?6:5,wall)
    a.box(0,y-.317,z,a.width+.12,.325,.541,pearl)
   }
@@ -53,7 +53,7 @@ export function times({f,h,base,w,d,wall,roof}){
  // The 520 Renmin street photos show pale jade infill behind terracotta
  // lower bands, gold pilaster caps, and a dark frame around the window pairs.
  // Road-facing tiers only: the east, rear and all estimated roof depths stay as-is.
- const C=0xa7c7c8,vermillion=0xb74b3e,lightStone=0xc5b2a4,H0=9.04,P=3.332
+ const C=0xa7c7c8,vermillion=0xaf3042,lightStone=0xc5b2a4,H0=9.04,P=3.332
  for(let side of sides){
   const start=side<0?-W:cen+width,end=side<0?cen-width:W
   const L=end-start,B=L/5
@@ -90,13 +90,21 @@ export function times({f,h,base,w,d,wall,roof}){
     }
     for(let k of sides){
      const U=k*B*.316
-     if(i===0&&k===-1||i===4&&k===1||j<2&&k===1)continue
+     if(i!==0&&(i===4&&k===1||j<2&&k===1))continue
      b.box(U,y+1.751,.104,B*.214,1.909,.151,0x64645f)
      windows(b,U,y+1.004,y+2.548,.194,B*.181,2,2,0x59656a)
     }
     if(!red)b.box(0,y+.206,.106,B,.719,.321,lightStone)
    }
    b.block(-B/2,.127,.432,.517,8.639,s,stone)
+   if(side<0&&i===0){
+    b.block(0,.137,B-.46,.18,21.64,23.73,0x9c2737)
+    for(const k of sides){
+     b.block(k*(B*.5-.28),.269,.42,.43,9.07,23.63,pearl)
+     for(let t=-1;t<=1;t++)b.box(k*(B*.5-.28)+t*.113,16.44,.497,.035,14.08,.051,0x9f9283)
+     b.box(k*(B*.5-.28),23.47,.32,.74,.61,.67,gold)
+    }
+   }
    b.box(-B/2,s-.217,.293,.842,.477,.799,gold)
    b.box(-B/2,s-.492,.259,.644,.105,.582,pearl)
    coin(b,22.374,1.146)
@@ -131,9 +139,9 @@ export function times({f,h,base,w,d,wall,roof}){
  vent(f,21.423,25.111,9.163,3.77,s,1.876)
  for(let i=-1;i<=1;i++){
   const x=6.29+i*12.29
-  vent(rear,x-5.726,-13.733,6.757,4.836,20.72,1.031)
-  rear.block(x-6.188,5.622,6.661,12.097,19.579,20.919,0x8c8f8b,0x6e808c)
-  for(let j=0;j<6;j++)rear.box(x-6.188,j===0?21.08:20.944,.172+j*2.276,6.793,.092,.089,jamb)
+  vent(rear,x-5.726,-5.8,6.757,4.836,20.72,1.031)
+  rear.block(x-6.188,3.222,6.661,11.117,19.579,20.919,0x8c8f8b,0x6e808c)
+  for(let j=0;j<6;j++)rear.box(x-6.188,j===0?21.08:20.944,-1.51+j*1.883,6.793,.092,.089,jamb)
  }
  // Short entrance canopy on the east, well outside the walking centre line.
  const a=ent.at(12.272,0,1.153)

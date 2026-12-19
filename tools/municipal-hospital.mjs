@@ -41,7 +41,29 @@ export function municipalHospital({f,rings,base,h,opts}){
  for(const k of [-1,1])for(let i=1;i<12;i++)
   r.block((i/12-.5)*(w-1.8),k*(d/2-.34),.24,.46,h-2.15,h-.66,trim)
  r.prism(roundRing(0,0,w+1.8,d+1.6,2.7),h-.66,h,trim,roof)
- // Narrow vertical glazed accents are part of the tower composition, not lettered signs.
+ // The hospital name is legible above the roof in the 2020 view
+ // from the Yicheng crossing. Keep the rear and podium unlabelled.
+ const sign=r.at(0,h,d*.5-.671)
+ for(let j=-5;j<=5;j++)sign.box(j*3.148,1.031,0,.097,2.237,.118,0x6e6863)
+ for(const y of [.38,1.752])sign.box(0,y,.113,31.6,.077,.123,0x857a71)
+ sign.text('安庆市立医院',1,1.693,.325,26.78,3.249,0x4f575b,0,{edge:true})
+ sign.box(-14.63,1.661,.22,.64,2.682,.116,0xa23831)
+ sign.box(-14.63,1.661,.231,2.694,.64,.121,0xa23831)
+ // A narrow entry canopy on the forecourt elevation.
+ // Offset the porch toward Yicheng Road to clear the low west return.
+ const wall=rings[0],q=f.edge(f.inv(...wall[2]),f.inv(...wall[3])).at(6.86,0,0)
+ const g=q.hill(0,.628)+.194
+ q.box(0,g+4.154,.958,19.261,.421,2.482,0xc8c3b4)
+ q.box(0,g+3.915,1.027,19.337,.186,2.39,0x506675)
+ q.box(0,g+3.726,2.116,18.648,.046,.128,0xf7e2b9,0,7)
+ for(let j=-2;j<=2;j++){
+  const x=j*3.651
+  q.box(x,g+1.873,.252,3.427,3.681,.249,glass,0,5)
+  for(const k of [-1,0,1])q.box(x+k*1.662,g+1.862,.381,.074,3.768,.132,trim)
+  q.box(x,g+2.84,.427,3.38,.102,.075,trim)
+  if(j)q.box(x,g+2.01,1.651,.383,4.09,.467,tile)
+ }
+ // Narrow vertical glazed accents.
  for(const u of [w*.105,-w*.44]){
   r.pole(u,d*.50,podiumY,h-2.22,.58,glass,12)
   for(let i=1;i<10;i++){

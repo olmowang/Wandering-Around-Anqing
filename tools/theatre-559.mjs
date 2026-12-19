@@ -1,6 +1,6 @@
 // 人民路559号人民剧院，按可辨街景与俯视轮廓区分入口、红顶礼堂、后侧低体量。
 import {split,triangles,polyArea} from './geometry.mjs'
-const stone=0xa9a69e,zinc=0x58595a
+const stone=0xb5afa3,zinc=0x58595a
 const orient=p=>polyArea(p)<0?p:[...p].reverse()
 export function theatre559({f,base,h,opts}){
  const head=opts.head,hall=opts.hall,rear=opts.rear
@@ -43,7 +43,28 @@ export function theatre559({f,base,h,opts}){
   q.face([[r,b,-d],[r,b,0],[r,t,0],[r,t,-d]],0x656b6d)
  }
  // Street photo: ribbed fascia over vertical spandrel seams, deep lower transom and pale square piers.
- q.block(0,-.11,w,.22,7.61,10.12,0x4b535b)
+ q.block(0,-.11,w,.22,7.61,10.12,0xb49f8f)
+ for(const y of [8.498,9.314])q.box(0,y,.028,w,.026,.037,0x796d61)
+ q.box(0,3.949,.811,w-.317,.342,2.046,0x938474)
+ q.box(0,4.164,.877,w-.108,.144,2.132,0xbfaf9a)
+ q.box(0,3.791,1.786,w-.367,.074,.208,0x5f574e)
+ for(let j=-5;j<=5;j++){
+  const x=j*w/12
+  q.pole(x,1.352,3.717,3.776,.115,0xffdfac,8,7)
+  q.bar([x,5.572,.042],[x,4.229,1.598],.035,.051,0x595d5e)
+ }
+ q.box(0,.105,.493,w+.028,.219,1.221,0xaaa192)
+ for(let j=0;j<3;j++)q.box(0,.06-.077*j,1.208+j*.376,w-.24,.167,.389,0xb2ab9e)
+ for(let j=-2;j<=2;j++){
+  const a=q.at(j*4.816,0,.088)
+  for(const u of [-1,1]){
+   a.box(u*1.429,1.951,0,.122,3.549,.23,0xc3b6a6)
+   a.box(u*.078,1.396,-.157,.046,.682,.139,0xa8997d)
+   a.panel(u*.723,1.406,-.178,1.346,.085,0xb6755c)
+  }
+  a.box(0,2.942,-.105,2.932,.128,.282,rail)
+ }
+
  q.block(0,-.10,w,.20,10.12,10.85,bright)
  q.box(0,10.83,-.11,w+.06,.05,.27,0x898c88)
  if(f.med)for(let j=0;j<10;j++)for(let k=0;k<5;k++){
@@ -74,7 +95,7 @@ export function theatre559({f,base,h,opts}){
    q.box(x-.31,11.23,-.34,.039,.73,.045,0x666464)
    q.box(x+.31,11.23,-.34,.039,.73,.045,0x666464)
    q.box(x,11.44,-.34,.66,.041,.045,0x666464)
-   q.text(title[i],x,11.39,-.30,1.36,.91,0x763e3c,0,{edge:true})
+   q.text(title[i],x,11.39,-.30,1.94,1.267,0xb55936,0,{edge:true,neon:true})
   }
  }
 }

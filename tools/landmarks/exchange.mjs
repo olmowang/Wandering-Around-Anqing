@@ -1,11 +1,12 @@
 import {PI,sin,cos,abs,step,tint,sites,arch,stairs,H,rand} from '../architecture.mjs'
 import {sash,pitch,segmental} from '../masonry.mjs'
 import {archivolt,clock,column} from '../brickwork.mjs'
+import {bookFrame} from '../book-spacing.mjs'
 import {panelSculpt} from '../ornaments.mjs'
 // Xinhua Bookstore. An eleven-bay main wall with a shallow projecting three-light centre.
 // Some elevations and dimensions are estimated from street views.
-const ox=-2143.06,oz=2407.94,A=-1.19415,Y=25.26
-const brick=0x92918b,grey=0x7d7d78,stone=0x9c9c96,base=0x827f74,iron=0x49433f,key=0xd9d3c6
+const [ox,oz,A]=bookFrame,Y=25.26
+const brick=0x89877f,grey=0x78766e,stone=0x928e83,base=0x827f74,iron=0x49433f,key=0xd9d3c6
 const tile=0x4b5050,frame=0x5c2b2d,glass=0x716d6a,edge=0x99978d
 const W=37.88,D=22.46,G=6.386,unit=(W-G)/10
 function bands(f,w,baseline,depth=.247){
@@ -21,7 +22,7 @@ function bands(f,w,baseline,depth=.247){
 function splitWindow(f,x,k,w=unit,variety=0,lateral=false){
  // Burgundy facing the square in the later Xinhua photograph. The side
  // frames in the corner view look darker and less saturated.
- const frame=lateral?0x443a38:0x532b2c
+ const frame=lateral?0x443a38:0x54282a
  const a=f.at(x,0,0)
  const first=k===0,top=k===2,y=[.945,4.981,8.945][k],s=top?y+2.262:y+2.494
  const hue=tint(glass,.923+.517*rand(2017*k+Math.round(32*x)+variety))
@@ -34,7 +35,20 @@ function splitWindow(f,x,k,w=unit,variety=0,lateral=false){
    a.box(0,y+offset-.004,.152,1.256,.074,.263,stone)
    if(f.hi){
     a.box(0,y+offset+1.524,.112,1.341,.062,.148,tint(brick,1.07))
-    a.box(0,y+offset+.711,.178,1.024,.026,.056,frame)
+    a.box(0,y+offset+.711,.178,1.024,.048,.071,frame)
+    a.box(0,y+offset+1.167,.208,1.033,.074,.087,frame)
+    a.box(0,y+offset+.691,.211,.062,1.357,.081,frame)
+    // Flat header of radial stretchers below the projecting brick arch.
+    for(let j=-4;j<=4;j++){
+     const d=j*.148
+     a.bar([d,y+offset+1.526,.198],[d*1.11,y+offset+1.702,.198],.139,.115,tint(grey,.86+.22*rand(j+91)),10)
+    }
+    if(first&&!lateral&&variety===2){
+     a.box(0,y+.595,.186,.993,.374,.054,0x6a282c)
+     for(let r=-1;r<2;r++){
+      a.panel(0,y+.601+r*.069,.222,r? .822:.751,.012,0xd1a89a)
+     }
+    }
     for(let s of [-1,1])a.box(.577*s,y+offset+.729,.154,.043,1.512,.102,tint(frame,.789))
     a.box(0,y+offset+1.439,.108,1.285,.067,.129,tint(grey,1.05))
    }
@@ -50,6 +64,9 @@ function splitWindow(f,x,k,w=unit,variety=0,lateral=false){
     }
     for(let j of [.109,.915])a.box(0,y+j,.229,v+.145,.076,.134,0x8e795d)
    }
+  }
+  if(top&&f.hi&&!lateral){
+   for(let j=-4;j<=4;j++)a.box(j*.235,y+1.026,.189,.085,.119,.136,0xb99c74)
   }
   if(first&&f.hi){
    a.beam([0,.581,.01],[0,.581,.093],.184,tint(stone,.897),13,1,.16,true)
@@ -83,6 +100,13 @@ function frontage(f,w,n,wall=true,lateral=false){
  f.box(0,13.264,.195,w+.029,.171,.169,0x5d605a)
  if(f.med){
   f.box(0,13.183,.235,w+.029,.05,.126,0xb9b8ac)
+  if(f.hi&&!lateral){
+   const tiles=Math.round(w/.183)
+   for(let j=0;j<tiles;j++){
+    const x=w*((j+.5)/tiles-.5)
+    f.beam([x,13.327,.097],[x,13.302,.405],.058,tint(0x565851,.749+.493*rand(j+5)),6,1,.063,true)
+   }
+  }
   if(!lateral)f.box(0,13.242,.284,w+.032,.025,.041,0x86a0a2,0,14)
  }
  if(!lateral||f.med){
@@ -196,8 +220,14 @@ function pediment(f){
   if(f.med)f.box(3.024*s,14.463,.007,.449,.058,.485,grey)
  }
  clock(f,0,14.884,.07,.513,{minutes:8,hours:10,face:0xe6d194})
- f.text('新华书店',0,13.856,.091,4.548,.954,0xa83631,0,{bold:true,neon:true})
- f.text('XINHUABOOKSTORE',0,13.295,.147,4.083,.239,0x8c2c23,0,{modern:true})
+ f.text('新华书店',0,13.794,.18,4.754,1.146,0xc63436,0,{bold:true,neon:true,edge:true})
+ if(f.med){
+  for(const j of [-1,1]){
+   f.box(j*3.032,14.526,.019,.492,.058,.516,0x716759)
+   f.box(j*3.023,13.55,.163,.238,1.055,.179,0x8d8574,0,10)
+   f.box(j*2.56,13.167,.18,.134,.167,.093,0xc2c1aa)
+  }
+ }
 }
 function entry(f){
  triple(f,.892,3.977,0);triple(f,4.869,4.028,1);triple(f,8.897,4.139,2)
@@ -232,8 +262,23 @@ function entry(f){
   for(let t of [-1,1])r.bar([t*.823,.913,.108],[t*.823,.025,6.606],.13,.099,0xa9a497)
  }
  if(f.med){
-  f.box(0,4.851,.312,2.011,.214,.061,0x826545)
-  f.text("前言后记",0,4.805,.381,2.261,.653,0xffb659,0,{neon:true})
+  // Later street videos show individual gold letters rather than the
+  // event-era yellow board. Leave the pale brick band visible behind them.
+  for(const y of [4.713,5.045])f.box(0,y,.324,2.794,.043,.074,0x714c2c)
+  for(let j=-1;j<=1;j++){
+   f.box(1.25*j,4.813,.338,.042,.481,.047,0x614f42)
+   f.box(1.25*j,5.312,.483,.199,.084,.264,0x443c37)
+   f.box(1.25*j,5.267,.511,.156,.022,.169,0xffdfa1,0,7)
+  }
+  f.text('前言后记',0,4.879,.472,2.924,.744,0xffbb4c,0,{edge:true,modern:true,neon:true})
+  f.box(-3.44,2.583,-.251,.452,.641,.105,0xe2dfcb)
+  f.box(-3.44,2.742,-.188,.44,.27,.052,0x35416e)
+  for(const s of [-1,1]){
+   const a=f.at(s*2.158,.902,1.34)
+   a.box(0,.576,0,.386,1.116,.156,0x563124)
+   a.box(0,.774,.086,.323,.592,.046,0xc8aa7d)
+   a.box(0,.107,0,.56,.083,.414,0x493126)
+  }
  }
  pediment(f)
 }
@@ -306,6 +351,28 @@ function plaza(f){
   const p=[pp(left(a),a),pp(left(b),b),pp(curve(b),b),pp(curve(a),a)]
   f.face(p,tint(0xc4bfb5,i%7===2?.923:1),9)
  }
+ // Preserve the open passage on the bookstore's right. A separate strip
+ // follows the terrain between the last bay and the set-back apartments.
+ const sidePoint=(u,v,dy=0)=>[u,f.hill(u,v)+.127+dy,v]
+ for(let j=0;j<34;j++){
+  const a=-11.95+j*1.217,b=a+1.211
+  const strip=(left,right,tone,dy=0)=>{
+   const point=(x,v)=>sidePoint(x,v,dy)
+   f.face([point(left,a),point(left,b),point(right,b),point(right,a)],tone,9)
+  }
+  const low=a>11.17?curve(a)-.14:18.921
+  strip(low,19.814,0xaaa79d)
+  strip(19.823,20.027,0x716e63,.01)
+  strip(20.043,22.033,j%5===0?0xaaa495:0xb4afa3)
+  strip(22.041,24.074,j%3===1?0xb7b2a6:0xb3afa3)
+  strip(24.081,25.41,0xaaa698)
+  if(f.hi&&j%4===1){
+   for(let i=0;i<5;i++){
+    const z=a+.17+.077*i
+    f.box(19.927,f.hill(19.927,z)+.143,z,.152,.021,.022,0x44453e)
+   }
+  }
+ }
  // Tree and low circular stone surround visible at the southern edge of the forecourt.
  const x=-7.906,z=29.511,y=pp(x,z)[1]
  let g=f.at(x,y,z)
@@ -336,9 +403,44 @@ function plaza(f){
   m.text('安徽劝业场旧址',0,1.022,.181,.859,.103,0xc2a646)
   for(let i of [-1,1])m.box(.656*i,.167,0,.146,.151,.646,0x515048)
  }
+ if(f.med){
+  // Four narrow stone ribbons and staggered slabs in the entrance apron.
+  const band=(l,r,a,b,c,up)=>{
+   const pt=(u,v)=>{
+    const [x,y,z]=pp(u,v)
+    return [x,y+up,z]
+   }
+   const n=Math.ceil((b-a)/1.32)
+   for(let j=0;j<n;j++){
+    const start=a+(b-a)*j/n,end=a+(b-a)*(j+1)/n
+    f.face([pt(l,start),pt(l,end),pt(r,end),pt(r,start)],c,9)
+   }
+  }
+  for(const s of [-1,1]){
+   for(const w of [3.414,3.719,13.647])band(s*w-.058,s*w+.058,16.424,33.69,0x89857d,.022)
+   for(let j=0;j<8;j++){
+    const u=s*(4.77+j*1.277)
+    band(u-.518,u+.518,16.391,16.657,0x847e73,.024)
+   }
+  }
+  for(const v of [19.713,26.349,32.923]){
+   band(-16.583,15.29,v,v+.12,0x7d776d,.027)
+   band(-16.583,15.29,v+.161,v+.251,0x988f82,.027)
+  }
+  for(let i=0;i<38;i++){
+   const a=i*PI/19,box=g.at(-2.321*sin(a),.485,2.321*cos(a),a)
+   box.box(0,0,0,.361,.078,.309,tint(0x999284,.899+.179*rand(i)))
+  }
+  // Discreet ground uplights at the unoccupied pilaster bases.
+  for(let k of [-1,1])for(let i=0;i<3;i++){
+   const a=f.at(k*(11.147+i*3.08),.113,11.908)
+   a.box(0,.043,0,.426,.085,.221,0x39383a)
+   a.box(0,.088,-.029,.322,.031,.145,0xffdca1,0,7)
+  }
+ }
  if(f.hi)for(let i=0;i<3;i++)m.box(.237,.639-.076*i,.174,.461-i*.055,.014,.013,0x816844)
 }
 function real(u,y,v){return [ox+cos(A)*u-sin(A)*v,Y+y,oz+sin(A)*u+cos(A)*v].map(x=>+x.toFixed(3))}
 export default [{id:'quanye',title:'劝业场旧址',category:'老建筑',area:'人民路步行街',keywords:'新华书店 安庆劝业场 安徽劝业场 近代建筑 书局 人民路',origin:[ox,Y,oz],a:A,focus:real(0,7.5,11.23),
- pose:[-2098.572,29.491,2429.773,-2133.621,32.52,2411.673,43],range:42,priority:3,near:151,medium:525,maxDistance:2570,
+ pose:[-2096.431,29.683,2422.983,-2133.129,32.469,2411.904,42],range:42,priority:3,near:151,medium:525,maxDistance:2570,
  story:'人民路的青砖楼正面排着十一开间，走近能看到三联拱门和钟面。这里曾是安徽劝业场，后来成了许多安庆人熟悉的新华书店。',dimensions:'砖木三层，按轮廓估计面宽约 38 米、进深约 23 米',detail:'以正面、侧面和街拍视频核对拱窗。钟墙约高 16 米，天井、背面和气窗按公开介绍与俯视影像推定。钟面时间固定。',build:f=>{shell(f);plaza(f)}}]

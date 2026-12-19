@@ -33,14 +33,28 @@ export function longshanBranch({f,w,h,base,lv,wall,roof,rings}){
  }
  for(let i=0;i<=cols;i++)q.box((i/cols-.5)*W,(doors+top)*.5,.123,.079,top-doors,.151,frame)
  q.box(0,top+.049,.091,W+.13,.168,.198,wall)
- // Dark recessed ground-level glazing, sill and projecting plain stone lintel.
+ // Ground-level glazing, double doors, fascia and the lower red display band.
  q.panel(0,1.573,.058,W,3.29,0x353e3f)
  for(let i=0;i<8;i++){
   const u=(i-3.5)*W/8
   windows(q,u,.21,3.08,.101,W/8-.114,2,2,glass)
   q.box(u-W/16,1.64,.172,.099,3.12,.168,frame)
  }
- q.box(0,3.476,.194,W+.167,.697,.381,0xdfded5)
- q.box(0,3.888,.231,W+.108,.132,.546,0xbebcb4)
+ q.box(0,3.554,.224,W+.167,.991,.462,0xdfded5)
+ q.box(0,3.033,.26,W+.21,.102,.533,0x992e32)
+ q.text('中国银行',-5.884,3.54,.501,5.897,.826,0x282d2c,0,{edge:true})
+ q.text('BANK OF CHINA',3.51,3.568,.501,10.642,.735,0x333a3c,0,{modern:true,numerals:true})
+ for(const [r,z,c]of [[.439,.491,0xa02f2c],[.321,.543,0xebe7d8]])q.beam([-9.781,3.53,z-.061],[-9.781,3.53,z],r,c,20,1,r,true)
+ q.box(-9.781,3.53,.565,.081,.67,.039,0xa02f2c)
+ q.box(-9.781,3.53,.588,.355,.361,.049,0xa02f2c)
+ q.panel(-9.781,3.53,.617,.169,.162,light)
+ q.box(0,2.738,.253,10.867,.444,.352,0x342d29)
+ for(let i=-10;i<=10;i++)for(let k=0;k<3;k++)q.box(i*.49,2.629+k*.091,.447,.15+.182*Number((i+18+k)%2),.049,.038,0xd84c31,0,6)
+ for(const k of [-1,1]){
+  q.box(k*.978,1.258,.219,1.921,2.493,.145,0x3b5355,0,5)
+  q.box(k*.11,1.171,.433,.047,.839,.076,frame)
+  q.box(k*.987,1.253,.311,1.94,.078,.028,0xcf6349)
+ }
+ q.box(0,4.092,.231,W+.108,.132,.546,0xbebcb4)
  q.box(0,.118,.14,W,.218,.3,0xa5a29b)
 }

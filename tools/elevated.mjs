@@ -1,3 +1,5 @@
+import {binjiang} from '../anqing-river/dist/app/longshan.js'
+import {makeBinjiang} from './binjiang.mjs'
 import {read,save,Mesh,H,out,mix,clamp,tint,rand,polyArea} from './geometry.mjs'
 import {roadAxis,roadGrade}from '../anqing-river/dist/app/geo.js'
 const {min,max,abs,hypot,floor,ceil,round,sin,cos,PI}=Math
@@ -42,6 +44,11 @@ function compile(j){
  if(!(j in spec)&&r!==2)return
  const points=roadAxis(row),len=points.length,labels=spec[j]||[6.3,true],water=labels[0],city=labels[1]
  if(len<2)return
+ if(id===binjiang){
+  const y=makeBinjiang(batch(...points[0]),rows)
+  grades[j]=points.map(()=>round(y*100)/100)
+  return
+ }
  const walk=k==='walk',rail=k==='rail',causeway=walk&&!r,wide=k==='motorway'||k==='trunk'
  const dis=[0];for(let i=1;i<len;i++)dis.push(dis[i-1]+calc(points[i],points[i-1]))
  const span=dis[len-1],a=H(...points[0]),b=H(...points.at(-1))

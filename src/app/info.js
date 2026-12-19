@@ -1,3 +1,4 @@
+import {binjiang} from './longshan.js'
 import {roadDistance} from './geo.js'
 const heights={reported:'公开资料记载的约数',gba:'GlobalBuildingAtlas',cmab:'CMAB 建筑高度',cbmf:'CBMF 建筑高度',cnbh:'CNBH 10 米栅格',manual:'人工估算',review:'复核估算',checked:'逐项复核估算',paired:'轮廓预测与 CNBH 栅格匹配估算',rule:'按面积和建筑类型调整的估算',type:'同类建筑估算',floors:'按楼层折算'}
 const forms={gb:'GlobalBuildingAtlas',go:'GBA 开放轮廓（ODbL）',cm:'CMAB',cb:'CBMF',hand:'手工修绘',osm:'OpenStreetMap'}
@@ -11,6 +12,8 @@ export function describeUnit(unit,id){
 }
 export function describeRoad(row){
  const [id,name,type,width,lanes]=row
+ if(id==='w435734098')return {kind:'road',title:'近圣街 · 杨家塘街',area:'大观区',story:'从龙山路向西北上坡，路旁的高琦巷通往高琦小学。',code:id}
+ if(id===binjiang)return {kind:'road',title:'滨江桥',area:'龙山路',story:'西接黄甲坡巷，东通任家坡街。龙山路从桥下穿过。',code:id}
  const kind=streetType[type]||'道路'
  return {kind:'road',title:name||'未标名'+kind,area:'OpenStreetMap',story:kind+'  ·  '+(type==='rail'?'轨道线路':'图示宽约 '+width+' 米'),code:id}
 }

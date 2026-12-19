@@ -1,3 +1,4 @@
+import {laneEdges} from './market-fronts.mjs'
 // Three current street-back roof envelopes, not the numbered historic/commercial units.
 // Geometry is informed by both aerial providers; lower openings and arcade shapes are not established.
 import {split,polyArea,tint} from './geometry.mjs'
@@ -8,7 +9,7 @@ const profiles=[
 ]
 const clip=(ring,fn,more)=>ring.length>=3?split(ring,fn,more):[]
 const enough=shape=>shape.length>=3&&Math.abs(polyArea(shape))>.004
-export function qingWestLane({f,rings,h,base,opts}){
+export function qingWestLane({f,rings,h,base,opts,seed}){
  const top=profiles[opts.profile],r=rings[0],i=opts.streetEdge,j=(i+1)%r.length
  if(!top||r.length!==4||!r[i]||!Number.isFinite(h))throw Error('qingWestLane needs a fitted footprint')
  const q=f.edge(f.inv(...r[i]),f.inv(...r[j])),b=r.map(a=>q.inv(...a))
@@ -23,6 +24,6 @@ export function qingWestLane({f,rings,h,base,opts}){
  // Keep the shallow lane roof lip within the mapped plan. Do not infer an arcade below.
  const edge=clip(b,t=>t[1]+.28,true)
  if(enough(edge))q.prism(edge,y-.014,h,tint(top.edge,.86),top.edge)
- q.panel(0,y-.31,.015,q.width*.984,.19,tint(top.wall,.81))
+ laneEdges(f,r,h,seed,'homes')
  q.panel(0,Math.max(.17,base+.17),.016,q.width*.986,.23,tint(top.wall,.86))
 }

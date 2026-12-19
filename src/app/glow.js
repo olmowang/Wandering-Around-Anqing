@@ -31,6 +31,36 @@ const lightField=`
   // Put ambient spill on the stone floor without washing out the west arch.
   if(world.x<-2495.&&world.y>27.&&world.z>2364.&&world.z<2411.)
    weight*=.265+.735*smoothstep(8.,21.,distance(world.xz,vec2(-2521.28,2384.94)));
+  // Spill from the two under-deck lights and the raised pavements.
+  if(world.x< -2600.&&world.x> -2698.&&world.z>2530.&&world.z<2765.){
+   vec2 d=world.xz-vec2(-2644.008,2640.61);
+   float s=dot(d,vec2(-.29114,.95668)),u=abs(dot(d,vec2(.95668,.29114)));
+   float curb=1.-smoothstep(1.,6.3,abs(u-9.8));
+   float walk=curb*(1.-smoothstep(86.,102.,abs(s)));
+   float lightY=world.y-32.1+.024*s;
+   float lamp=exp(-.044*pow(abs(mod(s+1.7,31.)-15.5),2.));
+   light+=vec3(.68,.73,.78)*walk*(.12+.35*lamp+.44*exp(-.07*s*s))*
+      (1.-smoothstep(1.1,4.6,abs(lightY)));
+  }
+  if(world.x> -2375.&&world.x< -2250.&&world.z>2414.&&world.z<2545.){
+   vec2 d=world.xz-vec2(-2271.1,2415.7);
+   float s=dot(d,vec2(-.52586,.85057));
+   float u=dot(d,vec2(.85057,.52586))+.05*max(0.,s-69.6)+.302*max(0.,s-106.);
+   float wash=(1.-smoothstep(2.6,5.,abs(u)))*smoothstep(7.,15.,s)*(1.-smoothstep(126.,140.,s));
+   light+=vec3(.57,.43,.31)*wash*(.21+.049*cos(1.62*s))*(1.-smoothstep(29.,33.,world.y));
+  }
+  // The two theatre entrances and their upper fascia cast shallow
+  // pools of light into the street. Restrict the red eaves to the screen.
+  vec2 op=world.xz-vec2(-2383.,2402.);
+  float u=dot(op,vec2(-.83754,-.54636));
+  float v=dot(op,vec2(.54636,-.83754));
+  if(abs(u)<16.&&v> -2.&&v<17.){
+   float fall=1.-smoothstep(1.6,15.7,v);
+   float y=world.y-28.78;
+   float wash=(1.-smoothstep(4.5,14.5,y))*(.86+.142*cos(1.983*u));
+   light+=vec3(1.,.673,.329)*fall*max(0.,wash)*smoothstep(1.,5.,y)*.671;
+   light+=vec3(.29,.38,.586)*fall*(1.-smoothstep(.3,4.7,y))*.582;
+  }
   return max(light-.001,vec3(.0))*conf*weight*1.61;
  }
 `
@@ -86,6 +116,48 @@ export const siteLighting=`
   float h=vRealm.y;
   vec2 xz=vRealm.xz;
   vec3 gold=vec3(1.,.567,.197);
+  // High level lamps belong to the buildings. The street light field is
+  // height-limited and only contributes to the pavement and lower walls.
+  if(xz.x> -2401.&&xz.x< -2365.&&xz.y>2388.&&xz.y<2415.){
+   vec2 d=xz-vec2(-2383.,2402.);
+   float u=dot(d,vec2(-.83754,-.54636)),v=dot(d,vec2(.54636,-.83754));
+   float y=h-28.78;
+   if(abs(u)<12.94&&v> -1.06&&v< -.34&&y>5.03&&y<14.76){
+    float dy=max(.0,y-5.32);
+    float t=mod(u+1.349,2.698)-1.349;
+    float spread=.81+.33*dy;
+    float beam=exp(-t*t/(spread*spread));
+    float end=1.-smoothstep(8.,13.,abs(u));
+    float wash=exp(-dy*.42)*(.28+beam*.87)*(.29+.71*end);
+    float spill=exp(-.23*abs(u+7.25)-.67*abs(y-12.97));
+    aqEmissive+=diffuseColor.rgb*vec3(1.,.678,.373)*(wash*2.07+.022+.31*spill)*uNight;
+   }
+   if(u> -13.48&&u<2.16&&v> -.33&&v<.29&&y>.12&&y<4.84){
+    float high=smoothstep(2.39,2.65,y);
+    float spots=.18+.36*pow(abs(cos(u*1.091)),4.);
+    vec3 shop=mix(vec3(.081,.152,.446),vec3(.139,.437,.515),smoothstep(-5.,-3.6,u));
+    aqEmissive+=mix(shop,vec3(.298,.179,.061),high)*spots*uNight;
+   }
+  }
+  if(xz.x> -2046.&&xz.x< -2010.&&xz.y>2475.&&xz.y<2500.){
+   vec2 d=xz-vec2(-2027.35,2487.45);
+   float u=dot(d,vec2(-.9003,-.4352)),v=dot(d,vec2(.4352,-.9003));
+   float y=h-24.35;
+   if(abs(u)<15.09&&v> -.62&&v<2.31&&y> -.19&&y<10.99){
+    float wash=exp(-.62*abs(y-3.67))*(.6+.39*cos(2.504*u));
+    if(flag==5.)aqEmissive+=mix(vec3(.207,.112,.044),vec3(.022,.037,.045),step(4.,y))*uNight;
+    aqEmissive+=(diffuseColor.rgb+.072)*vec3(1.,.668,.368)*(.119+wash*1.42)*uNight;
+   }
+  }
+  if(xz.x> -2428.&&xz.x< -2379.&&xz.y>2300.&&xz.y<2331.){
+   vec2 d=xz-vec2(-2406.812,2320.346);
+   float u=dot(d,vec2(.92903,.37006)),v=dot(d,vec2(-.37006,.92903));
+   if(abs(u)<19.47&&v> -5.11&&v<2.08&&h>28.65&&h<43.41){
+    float light=exp(-.58*abs(h-38.742))*(.46+.33*cos(1.666*u));
+    float entry=1.-smoothstep(7.11,10.,abs(u));
+    aqEmissive+=(diffuseColor.rgb+.032)*vec3(1.,.796,.537)*(.198+.263*entry+1.095*light)*uNight;
+   }
+  }
   if(type==7.&&phase>=184.&&phase<=189.){
    vec2 street=xz-vec2(-2533.2,2376.7);
    float s=dot(street,vec2(.822803,.568326));

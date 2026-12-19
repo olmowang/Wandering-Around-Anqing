@@ -116,6 +116,19 @@ const materialCode=`
     if(centreJoin)yellow=max(yellow,cutline(edge+.131,.068,aa));
     else white=max(white,cutline(edge+.319,.065,aa));
    }
+   if(kind==17.){
+    // Paired one-way meshes meet on the double yellow centreline. The
+    // underpass has a solid parking boundary and transverse bay ends.
+    float s=dot(vPos-vec2(-2644.008,2640.61),vec2(-.29114,.95668));
+    float bays=smoothstep(-103.,-83.,s)*(1.-smoothstep(105.,140.,s));
+    float inward=halfW-u;
+    float divider=cutline(inward-2.28,.058,aa);
+    float endMark=bandrep(s+1.25,6.2,.057,av)*step(inward,2.29);
+    float dashed=bandrep(s-3.,8.6,1.84,av)*cutline(inward-3.7,.061,aa);
+    white=mix(white,max(dashed,max(divider,endMark)),bays);
+    yellow=cutline(u+halfW-.195,.07,aa);
+    mark=max(mark,bays);
+   }
    if(slope){
     // Renjiapo. The southern lane is continuous past the T junction facing the mansion.
     yellow=bandrep(v-126.28,5.04,.934,av)*cutline(u,.081,aa)*.825;

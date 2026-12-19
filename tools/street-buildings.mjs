@@ -1,3 +1,10 @@
+import {avenueHouse,fitStreet,lakeCorner} from './renmin-avenue.mjs'
+import {entryPavilion,hospitalCorner} from './renmin-foyers.mjs'
+import {longRow} from './longshan-shops.mjs'
+import {xiaosuCorner} from './xiaosu-corner.mjs'
+import {shopRow} from './renmin-shops.mjs'
+import {schoolLane} from './jin-facades.mjs'
+import {cutFront,qingRow} from './market-fronts.mjs'
 import {longshanHotel233} from './longshan-hotel233.mjs'
 import {renminShuguangYuanjing} from './renmin-shuguang-yuanjing.mjs'
 import {ecdTank011} from './ecd-011-ring.mjs'
@@ -46,7 +53,7 @@ import {renminHuxinFront} from './renmin-huxin-fronts.mjs'
 // These are not registered with the landmark or label system.
 import {Frame,read,H,min,max,rand,tint} from './architecture.mjs'
 import {service} from './street-walls.mjs'
-import {bank,atm,green,flats} from './longshan-corner.mjs'
+import {bank,atm,green,flats,mintWing} from './longshan-corner.mjs'
 import {star,lodge} from './longshan-south.mjs'
 import {longshanBranch} from './longshan-68.mjs'
 import {longshanQuiet} from './longshan-ordinary.mjs'
@@ -137,6 +144,16 @@ const palette={
  longshanSouthPair:[longshanSouthPair,0xbab4a7,0x5f5a5a],
  longshanNorth:[longshanNorth,0xbcb6a6,0x79736a],
  renminHuxinFront:[renminHuxinFront,0xa99f92,0x665c5b],
+ xiaosuCorner:[xiaosuCorner,0xb9aca0,0x77776f],
+ avenueHouse:[avenueHouse,0xb8ac9e,0x676966],
+ lakeCorner:[lakeCorner,0xc7bba4,0x716f6a],
+ entryPavilion:[entryPavilion,0x818586,0x617779],
+ hospitalCorner:[hospitalCorner,0xd1c6a7,0x8c877b],
+ longRow:[longRow,0xaaa497,0x726859],
+ shopRow:[shopRow,0xb8ab95,0x72675e],
+ schoolLane:[schoolLane,0xc2b9a7,0x746e61],
+ cutFront:[cutFront,0xb6ac9e,0x68635f],
+ qingRow:[qingRow,0xb9b2a5,0x54565a],
  bank528:[bank528,0xc5baaa,0x66625c],
  opera633:[opera633,0xbdb5a7,0x9a685b],
  renminBlueEast:[renminBlueEast,0xa39987,0x8b8074],renminBlueCourt:[renminBlueCourt,0xb7ad98,0x56525a],
@@ -152,6 +169,7 @@ const palette={
  class:[classroom,0xddc5b9,0x9a938e],porter:[porter,0xb6afa1,0xa29582],flfront:[languages,0xe0dfd8,0x9a9690],
  star:[star,0xaaa99f,0x929184],lodge:[lodge,0xc4bca6,0x918775],
  bank:[bank,0xd2d1c9,0xb1b1aa],atm:[atm,0xc9c4b8,0xaeaba2],
+ mintWing:[mintWing,0x99a682,0x6e7461],
  green:[green,0xb4c09e,0xb7b7a9],corner:[flats,0xd2c7b9,0xb4ac9c],
  southwest:[flats,0xc9c4b6,0x995345],flats:[flats,0xd8d2c2,0xb6b2a8],service:[service,0xd2cdc0,0xa6a498]
 }
@@ -163,11 +181,13 @@ export function revised(key){
  const [model,c,roof]=use,wall=site.opts.kind==='mint'?0xc0c3a6:site.opts.wall??c
  return {...site,wall,roof:site.opts.roof??roof,model}
 }
-export function alongRoute(m,id,type,seed,model,y,floorY,h,lv,rings){
+export function alongRoute(m,id,type,seed,model,y,floorY,h,lv,rings,neighbours){
  const [x,z,a]=model.frame
  const g=model.opts.grade??y
- const f=new Frame({mesh:m,lod:2,inscriptions:m.inscriptions??=[]},x,g,z,a).set(type,131+seed%55,id)
+ const f=new Frame({mesh:m,lod:2,neighbours,inscriptions:m.inscriptions??=[]},x,g,z,a).set(type,131+seed%55,id)
  const n=m.total
- model.model({...model,f,h,lv,base:floorY-g,seed,type,rings})
+ const context={...model,f,h,lv,base:floorY-g,seed,type,rings}
+ model.model(context)
+ if(model.opts.streetFinish)fitStreet(context)
  if(m.total===n)throw Error('empty street unit '+model.name)
 }

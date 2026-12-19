@@ -50,7 +50,7 @@
 {"id":"oc-c4-0686","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":123751384}
 {"id":"cb764720","h":10.9,"source":"cbmf","levels":3,"kind":"arcade","seed":256435005}
 {"id":"oc-c4-0687","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":191239370}
-{"id":"oc-c4-0663","h":15.6,"source":"manual","levels":5,"kind":"block","seed":189389275}
+{"id":"oc-c4-0663","h":16.14,"source":"checked","levels":5,"kind":"block","seed":189389275}
 {"id":"gb4955","h":11.1,"source":"gba","levels":4,"kind":"block","seed":207526958}
 {"id":"oc-c4-0680","h":15.4,"source":"manual","levels":4,"kind":"office","seed":177858176}
 {"id":"cb764811","h":22,"source":"cbmf","levels":6,"kind":"office","seed":14090308}
@@ -74,3 +74,4 @@
 {"id":"qaG03-110","h":16.6,"source":"manual","levels":5,"kind":"block","seed":261656268}
 {"id":"cb764200","h":13.3,"source":"cbmf","levels":4,"kind":"block","seed":158813539}
 {"id":"qaG03-111","h":16.6,"source":"manual","levels":5,"kind":"block","seed":144859395}
+{"id":"hospital-entry-canopy","kind":"lane","seed":2161715,"h":3.23,"levels":1,"source":"manual"}

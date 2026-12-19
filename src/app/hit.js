@@ -1,7 +1,9 @@
+import {binjiang,bridgeUV,bridgeOrigin,deckHalf,deckRise,deckSkew} from './longshan.js'
 import * as T from '../lib/three.js'
 import {uniform} from './model.js'
 export function selection(env,scope,roads){
  const ray=new T.Raycaster(),uv=new T.Vector2(),picked=uniform(env,'picked',-1)
+ const bridgeRoad=env.roads.findIndex(row=>row[0]===binjiang)
  function clear(){picked.value=-1;env.invalidate?.()}
  function cast(x,y,writing=false){
   uv.set(x*2/env.screen.w-1,1-y*2/env.screen.h)
@@ -24,6 +26,11 @@ export function selection(env,scope,roads){
   if(main.object.userData.building){
    const id=main.object.geometry.attributes.styleId.getX(main.face.a)
    return {...point,building:id}
+  }
+  if(bridgeRoad>=0&&Math.abs(u-bridgeOrigin[0])<27&&Math.abs(v-bridgeOrigin[1])<12){
+   const [across,along]=bridgeUV(u,v)
+   if(across>=-13.6&&across<=23.5&&Math.abs(along-across*deckSkew)<deckHalf+.24&&
+      h>env.grid.height(...bridgeOrigin)+deckRise-.21)return {...point,road:bridgeRoad}
   }
   // Adjoining road and surface layers intentionally differ by a few cm.
   // Prefer the road identifier under the pedestrian surface when it coincides.

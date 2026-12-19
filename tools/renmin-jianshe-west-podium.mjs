@@ -1,3 +1,4 @@
+import {retailBay} from './renmin-shops.mjs'
 import {tint} from './architecture.mjs'
 
 // One subsection of a continuous podium, with no invented party wall.
@@ -15,6 +16,7 @@ export function renminJiansheWestPodium({f,rings,base,h,lv}){
  const floor1=3.78, bay=w/5
  for(let k=0;k<5;k++){
    const x=(k-2)*bay, span=bay*(k===2?.72:.78)
+   retailBay(edge.at(x,0,0),bay,edge.hill(x,.52)+.204,floor1-.114,32+13*k,{tone:1,blade:k===4})
    edge.panel(x,1.74,.026,span,2.88,tint(glass,.79+k*.032))
    edge.panel(x,1.74,.042,.05,2.88,tint(trim,.75))
    edge.box(x,3.31,.034,span+.13,.15,.12,trim)

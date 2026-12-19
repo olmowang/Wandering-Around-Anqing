@@ -1,6 +1,6 @@
-{"kind":"route","id":"cb488931","order":958,"values":{"group":"longshan-beyond-xiaosu","name":"cb488931","frame":[-2284.68,1960.01,2.26225],"w":20.91,"d":14.94,"form":"longshanBeyondXiaosu","opts":{"section":"cream"}}}
+{"kind":"route","id":"cb488931","order":958,"values":{"group":"longshan-beyond-xiaosu","name":"徽商银行 · 龙山路口","frame":[-2290.821,1958.375,-0.940998],"w":25.665,"d":29.079,"form":"xiaosuCorner","opts":{"section":"huishang"}}}
 {"kind":"route","id":"cb367491","order":959,"values":{"group":"longshan-beyond-xiaosu","name":"cb367491","frame":[-2270.6,1930.47,2.11498],"w":31.37,"d":10.46,"form":"longshanBeyondXiaosu","opts":{"section":"eastStrip"}}}
-{"kind":"route","id":"oc-b2-0190","order":960,"values":{"group":"longshan-beyond-xiaosu","name":"oc-b2-0190","frame":[-2329.87,1930.23,-2.67794],"w":20.06,"d":17.62,"form":"longshanBeyondXiaosu","opts":{"section":"westWedge"}}}
+{"kind":"route","id":"oc-b2-0190","order":960,"values":{"group":"longshan-beyond-xiaosu","name":"oc-b2-0190","frame":[-2328.91,1927.255,0.490213],"w":21.356,"d":11.0,"form":"xiaosuCorner","opts":{"section":"arc"}}}
 {"kind":"route","id":"gb3495","order":961,"values":{"group":"longshan-beyond-xiaosu","name":"gb3495","frame":[-2285.77,1853.29,-1.01676],"w":79.21,"d":24.37,"form":"longshanBeyondXiaosu","opts":{"section":"longBlock"}}}
 {"kind":"route","id":"gb3206","order":962,"values":{"group":"longshan-towards-linghu","name":"gb3206","frame":[-2161.76,1740.76,0.21869],"w":43.09,"d":11.85,"form":"longshanTowardsLinghu","opts":{"section":"eastSlate"}}}
 {"kind":"route","id":"gb3182","order":963,"values":{"group":"longshan-towards-linghu","name":"gb3182","frame":[-2237.18,1726.87,0.73501],"w":50.42,"d":17.49,"form":"longshanTowardsLinghu","opts":{"section":"westPale"}}}
@@ -11,3 +11,4 @@
 {"kind":"route","id":"gb3143","order":978,"values":{"group":"longshan-east-infill","name":"gb3143","frame":[-2138.97,1705.92,0.27757],"w":71.75,"d":34.61,"form":"longshanEastInfill","opts":{"bend":true}}}
 {"kind":"route","id":"gb3678","order":979,"values":{"group":"longshan-xiaosu-wing","name":"gb3678","frame":[-2217.66,1937.9,0.58431],"w":98.51,"d":11.06,"form":"longshanXiaosuWing","opts":{}}}
 {"id":"longshan-hotel233","kind":"route","order":985,"values":{"name":"龙山路233号酒店主楼","form":"longshanHotel233","frame":[-2227.1,1656.6,0.292],"w":33.75,"d":16.4,"opts":{}}}
+{"kind":"route","id":"ls-xiaosu-wing","order":1104,"values":{"group":"longshan-south","name":"ls-xiaosu-wing","frame":[-2283.751,1931.885,2.168444],"w":32.1,"d":9.963,"form":"xiaosuCorner","opts":{"section":"wing"}}}

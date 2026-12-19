@@ -1,4 +1,7 @@
-import {save,Mesh,out} from './geometry.mjs'
+import {chain,schoolApproach,street,westLane} from './jin-streets.mjs'
+import {appendFileSync} from 'node:fs'
+import {bridgePoint,bridgeAngle,bridgeWalk} from '../anqing-river/dist/app/longshan.js'
+import {save,Mesh,out,H,read} from './geometry.mjs'
 import {passenger} from './motor.mjs'
 const {PI,max,min,abs,sin,cos,hypot,round,atan2}=Math
 const night=0xffe8ad,back=0xcb3523,black=0x29292b,rubber=0x2c2f32,chrome=0xc7cbc9,glass=0x3f5762
@@ -138,3 +141,62 @@ for(let i=0;i<8;i++)for(let detail=0;detail<2;detail++){
  files.push([name,size,m.idx.length/3])
 }
 save(out+'vehicles.json',files)
+
+// Kerbside parking in the cutting. Keep the existing vehicle seeds and
+// append static instances using the same compact format as the rest of town.
+const parked=[]
+function park(x,y,z,yaw,pitch,kind){
+ const b=Buffer.alloc(12)
+ b.writeInt16LE(round(3*x),0);b.writeInt16LE(round(3*z),2)
+ b.writeInt16LE(round(1e4*yaw),4);b.writeInt16LE(round(1e4*pitch),6)
+ b.writeUInt16LE(round(100*y),8);b[10]=kind;b[11]=(71+parked.length*43)%256
+ parked.push(b)
+}
+for(const side of [-1,1]){
+ for(let i=-13;i<=16;i++){
+  const s=i*6.2+1.85
+  if((i*7+side+56)%6===0||(s>68&&s<103)||(side<0&&s< -73))continue
+  const u=side*6.14,[x,z]=bridgePoint(u,s),a=bridgePoint(u,s-1),b=bridgePoint(u,s+1)
+  park(x,H(x,z)+.175,z,bridgeAngle-side*PI/2,side*(H(...a)-H(...b))*.5,[0,2,1,0,3][(i+16+(side+1))%5])
+ }
+ for(const s of [-24,-22.3,-19,-17.4,8,9.7,11.3,16,17.7,35,36.6,38.2]){
+  const u=side*8.56,[x,z]=bridgePoint(u,s)
+  park(x,bridgeWalk(H,u,s)+.015,z,bridgeAngle+(side<0?2.66:-.38),0,s%2===0?6:7)
+ }
+}
+// Tucked against the bank, at the two sides of the shopping lanes and
+// beneath the shop awnings. Only parked models use these local positions.
+for(const [x,z,angle,n] of [
+ [-2309.1,1957.4,-1.013,5],[-2296.1,1974.6,.635,7],
+ [-2454.98,2321.36,.379,7],[-2442.49,2326.33,.379,6],
+ [-2430.57,2330.45,.379,5],[-2401.9,2343.03,.379,5],
+ [-2281.7,2438.2,2.124,3],[-2301.04,2467.3,2.124,2],
+ [-2313.31,2486.31,2.13,2],
+ // South and north sides of the bookshop. Leave the centre entrance,
+ // the heritage plaque and both accessible ramps clear.
+ [-2137.16,2428.23,-1.19415,5],[-2127.3,2403.27,-1.19415,6]
+]){
+ for(let i=0;i<n;i++){
+  const X=x+i*1.34*cos(angle),Z=z+i*1.34*sin(angle)
+  park(X,H(X,Z)+.133,Z,angle-.91,0,i%3?6:7)
+ }
+}
+// Short scooter stands, clear of the school junction and the stair landing.
+const jin=chain(street(read(out+'roads.json'))),gao=chain(schoolApproach),west=chain(westLane)
+function stationary(p,s,u,theta,kind,height=.172){
+ const [x,z]=p.at(s,u),[X,Z]=p.at(s+.04,u),a=atan2(Z-z,X-x)+theta
+ const angle=atan2(sin(a),cos(a)),dx=cos(a),dz=sin(a)
+ const tilt=(H(x+dx,z+dz)-H(x-dx,z-dz))*.5
+ park(x,H(x,z)+height,z,angle,tilt,kind)
+}
+for(const [p,s,u,n] of [[jin,27,3.71,5],[jin,49,3.46,4],[jin,76,-3.41,4],[jin,92,3.37,5],
+ [jin,114,-3.17,6],[jin,138.85,-3.41,5],[jin,160.5,3.975,6],[jin,212,-3.71,4],
+ [gao,51,-2.12,3],[gao,74.5,-2.14,2],[west,39.5,2.86,3],[west,24.8,-3.17,2]]){
+ for(let j=0;j<n;j++)stationary(p,s+1.435*j,u,Math.sign(u)*(.813+.075*(j%4)),6+j%2)
+}
+for(const [p,s,u,angle,k] of [[jin,186,2.83,0,2],[jin,172.1,2.92,0,0],
+ [gao,100.721,-5.805,-PI/2,1],[gao,103.461,-5.805,-PI/2,0],[gao,106.201,-5.805,-PI/2,3],
+ [west,33.51,2.175,0,0],[west,55.61,-1.97,PI,1]]){
+ stationary(p,s,u,angle,k,.19)
+}
+appendFileSync(out+'vehicles.bin',Buffer.concat(parked))

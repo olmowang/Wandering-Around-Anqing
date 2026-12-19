@@ -1,3 +1,4 @@
+import {streetSigns,showSigns} from './shop-signs.js'
 import * as T from '../lib/three.js'
 import {binary,json} from './map.js'
 import {inscription} from './inscription.js'
@@ -117,12 +118,14 @@ export function buildCity(env,[buffer,items]){
  skyline(env,city)
  const frustum=new T.Frustum(),vp=new T.Matrix4(),lastCam=new T.Vector3(1e7,0,0),lastDir=new T.Quaternion(),forward=new T.Vector3()
  const phone=env.portable,cap=phone?41:93
+ const createLabel=row=>inscription(row,env)
+ let lastFov=0
  const load=t=>{
   t.pending=true;city.active++
   binary('data/block/'+t.i+'.glb').then(geometry).then(g=>{
    const m=t.model=new T.Mesh(g,pick)
    mountRailGlass(m)
-   for(const s of g.userData.signs||[])m.add(inscription(s,env))
+   t.signs=streetSigns(g.userData.signs)
    m.userData.building=true;m.name=g.name;m.receiveShadow=true
    m.castShadow=true;m.visible=false
    city.high.add(m);t.loaded=true;city.fetched+=t.size
@@ -151,9 +154,10 @@ export function buildCity(env,[buffer,items]){
   const c=env.camera,cam=c.position,now=performance.now()
   if(!force&&!city.dirty){
    if(now-city.last<65)return
-   if(cam.distanceToSquared(lastCam)<4&&1-Math.abs(c.quaternion.dot(lastDir))<.00001)return
+   if(cam.distanceToSquared(lastCam)<4&&1-Math.abs(c.quaternion.dot(lastDir))<.00001&&Math.abs(c.fov-lastFov)<.3)return
   }
-  city.last=now;city.dirty=false
+  city.last=now;city.dirty=false;lastFov=c.fov
+  const labelScale=Math.min(2.2,Math.max(.83,Math.tan(Math.PI/6)/Math.tan(c.fov*Math.PI/360)))
   lastCam.copy(cam);lastDir.copy(c.quaternion)
   c.updateMatrixWorld();frustum.setFromProjectionMatrix(vp.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse))
   c.getWorldDirection(forward)
@@ -173,6 +177,7 @@ export function buildCity(env,[buffer,items]){
    if(t.visible!==show){
     city.toggle(t,!show);t.visible=show;t.model.visible=show
    }
+   if(t.loaded&&t.signs?.length)showSigns(t.signs,t.model,cam,show,createLabel,labelScale)
    if(show){t.model.castShadow=t.edge<1000;act.push(t)}
    else if(t.loaded)rest.push(t)
   }
@@ -180,7 +185,7 @@ export function buildCity(env,[buffer,items]){
    rest.sort((a,b)=>b.used-a.used)
    for(const t of rest.slice(Math.max(0,cap-act.length))){
     for(const c of t.model.children){c.geometry.dispose();c.material.map?.dispose();c.material.dispose()}
-    t.model.geometry.dispose();city.high.remove(t.model);t.model=null;t.faces=null;t.loaded=false
+    t.model.geometry.dispose();city.high.remove(t.model);t.model=null;t.signs=null;t.faces=null;t.loaded=false
    }
   }
   city.drawn=act.length;city.current=act;queue.sort((a,b)=>a.priority-b.priority)

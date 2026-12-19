@@ -1,3 +1,4 @@
+import {retailBay} from './renmin-shops.mjs'
 // Renmin Road / Jianshe Road, Hanting hotel wing of Yunzhu Square.
 // Reference: https://hotels.ctrip.com/hotels/133326338.html
 // Photos determine facade rhythm, not plan/precise dimensions. Requires verified oriented ring.
@@ -41,7 +42,10 @@ function podium(q,span,base,height){
  q.block(0,.04,span+.08,.22,base,height,sand)
  for(let j=0;j<n;j++){
   const x=(j+.5)*w-span/2
-  q.block(x,.17,w*.76,.11,.17,height*.45,shadow)
+  const lower=q.at(x,0,.165)
+  retailBay(lower,w,lower.hill(0,.814)+.192,height*.45,11*j+1,{tone:1,stock:j%2===0,sign:j%3===0?'':undefined})
+  for(let k=-1;k<=1;k++)lower.box(k*w*.166,height*.571,.155,.068,height*.223,.092,trim)
+  lower.box(0,height*.661,.191,w*.626,.067,.111,trim)
   const c=q.at(x,0,.23), r=min(w*.33,height*.21), spring=height*.68
   c.block(0,0,r*2,.09,height*.49,spring,glass)
   for(let k=0;k<8;k++){

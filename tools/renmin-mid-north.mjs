@@ -1,3 +1,4 @@
+import {retailBay} from './renmin-shops.mjs'
 // Three contiguous shops backed by a shared court, Renmin N between Jianshe and Yicheng.
 // Keep every base ring, picking ID, and provisional storey count independently.
 import {max,min,round,tint} from './architecture.mjs'
@@ -50,6 +51,8 @@ function bays(q,bottom,eave,levels,s,main){
   if(main&&w>16){
    recess(q,{x,y0:.02,y1:ground,lo:.21,hi:3.20+(i%3===1?.17:0),span:bay*(i%3===1?.68:.79),bay,s,glassTint:.85+.051*(i%5),main,ground:true})
    q.block(x, .078, bay*.83,.20, 3.36,3.49,tint(s.cap,.9))
+   const shop=q.at(x,0,.063)
+   retailBay(shop,bay-.068,shop.hill(0,.517)+.209,ground-.237,Math.abs(Math.round(q.x))+23*i,{awning:i%4===0,blade:i===2})
   }else{
    q.block(x,-.18,bay,.37,.02,ground,s.wall)
   }

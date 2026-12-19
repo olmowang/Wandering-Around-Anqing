@@ -9,13 +9,17 @@ const styles=[
 ]
 export function riverMidFront({f,w,d,h,lv,base,rings,opts}){
  const k=opts.variant,[stone,roof,teal]=styles[k],casing=0xcfc0a7,plinth=0x897f70,window=0x59676f
- let p=rings[0].map(v=>f.inv(...v));if(polyArea(p)>0)p=p.reverse()
+ const p=rings[0].map(v=>f.inv(...v)),reverse=polyArea(p)>0
+ if(reverse)p.reverse()
  const ground=max(0,base),baseT=ground+min(3.65,h*.23),top=h-.31,nf=max(1,lv-1),rise=(top-baseT)/nf
  f.prism(p,base,baseT,plinth,roof)
  f.prism(p,baseT,top,stone,roof)
  const inner=p.map(([x,z])=>[x*.983,z*.96])
  f.prism(inner,top-.016,top+.17,casing,roof)
  for(let i=0;i<p.length;i++){
+  // Street-facing replacement bays include their own projecting sills.
+  const sourceEdge=reverse?(p.length*2-2-i)%p.length:i
+  if(opts.streetFinish?.edges.includes(sourceEdge))continue
   const e=f.edge(p[i],p[(i+1)%p.length]),front=e.c>.68&&e.z>2557
   const n=max(1,round(e.width/(front?(k===1?6.4:5.7):6.8))),pitch=e.width/n
   const wide=min(2.85,pitch*.58),ht=rise*.52

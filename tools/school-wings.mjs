@@ -66,16 +66,28 @@ export function classroom({f,h,w,d,base,lv,opts,seed}){
   q.box(0,1.38,.057,D,2.667,.181,tint(wall,.838))
   q.block(-sgn*(D+maxD)/2,.005,maxD,.341,base,h-.21,wall)
   q.block(0,.018,D,.12,2.72,roofY,wall)
-  if(sgn===stair||k===2)for(let j=0;j<lv;j++){
+  const byGate=k===1&&Math.abs(f.x+2600)<2&&sgn===1
+  if(byGate){
+   q.block(0,.099,D-.29,.153,base,h+.48,0x994d38)
+   for(const side of sides)q.block(side*(D*.5-.462),.28,.34,.46,base,h+.41,cream)
+   for(let i=1;i<lv;i++)q.box(0,i*pitch+.297,.166,D-.314,.161,.212,0xc67753)
+  }
+  if(sgn===stair||k===2||byGate)for(let j=0;j<lv;j++){
    const y=j*pitch+.343
-   windows(q,sgn*.1*D,y+1.06,y+pitch-.63,.101,min(3.933,D*.347),3,2,glass)
+   windows(q,sgn*.1*D,y+1.06,y+pitch-.63,byGate?.23:.101,min(3.933,D*.347),3,2,glass)
+   if(byGate){
+    sash(q,-.204*D,y+1.69,.246,1.284,1.719,2,cream,glass)
+    q.box(.1*D,y+1.028,.316,D*.376,.138,.361,cream)
+   }
    if(k===1&&j<lv-1)ac(q,sgn*.296*D,y+1.015,.103)
   }
   q.box(0,roofY-.154,.056,D+.16,.189,.197,cream)
  }
  if(stair){
   const u=(w-stairW)*.5*stair
-  const t=a.at(u,0,maxD+.19)
+  // Recess the short south stair into the gallery instead of pushing
+  // its bottom step into the perpendicular east classroom wing.
+  const t=a.at(u,0,maxD+.19-(opts.stairInset??0))
   t.block(0,-maxD*.5,stairW,maxD+.346,base,h+.871,wall)
   t.block(stair*stairW*.389,.18,stairW*.192,.403,.035,h+.965,k===1?0xbe6a38:rear)
   t.block(-stair*stairW*.387,.144,stairW*.063,.361,.035,h+1.033,cream)

@@ -1,4 +1,4 @@
-{"kind":"route","id":"lane-star","order":9,"values":{"group":"star","name":"star","frame":[-2674.952672446574,2856.9148327781895,1.8777963267948965],"w":30.97,"d":13.01,"form":"star","opts":{}}}
+{"kind":"route","id":"lane-star","order":9,"values":{"group":"star","name":"北极星 KTV","frame":[-2674.95,2856.915,1.877796],"w":30.969,"d":13.009,"form":"star","opts":{}}}
 {"kind":"route","id":"lane-starwing","order":10,"values":{"group":"star","name":"starwing","frame":[-2658.2909455425042,2871.134876961461,0.28099999999999997],"w":26.77,"d":13.29,"form":"lodge","opts":{}}}
 {"kind":"arcade","id":"oc-dn-1019","order":47,"values":{"review":"dananmen","flavor":0,"angle":0.16659}}
 {"kind":"arcade","id":"oc-dn-1020","order":48,"values":{"review":"dananmen","flavor":1,"angle":0.16659}}
@@ -22,3 +22,7 @@
 {"kind":"route","id":"cb763826","order":946,"values":{"group":"longshan-approach","name":"cb763826","frame":[-2640.05,2725.4,1.79591],"w":10.46,"d":7.47,"form":"longshanApproach","opts":{"section":"paleSide"}}}
 {"kind":"route","id":"cb763755","order":955,"values":{"group":"longshan-bank-end","name":"cb763755","frame":[-2644.22,2737.32,0.8203],"w":7.47,"d":4.48,"form":"longshanBankEnd","opts":{"section":"smallNorth"}}}
 {"kind":"route","id":"cb763509","order":956,"values":{"group":"longshan-bank-end","name":"cb763509","frame":[-2660.16,2779.11,1.6241],"w":6.34,"d":6.34,"form":"longshanBankEnd","opts":{"section":"smallSouth"}}}
+{"kind":"route","id":"ls-east-infill","order":1108,"values":{"group":"longshan-south","name":"ls-east-infill","frame":[-2645.835,2709.305,1.866318],"w":20.5,"d":7.902,"form":"cutFront","opts":{"section":"flats"}}}
+{"kind":"route","id":"ls-west-blue","order":1111,"values":{"group":"longshan-south","name":"ls-west-blue","frame":[-2683.211,2717.738,1.866497],"w":17.604,"d":6.302,"form":"cutFront","opts":{"section":"blue"}}}
+{"kind":"route","id":"oc-d1-0801","order":1113,"values":{"group":"longshan-south","name":"oc-d1-0801","frame":[-2657.502,2749.396,1.866385],"w":39.409,"d":8.484,"form":"cutFront","opts":{"section":"school"}}}
+{"kind":"route","id":"oc-d1-0789","order":1119,"values":{"group":"longshan-south","name":"oc-d1-0789","frame":[-2653.147,2832.016,1.890539],"w":28.347,"d":38.76,"form":"cutFront","opts":{"section":"lane"}}}

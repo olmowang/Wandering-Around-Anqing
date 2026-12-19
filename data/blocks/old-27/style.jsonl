@@ -26,7 +26,7 @@
 {"id":"cb765677","h":11.2,"source":"rule","levels":3,"kind":"arcade","seed":250808710}
 {"id":"oc-c2-0503","h":7.6,"source":"manual","levels":2,"kind":"courtyard","seed":205909842}
 {"id":"fr077","h":11.8,"source":"manual","levels":3,"kind":"arcade","seed":93159853}
-{"id":"fr079","h":10.5,"source":"manual","levels":3,"kind":"arcade","seed":24510296}
+{"id":"fr079","h":1.19,"source":"checked","levels":1,"kind":"arcade","seed":24510296}
 {"id":"fr080","h":10.8,"source":"manual","levels":3,"kind":"arcade","seed":246063238}
 {"id":"lane-fourhall","h":18.47,"source":"manual","levels":5,"kind":"office","seed":162372488}
 {"id":"lane-fourentrance","h":3.47,"source":"manual","levels":1,"kind":"office","seed":68007531}
@@ -168,7 +168,7 @@
 {"id":"oc-streets-0973","h":7.98,"source":"manual","levels":2,"kind":"courtyard","seed":56598681}
 {"id":"oc-streets-0982","h":7.5,"source":"manual","levels":2,"kind":"courtyard","seed":126080592}
 {"id":"oc-streets-0983","h":7.58,"source":"manual","levels":2,"kind":"courtyard","seed":236686130}
-{"id":"gb5099","h":13,"source":"gba","levels":4,"kind":"block","seed":149288204}
+{"id":"gb5099","h":18.74,"source":"checked","levels":6,"kind":"block","seed":149288204}
 {"id":"oc-c1-0412","h":15.6,"source":"manual","levels":5,"kind":"block","seed":244619999}
 {"id":"oc-c1-0410","h":15.6,"source":"manual","levels":5,"kind":"block","seed":262030998}
 {"id":"cb764408","h":12.8,"source":"cbmf","levels":4,"kind":"block","seed":48517934}
@@ -197,7 +197,7 @@
 {"id":"oc-d1-0780","h":15.6,"source":"manual","levels":5,"kind":"block","seed":16543850}
 {"id":"oc-d1-0799","h":15.6,"source":"manual","levels":5,"kind":"block","seed":1303197}
 {"id":"cb764008","h":7.2,"source":"checked","levels":2,"kind":"lane","seed":126541924}
-{"id":"oc-d1-0800","h":15.6,"source":"manual","levels":5,"kind":"block","seed":199886314}
+{"id":"oc-d1-0800","h":23.9,"source":"checked","levels":7,"kind":"block","seed":199886314}
 {"id":"cb764036","h":8.9,"source":"cbmf","levels":3,"kind":"lane","seed":207120421}
 {"id":"cb764193","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":147028442}
 {"id":"cb764231","h":9.2,"source":"cbmf","levels":2,"kind":"courtyard","seed":42074085}
@@ -213,3 +213,11 @@
 {"id":"oc-d2-0822","h":12.5,"source":"manual","levels":4,"kind":"block","seed":241826622}
 {"id":"oc-d2-0823","h":12.5,"source":"manual","levels":4,"kind":"block","seed":36639030}
 {"id":"oc-renmin-opera633","h":14.7,"source":"rule","levels":3,"kind":"block","seed":6332957}
+{"id":"ls-east-deck","kind":"block","seed":2061205,"h":12.5,"levels":3,"source":"manual"}
+{"id":"ls-east-shops","kind":"lane","seed":2061206,"h":9.1,"levels":2,"source":"manual"}
+{"id":"ls-east-balconies","kind":"block","seed":2061207,"h":23.9,"levels":7,"source":"manual"}
+{"id":"ls-west-front","kind":"lane","seed":2061209,"h":10.5,"levels":2,"source":"manual"}
+{"id":"ls-west-porch","kind":"lane","seed":2061210,"h":9.8,"levels":2,"source":"manual"}
+{"id":"ls-workshop","kind":"lane","seed":2161606,"h":8.744,"levels":2,"source":"manual"}
+{"id":"ls-schoolbooks","kind":"lane","seed":2161607,"h":8.826,"levels":2,"source":"manual"}
+{"id":"ls-schoolshop","kind":"lane","seed":2161608,"h":8.549,"levels":2,"source":"manual"}

@@ -1,3 +1,4 @@
+import {isLongshan,longshanSection,approach} from './longshan.js'
 import {laneSections} from './traffic-lanes.js'
 import * as T from '../lib/three.js'
 import {clamp,mix} from './geo.js'
@@ -39,7 +40,7 @@ export function buildSections(env,rows,sections,group){
   const shade=(one?-1:1)*((id==='w458969002'?16:id==='w458968998'?4:mode)*10+lanes)
   const qing=id==='w1450146017',guohuo=id==='w1450146020',sipai=id==='w1450146019'
   const theatre=id==='w458969018',promenade=id==='w303897681'
-  const longshan=id==='w313048439'||id==='w424802620'
+  const longshan=isLongshan(id)
   const baseY=walkway?.116:major?.164:type==='service'?.096:.119
   let prev=null,block=null,base=0
   for(let it=0;it<records.length;it++){
@@ -52,6 +53,16 @@ export function buildSections(env,rows,sections,group){
    const rim=width*.5-pinch
    let inside=dist?min(rim,dist*.5+.011):rim,outside=rim
    if(mode===10){inside+=1.03;outside-=.07}
+   // On Renmin East the two mapped axes are only about 7.5 m apart.
+   // Retain three lanes on either side and the crossings. Shorten the
+   // outer asphalt to leave the setback before the existing tree line.
+   const east=id==='w303897682'||id==='w547968829'
+   if(east){
+    const blend=clamp(min(s,L-s)/21,0,1)
+    outside=mix(outside,4.728,blend)
+   }
+   const join=longshan&&z>1956?longshanSection(x,z,inside,outside):null
+   if(join)[inside,outside]=join
    const bias=walkway?0:(outside-inside)*.5,half=walkway?rim:(outside+inside)*.5
    let l=left*.05,r=right*.05
    if(theatre){l-=pinch*.96;r-=pinch*.96}
@@ -69,9 +80,9 @@ export function buildSections(env,rows,sections,group){
    const centre=ground(x,z)
    let height=baseY
    if(mode===9&&s>185)height=.143
-   const dual=one&&dist>0
+   const dual=one&&(dist>0||join)
    const fade=floor(weight/121)*.1
-   const island=dual?dist-2*inside:0
+   const island=join?0:dual?dist-2*inside:0
    let line=[]
    function vertex(u,up=0,face=0,zone=0,trans=0){
     const X=x+u*nx,Z=z+u*nz
@@ -81,7 +92,8 @@ export function buildSections(env,rows,sections,group){
      y=mix(stair.low,stair.top,q)-height-.009
     }
     if(waterfront&&nz>.64&&u>0)y=max(y,h(x,z))
-    const point=[X,y+height+up,Z,u-bias,zone,trans,face]
+    const Y=approach(id,X,Z,ground,y+height+up)
+    const point=[X,Y,Z,u-bias,zone,trans,face]
     line.push(point)
    }
    if(walkway){
@@ -110,8 +122,8 @@ export function buildSections(env,rows,sections,group){
    }else{
     const verge=dual&&island>.67?1:0
     const rise=major?.141:mode===10?.126:.113
-    const leftCurb=hl*rise,rightCurb=hr*rise
-    const a=max(inside+.007,l),b=max(outside+.007,r)
+    const leftCurb=hl*rise*(1-(join?.[2]||0)),rightCurb=hr*rise
+    const a=join?inside+.007:max(inside+.007,l),b=max(outside+.007,r)
     // Two distinct strips meet at each curb. An almost flush ramp replaces
     // the upright stone near a crossing. A lowered edge closes the outermost apron.
     vertex(-a,-.27,1,2,hl)
@@ -125,7 +137,7 @@ export function buildSections(env,rows,sections,group){
     vertex(b,-.27,-1,2,hr)
     record?.(line[3],line[4],line[5])
    }
-   const data={line,s,x,z,shade,ri,half,fade,island,nx,nz,dual}
+   const data={line,s,x,z,shade:join?-172:shade,ri,half,fade,island,nx,nz,dual}
    if(prev){
     const chunk=batch((x+prev.x)*.5,(z+prev.z)*.5)
     function add({line,s,shade,ri,half,fade,island,nx,nz,dual}){

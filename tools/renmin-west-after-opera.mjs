@@ -1,3 +1,5 @@
+import {facesInClear} from './frontage-space.mjs'
+import {laneFront} from './market-fronts.mjs'
 // Existing reviewed frontage zones, not assumed to be independent properties.
 // The repo's outline and heights are authoritative for this conservative visual pass.
 import {max,min,polyArea,tint} from './architecture.mjs'
@@ -62,7 +64,7 @@ function deck(f,ring,y,p){
   f.block(w*x,d*z,w*bw,d*bd,y+.08,y+.08+e,tint(p.lip,.88),tint(p.lip,.99))
  }
 }
-export function renminWestAfterOpera({f,rings,base,h,lv,opts}){
+export function renminWestAfterOpera({f,rings,base,h,lv,opts,seed}){
  const p=profiles[opts.profile],ring=rings[0].map(q=>f.inv(...q)),eave=h-.42
  f.m.prism(rings,f.y+base,f.y+eave,p.wall,p.roof)
  for(let i=0;i<ring.length;i++){
@@ -70,7 +72,10 @@ export function renminWestAfterOpera({f,rings,base,h,lv,opts}){
   if(q.width<.36)continue
   // The facade frame is fitted with +Z toward the existing pedestrian centerline.
   const street=i===opts.streetEdge
-  if(q.width>3)face(q,base,eave,lv,p,street)
+  if(opts.qingReturn===i){
+   for(const front of facesInClear(q,1.84))laneFront(front,h,seed,'entry')
+  }
+  else if(q.width>3)face(q,base,eave,lv,p,street)
   q.block(0,-.055,q.width,.214,eave-.091,eave+.204,tint(p.wall,.91))
   q.block(0,-.022,q.width,.26,eave+.185,eave+.285,p.lip)
  }

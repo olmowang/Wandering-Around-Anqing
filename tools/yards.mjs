@@ -1,3 +1,6 @@
+import {schoolStreet} from './jin-grounds.mjs'
+import {qingPassages} from './qing-passages.mjs'
+import {bankPlaza} from './bank-528.mjs'
 import {terrace} from './east-court.mjs'
 import {Frame} from './architecture.mjs'
 import {H,read,save,out,Mesh,triangles,polyArea,rand,tint} from './geometry.mjs'
@@ -50,6 +53,9 @@ for(const [x,z,a] of read('work/chun-planters.json')){
  f.box(0,.429,0,5.517,.097,1.558,0x615744)
  for(let j=-4;j<=4;j++)if(j)f.box(.591*j,.507+.071*rand(j+414),0,.636,.48+rand(j+818)*.188,1.534,tint(0x637643,.847+.315*rand(j+17)))
 }
+schoolStreet(groups.get('-2496,1872').m)
+qingPassages(groups.get('-2496,2496').m)
+bankPlaza(new Frame({mesh:groups.get('-2496,2496').m,lod:2}))
 const tiles=[]
 let tris=0
 for(const {x,z,m,file} of groups.values()){

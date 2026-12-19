@@ -7,7 +7,7 @@ const small=fs.readFileSync(out+'woods.bin')
 let fixtures=[]
 for(let i=0;i<small.length;i+=8){
  const x=small.readInt16LE(i)/3,z=small.readInt16LE(i+2)/3
- if(z<=2200||z>3120||x<-2790||x>144)continue
+ if(z<=1780||z>3120||x<-2790||x>470)continue
  fixtures.push([x,z,H(x,z),.57,'wood'])
 }
 for(let [x,y,z,h] of garden)fixtures.push([x,z,y,.58,'garden'])

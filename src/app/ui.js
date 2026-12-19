@@ -1,3 +1,4 @@
+import {streetViews} from './street-views.js'
 import {guestbook,countVisitors} from './guestbook.js'
 import {airPose,airDuration,airTitle} from './aerial.js'
 import {json,binary} from './io.js'
@@ -27,6 +28,7 @@ export async function setup(env){
  symbols()
  const [town,records,streets,lines,data,query]=await Promise.all([json('data/oldtown.json'),env?.marks.data||json('data/landmarks.json'),env?.roads||json('data/roads.json'),json('data/paths.json'),env&&binary('data/clearance.bin'),env&&import('./hit.js')])
  const scope=new Scope(town,data),places=catalogue(records),byID=new Map(places.map(p=>[p.id,p])),paths=lines.map(row=>new Footway(row))
+ const views=streetViews(paths)
  const book=roadBook(streets,scope),chart=makeChart($('chart'),scope,streets,book)
  const rig=env?env.rig=makeRig(env,scope):null
  const hits=env?query.selection(env,scope,book):null
@@ -117,9 +119,10 @@ export async function setup(env){
   result.scrollTop=0
   if(key==='search')search.focus({preventScroll:true})
  }
- function showPaths(){
-  result.innerHTML=paths.map(p=>'<button class="result" data-walk="'+p.id+'"><img alt="" width="73" height="54" loading="lazy" src="assets/path-'+esc(p.cover||p.id)+'.webp"><span><strong>'+esc(p.title)+'</strong><small class="walkTip">'+prettyDistance(p.length)+' · '+esc(p.hint)+'</small></span>'+arrow+'</button>').join('')
+ function pathButtons(items){
+  return items.map(p=>'<button class="result" data-walk="'+p.id+'"><img alt="" width="73" height="54" loading="lazy" src="assets/path-'+esc(p.cover||p.id)+'.webp"><span><strong>'+esc(p.title)+'</strong><small class="walkTip">'+prettyDistance(p.length)+' · '+esc(p.hint)+'</small></span>'+arrow+'</button>').join('')
  }
+ function showPaths(){result.innerHTML=pathButtons(paths)}
  function renderItems(){
   const term=simple(search.value)
   const sections=['全部','古迹','街巷','江岸','道路']
@@ -132,8 +135,12 @@ export async function setup(env){
   }
   const first=rows.map(m=>'<button class="result" data-visit="'+m.id+'"><img loading="lazy" alt="" src="assets/'+m.id+'.webp" width="73" height="54"><span><strong>'+esc(m.title)+'</strong><small>'+esc(m.area)+(m.distant?' · 远眺':m.approx?' · 大致位置':'')+'</small></span>'+arrow+'</button>').join('')
   const list=roads.map(r=>'<button class="result" data-road="'+r.id+'">'+svg('road')+'<span><strong>'+esc(r.title)+'</strong><small>'+esc(describeRoad(r.row).story)+'</small></span>'+arrow+'</button>').join('')
-  result.innerHTML=first+(list&&first?'<h3>道路</h3>':'')+list
-  if(!first&&!list)result.innerHTML='<p class="empty">没有找到匹配项<br>试试“振风塔”“老水塔”或“人民路”</p>'
+  const walking=env&&term&&(group==='全部'||group==='街巷')
+  const routes=walking?pathButtons(paths.filter(p=>simple(p.title+' '+(p.aliases||'')).includes(term))):''
+  const angles=walking?views.map((v,i)=>simple(v.title+' '+v.terms).includes(term)?
+   '<button class="result" data-angle="'+i+'">'+svg('walk')+'<span><strong>'+esc(v.title)+'</strong><small>街景视角</small></span>'+arrow+'</button>':'').join(''):''
+  result.innerHTML=first+(list&&first?'<h3>道路</h3>':'')+list+(routes?'<h3>步行路线</h3>'+routes:'')+angles
+  if(!first&&!list&&!routes&&!angles)result.innerHTML='<p class="empty">没有找到匹配项<br>试试“振风塔”“老水塔”或“人民路”</p>'
   result.scrollTop=0
  }
  search.addEventListener('input',()=>{group='全部';renderItems()})
@@ -154,7 +161,10 @@ export async function setup(env){
  result.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return
   const d=b.dataset
-  if(d.walk)walk(d.walk)
+  if(d.angle!=null){
+   const v=views[+d.angle]
+   if(v)walk(v.id,v.s,undefined,v.step)
+  }else if(d.walk)walk(d.walk)
   else if(d.visit)visit(byID.get(d.visit))
   else if(d.road!=null){const rec=book.roads.find(q=>q.id===+d.road);if(rec)road(rec.id,rec,true)}
  })

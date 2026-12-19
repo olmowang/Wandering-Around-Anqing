@@ -14,9 +14,9 @@
 {"id":"fr092","h":12.3,"source":"manual","levels":3,"kind":"arcade","seed":84379385}
 {"id":"fr093","h":11.8,"source":"manual","levels":3,"kind":"arcade","seed":183089608}
 {"id":"oc-rooftest-1082","h":35,"source":"rule","levels":12,"kind":"office","seed":149490503}
-{"id":"cb765212","h":10.3,"source":"cbmf","levels":3,"kind":"arcade","seed":154298787}
+{"id":"cb765212","h":1.19,"source":"checked","levels":1,"kind":"arcade","seed":154298787}
 {"id":"oc-c3-0634","h":4.5,"source":"rule","levels":1,"kind":"lane","seed":114323887}
-{"id":"fr094","h":11.7,"source":"manual","levels":3,"kind":"arcade","seed":135686765}
+{"id":"fr094","h":8.09,"source":"checked","levels":2,"kind":"arcade","seed":135686765}
 {"id":"lane-telewest","h":15.93,"source":"manual","levels":4,"kind":"office","seed":91185252}
 {"id":"cb764910","h":16.4,"source":"cbmf","levels":5,"kind":"block","seed":172668178}
 {"id":"oc-qshop-1111","h":7.52,"source":"manual","levels":2,"kind":"courtyard","seed":113011474}
@@ -62,7 +62,7 @@
 {"id":"cb765606","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":80665009}
 {"id":"cb765561","h":11.2,"source":"rule","levels":3,"kind":"arcade","seed":57347595}
 {"id":"oc-c2-0471","h":9.8,"source":"manual","levels":3,"kind":"lane","seed":190416683}
-{"id":"m084","h":11.8,"source":"manual","levels":3,"kind":"arcade","seed":149742390}
+{"id":"m084","h":16.31,"source":"checked","levels":5,"kind":"arcade","seed":149742390}
 {"id":"cb765621","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":192602167}
 {"id":"gb4486","h":7.9,"source":"gba","levels":3,"kind":"lane","seed":249413557}
 {"id":"cb765607","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":184511562}
@@ -208,3 +208,13 @@
 {"id":"m067","h":16.4,"source":"checked","levels":5,"kind":"block","seed":232080731}
 {"id":"m065","h":21.6,"source":"checked","levels":7,"kind":"block","seed":15408486}
 {"id":"oc-renmin-theatre559","h":15.4,"source":"rule","levels":4,"kind":"block","seed":5591227}
+{"id":"qing-east-entry","kind":"block","seed":2061222,"h":12.36,"levels":3,"source":"manual"}
+{"id":"qing-east-central","kind":"block","seed":2061223,"h":10.9,"levels":3,"source":"manual"}
+{"id":"qing-east-north","kind":"lane","seed":2061224,"h":8.14,"levels":2,"source":"manual"}
+{"id":"qing-east-south","kind":"lane","seed":2061225,"h":8.1,"levels":2,"source":"manual"}
+{"id":"qing-east-steps","kind":"lane","seed":2061226,"h":8.6,"levels":2,"source":"manual"}
+{"id":"qing-west-court","kind":"block","seed":2061227,"h":10.96,"levels":3,"source":"manual"}
+{"id":"qing-west-rear","kind":"block","seed":2061228,"h":11.64,"levels":3,"source":"manual"}
+{"id":"qing-bend-east","kind":"lane","seed":2061229,"h":8.2,"levels":2,"source":"manual"}
+{"id":"qing-bend-west","kind":"lane","seed":2061230,"h":8.4,"levels":2,"source":"manual"}
+{"id":"xinhua-side-stair","kind":"lane","seed":2161716,"h":1.19,"levels":1,"source":"manual"}

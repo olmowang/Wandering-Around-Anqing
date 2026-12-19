@@ -1,3 +1,5 @@
+import {facesInClear} from './frontage-space.mjs'
+import {retailBay} from './renmin-shops.mjs'
 // 北侧广场后保留既有几何；屋顶分块是航片支持的材质观察，不是产权界。
 import {max,min,polyArea,tint} from './architecture.mjs'
 import {split} from './geometry.mjs'
@@ -27,35 +29,34 @@ export function renminNorthPlaza({f,rings,base,h,lv,opts}){
    accent(f.m,outer,f.y+eave,-2031.5,-2017.6,2410.5,2437,0x78716e)
  }
  for(let i=0;i<ring.length;i++){
-   const q=f.edge(ring[i],ring[(i+1)%ring.length]), w=q.width
-   if(w<.85)continue
-   const front=opts.front.includes(i)
-   const count=Math.max(1,Math.round(w/(front?(opts.profile===0?w/p.bays:4.1):5.6)))
-   const cell=w/count
-   q.block(0,-.044,w,.147,eave-.081,eave+.19,p.trim)
-   q.block(0,-.035,w,.19,eave+.146,eave+.251,tint(p.trim,.99))
-   if(front){
-    q.block(0,.062,w,.177,ground-.42,ground-.12,p.base)
-    q.block(0,.072,w,.184,ground+.098,ground+.234,tint(p.trim,.89))
-   }
-   if(w<2.35)continue
-   for(let k=0;k<count;k++){
-     const x=cell*(k+.5)-w/2, wid=cell*(k%3===1?.61:.70)
-     if(front){
-       const doorW=cell*(k%3===1?.75:.83)
-       q.panel(x,ground*.47,.034,doorW,ground*.82,tint(p.glass,.79+.04*(k%3)))
-       q.box(x,ground*.48,.056,.051,ground*.81,.061,tint(p.trim,.77))
-       q.box(x,ground*.84,.066,doorW,.084,.083,tint(p.trim,.80))
+   for(const q of facesInClear(f.edge(ring[i],ring[(i+1)%ring.length]),1.92)){
+    const w=q.width
+    if(w<.85)continue
+    const front=opts.front.includes(i)
+    const count=Math.max(1,Math.round(w/(front?(opts.profile===0?w/p.bays:4.1):5.6)))
+    const cell=w/count
+    q.block(0,-.044,w,.147,eave-.081,eave+.19,p.trim)
+    q.block(0,-.035,w,.19,eave+.146,eave+.251,tint(p.trim,.99))
+    if(front){
+     for(let k=0;k<count;k++){
+      const x=cell*(k+.5)-w/2,t=129*opts.profile+27*k+i
+      retailBay(q.at(x,0,0),cell,q.hill(x,.461)+.19,ground,t,{tone:1,awning:!k||k%3===2,blade:k===1})
      }
-     for(let j=0;j<lv-1;j++){
-       const y=ground+rowH*(j+.59), hh=rowH*(j%2===0?.56:.55), ww=wid*(front?1:.73)
-       q.panel(x,y,.028,ww+.13,hh+.12,tint(p.trim,.89))
-       q.panel(x,y,.043,ww,hh,tint(p.glass,.86+.05*((j+k)%4)))
-       if(front){
-         q.box(x,y-hh*.51,.074,ww+.20,.086,.126,p.trim)
-         q.panel(x,y,.067,.045,hh,tint(p.trim,.82))
-       }
-     }
+     q.block(0,.072,w,.184,ground+.098,ground+.234,tint(p.trim,.89))
+    }
+    if(w<2.35)continue
+    for(let k=0;k<count;k++){
+      const x=cell*(k+.5)-w/2, wid=cell*(k%3===1?.61:.70)
+      for(let j=0;j<lv-1;j++){
+        const y=ground+rowH*(j+.59), hh=rowH*(j%2===0?.56:.55), ww=wid*(front?1:.73)
+        q.panel(x,y,.028,ww+.13,hh+.12,tint(p.trim,.89))
+        q.panel(x,y,.043,ww,hh,tint(p.glass,.86+.05*((j+k)%4)))
+        if(front){
+          q.box(x,y-hh*.51,.074,ww+.20,.086,.126,p.trim)
+          q.panel(x,y,.067,.045,hh,tint(p.trim,.82))
+        }
+      }
+    }
    }
  }
 }

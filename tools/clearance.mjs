@@ -1,5 +1,6 @@
 // Project actual gables and roof surfaces into a small, conservative camera
 // height field. Separately test 3-height swept walks against the source triangles.
+import {bookSpacing} from './book-spacing.mjs'
 import {Footway} from '../anqing-river/dist/app/paths.js'
 import {geometry} from '../anqing-river/dist/app/model.js'
 import {envelope} from '../anqing-river/dist/app/city.js'
@@ -13,6 +14,7 @@ const spots=new Map(),trails=read(out+'paths.json'),errors=[]
 const key=(x,z)=>(x>>3)+(z>>3)*4096
 const meters=(n,d)=>Math.floor((n-d)/C)
 const swept=[]
+const aisle=bookSpacing(read(out+'units.json'))
 for(const trail of trails){
  let s=0
  for(let j=1;j<trail.line.length;j++){
@@ -49,6 +51,16 @@ for(const path of trails.filter(t=>t.terraces)){
   }
  }
 }
+// Derive the clipping region from all routes, including the hill, instead
+// of restricting the triangle test to the original riverside streets.
+const sweepBounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
+for(const e of swept){
+ const {x,y,z}=e.ray.origin
+ const b=sweepBounds
+ b[0]=min(b[0],x-e.len);b[1]=min(b[1],e.low);b[2]=min(b[2],z-e.len)
+ b[3]=max(b[3],x+e.len);b[4]=max(b[4],e.high);b[5]=max(b[5],z+e.len)
+}
+const [left,bottom,north,right,top,south]=sweepBounds
 const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),hit=new T.Vector3()
 let stamp=0
 function face(source,unit,camera=true){
@@ -68,7 +80,7 @@ function face(source,unit,camera=true){
    }
   }
  }
- if(high<15||low>40||B<2279||R< -2725||X>108||Z>3057)return
+ if(high<bottom||low>top||B<north||R<left||X>right||Z>south)return
  stamp++
  for(let i=X>>3;i<=R>>3;i++)for(let k=Z>>3;k<=B>>3;k++){
   const ids=spots.get(i+k*4096)
@@ -93,6 +105,7 @@ function face(source,unit,camera=true){
 }
 async function test(name,camera){
  const g=await geometry(new Uint8Array(fs.readFileSync(out+name)).buffer)
+ aisle.inspect(name,g)
  const p=g.attributes.position,ids=g.index.array,sty=g.attributes.styleId
  for(let j=0;j<ids.length;j+=3){
   const i=ids[j]
@@ -119,6 +132,10 @@ for(const [j,[,,first,n,,core,mixed]] of read(out+'blocks.json').entries()){
 }
 for(const d of read(out+'landmarks.json'))if(!d.distant)await test('marks/'+d.id+'-2.glb',d.id!=='lanterns')
 for(const [,,name] of read(out+'street-index.json').quays)if(name.startsWith('r'))await test('map/'+name,true)
+// Walls, porches and railings in yard meshes are also physical obstacles.
+for(const [,,name] of read(out+'street-index.json').yards)await test('map/'+name,false)
+const bookLane=aisle.verify()
+console.log('劝业场右巷',bookLane)
 // Pack nonnegative heights into length, value pairs. Keep the table small
 // enough to decode synchronously without an image or a canvas readback.
 const stream=[]
@@ -149,6 +166,6 @@ for(const t of trails){
  console.log(t.id,groups.length,groups.slice(0,12).map(g=>[g.at,g.to,g.source,g.unit,g.offsets.join('/'),g.peak,g.first.join(',')].join(' ')))
 }
 console.log('swept',swept.length,'hits',errors.length,'bytes',outbuf.length)
-save('checks/06-walk-through.json',{swept:swept.length,baySweeps:swept.length-pathsBeforeBays,hits:errors.length,results,bytes:outbuf.length})
+save('checks/06-walk-through.json',{swept:swept.length,baySweeps:swept.length-pathsBeforeBays,hits:errors.length,bookLane,results,bytes:outbuf.length})
 
 if(errors.length)throw Error('步行路线与几何相交，详见 06-walk-through.json')

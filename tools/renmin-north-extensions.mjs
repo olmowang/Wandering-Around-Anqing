@@ -1,3 +1,5 @@
+import {facesInClear} from './frontage-space.mjs'
+import {retailBay} from './renmin-shops.mjs'
 // Four ordinary buildings on the same northern street edge: keep plans, level counts, and height values.
 import {max,min,round,tint} from './architecture.mjs'
 import {polyArea,split} from './geometry.mjs'
@@ -21,8 +23,14 @@ function facade(q,lo,hi,lv,s,south){
    const bay=w/n,x=bay*(k+.5)-w*.5,wf=(south?(j===0?.78:.58):.40)*bay
    const wy=max(.24,high-y)
    const color=tint(s.glass,.91+.034*((k+2*j)%4))
+   if(south&&j===0){
+    retailBay(q.at(x,0,.016),bay,q.hill(x,.392)+.188,ground-.139,Math.abs(Math.round(q.x))+23*k,{tone:1,stock:k%3!==2,awning:k%6===3})
+    continue
+   }
    q.panel(x,y+wy*.56,inner+.018,wf,wy*.70,color)
    if(south){
+    for(const k of [-1,1])q.box(x+k*(wf*.5+.026),y+wy*.555,.091,.097,wy*.788,.166,s.belt)
+    q.panel(x,y+wy*.728,.111,wf+.042,.049,tint(s.belt,.78))
     q.box(x,y+wy*.167,inner+.046,wf+.14,.087,.111,s.belt)
     if(wf>.9)q.panel(x,y+wy*.56,inner+.044,.05,wy*.68,tint(s.belt,.79))
    }
@@ -75,7 +83,10 @@ export function renminNorthExtension({f,rings,base,h,lv,opts}){
   if(q.width<3)continue
   // Negative local winding: forward-oriented edges on the south side face the street.
   const south=b[0]-a[0]>2.8&&(a[1]+b[1])>=-1.1
-  facade(q,base,deck,lv,s,south)
+  // Shop entrances return onto Jianshe Road at the corner. On the
+  // long hospital-side row keep the alley between the two forecourts.
+  const corner=(p===0&&i===3)||(p===3&&i===2)
+  for(const part of facesInClear(q,1.93,2.9))facade(part,base,deck,lv,s,south||corner)
  }
  roof(f,ring,cx,w,d,deck,s,p)
 }

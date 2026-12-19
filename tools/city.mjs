@@ -1,3 +1,4 @@
+import {neighbourIndex} from './frontage-space.mjs'
 import {longshanPlinth} from './longshan-plinth.mjs'
 import {revised,alongRoute} from './street-buildings.mjs'
 import {cornerReturn,returnWalls} from './qian-corners.mjs'
@@ -37,6 +38,7 @@ const roofs=[
 ]
 const choose=(p,r)=>p[Math.floor(r*p.length)%p.length]
 const tileList=read('work/oldrows.json'),spec=[],B=Buffer.alloc(tileList.reduce((s,d)=>s+d[2].length*24,0))
+const neighbours=neighbourIndex(tileList)
 const registry=read(out+'units.json')
 const fronts=new Map(read('tools/shopfronts.json').map(t=>[t.id,t]))
 if(fs.existsSync('work/arcades.json'))for(const [key,source]of Object.entries(read('work/arcades.json')))fronts.set(key,source)
@@ -140,7 +142,7 @@ function structure(m,row){
  if(!fine)return id
  if(revisedStreet){
   B[(id-1)*24+23]=64
-  alongRoute(m,id,type,typSeed,revisedStreet,g,floorY,h,levels,rings)
+  alongRoute(m,id,type,typSeed,revisedStreet,g,floorY,h,levels,rings,neighbours(rings[0]))
   if(key==='cm4601'){m.set(id,type,typSeed);longshanPlinth(m,key,rings[0],g,wall)}
   return id
  }

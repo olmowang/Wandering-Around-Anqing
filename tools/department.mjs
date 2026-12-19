@@ -60,11 +60,38 @@ export function xinbai({f,h,w,d,base,opts,roof,wall}){
   q.block(-4.892+i*4.293,.445,.506,1.027,-.251,5.439,0xb4a391)
   q.box(-4.892+i*4.293,3.271,.984,3.412,.201,.347,bronze)
  }
+ // Glazed vestibule and the folding shade facing the pedestrian street.
+ for(let j=-3;j<=3;j++){
+  const x=-4.892+4.293*j
+  const a=q.at(x,0,1.037)
+  a.box(0,3.812,.086,.158,.829,.254,0xbab4a6)
+  if(j<3){
+   const b=a.at(2.144,0,-.769)
+   b.panel(0,1.756,0,3.69,3.01,0x44565a,5)
+   b.box(0,2.785,.069,3.691,.128,.161,bronze)
+   for(let k=-2;k<=2;k++)b.box(.887*k,1.785,.05,.078,3.173,.164,0x8b806c)
+   for(const k of [-1,1]){
+    b.box(.152*k,1.327,.237,.057,.812,.119,0xe2c994)
+    b.box(.924*k,1.144,.132,1.664,.116,.033,0x95382c)
+   }
+   b.box(0,4.548,.24,3.61,.719,.197,0x394c4e)
+   b.box(0,5.173,1.193,.784,.088,.191,0xf8e7b9,0,7)
+  }
+ }
  q.text('百货大楼',-4.752,8.456,.616,14.322,2.538,0xffedc9,0,{edge:true,modern:true,neon:true})
  for(let j=0;j<3;j++)q.box(-4.587,.02-.115*j,.791+j*.394,32.94,.544,1.838,granite)
  const panel=(s,v,i,t)=>{
   windows(s,0,.01,5.314,.058,v+.012,1,3,0x526976)
   s.box(0,5.691,.273,v+.064,.522,.721,rose)
+  s.box(-v*.496,2.765,.133,.049,5.391,.082,0x817868)
+  for(const y of [.351,1.29,3.427,4.819])s.box(0,y,.165,v+.042,.066,.107,0x827d6e)
+  if(i%4===2)s.box(0,3.583,.221,v-.13,1.946,.142,0x81604b)
+  if(i>3&&i<16){
+   for(const z of [6.472,13.462])s.box(0,z,.349,v+.047,.042,.072,0xcfaa68,0,7)
+   for(let j=0;j<3;j++)s.box(0,7.21+.267*j,.228,v+.051,.029,.031,0x885c46)
+   const p=k=>[k*v*.51,9.239+.896*Math.sin(.626*(i+k*.5)),.297]
+   s.bar(p(-1),p(1),.131,.126,0xb18c60)
+  }
   ribbons(s,v,U+t,U+t+v,lid+.752,i>3&&i<16?1:0)
  }
  curves(f,U,V,R,0,PI/2,16,panel)

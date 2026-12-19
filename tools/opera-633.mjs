@@ -1,5 +1,5 @@
 // 黄梅戏会馆（原新光电影院）。近人民路的横向厅、实拍高屏和后部红瓦正脊分别建模。
-import {tint} from './architecture.mjs'
+import {tint,lantern} from './architecture.mjs'
 import {faces,windows} from './street-walls.mjs'
 const headStone=0xbdb5a7,sillStone=0xa49d93,beam=0x392e2a,red=0x9d4538,glass=0x526168
 const steel=0x4b4744,neutral=0x8a8b86,tread=0x9f968a
@@ -60,7 +60,7 @@ function doubleFascia(g,w,lobby){
    g.face([[a,lobby-.017,front],[b,lobby-.017,front],[b,q,front],[a,p,front]],c)
    g.face([[b,lobby-.017,back],[a,lobby-.017,back],[a,p,back],[b,q,back]],tint(c,.77))
    g.face([[a,p,front],[b,q,front],[b,q,back],[a,p,back]],tint(c,1.15))
-   g.bar([a,p,front+.018],[b,q,front+.018],.071,.069,red)
+   g.bar([a,p,front+.018],[b,q,front+.018],.071,.069,0xc34434,6)
    g.bar([a,p-.065,front+.020],[b,q-.065,front+.020],.028,.028,tint(red,.65))
   }
  }
@@ -133,6 +133,16 @@ export function opera633({f,base,h,opts}){
  t.block(0,4.75,w*.94,7.5,7.0,screen,headStone,0xaaa294)
  const sw=w*.94,q=t.at(0,0,.95,Math.PI)
  curtainWall(q,sw,lobby+.21,screen)
+ // The high screen is mostly unprinted. The illuminated name sits at
+ // the top left, separated from the pair of dark eaves below.
+ const sign=q.at(-sw*.293,screen-1.725,.329)
+ sign.box(-3.613,0,0,1.062,1.047,.151,0xb33443)
+ sign.text('黄',-3.61,0,.108,.839,.876,0xffefcf,0,{neon:true})
+ sign.text('黄梅戏会馆',.315,.011,.099,6.313,1.136,0xffedb5,0,{bold:true,edge:true,neon:true})
+ for(let i=-3;i<=3;i++){
+  q.box(i*2.698,lobby+.392,.361,.41,.092,.216,0x403c36)
+  q.box(i*2.698,lobby+.44,.347,.354,.039,.179,0xf9dfae,0,7)
+ }
  const g=t.at(0,0,0,Math.PI)
  const shops=[[-.331,.317,4,.285],[-.032,.216,3,.23]]
  // Rectangular plinth between independently framed shop openings.
@@ -143,7 +153,24 @@ export function opera633({f,base,h,opts}){
  for(const [j,[x,span,n,depth]] of shops.entries()){
   const a=w*x,sz=w*span
   windowBay(g,a,sz,base+.18,shop-.399,depth,{lower:true,n,seed:j+3,tint:j?.98:.82})
-  // Deep plain lintel recesses retain separate bay volumes without storefront letters.
+  // Two contrasting fascia panels beneath the upper foyer.
+  const top=shop-.244
+  g.box(a,top-.184,.247,sz+.036,.738,.431,j?0x3d5261:0x323747)
+  g.box(a,top+.201,.293,sz+.071,.046,.489,0xd1c8b0)
+  g.text(j?'造 型':'咖 啡',a,top-.181,.486,sz*.544,.517,0xf5f0de,0,{modern:true,neon:true})
+  for(const k of [-1,1]){
+   g.box(a+k*.168,1.147,.111,.049,.713,.119,0xd1b48a)
+   g.box(a+k*sz*.277,1.25,.095,sz*.35,.052,.091,0x9c8359)
+  }
+  g.box(a,top-.616,.268,sz-.146,.049,.124,j?0xa7e5ed:0x91baef,0,7)
+  for(let k=0;k<n;k++){
+   const s=a+sz*((k+.5)/n-.5)
+   g.box(s,top-.769,-depth+.086,.567,.041,.067,0xe4eedb,0,7)
+   if(k===0||k===n-1){
+    g.panel(s,1.192,-depth+.072,.712,.91,j?0x355886:0x617487)
+    for(let l=-1;l<=1;l++)g.panel(s,1.276+l*.119,-depth+.106,.411-.071*l,.024,0xf0e6cd,7)
+   }
+  }
   g.block(a,.102,sz+.107,.385,shop-.413,shop-.101,beam)
   g.block(a,.302,sz+.053,.08,shop-.391,shop-.353,neutral)
  }
@@ -162,6 +189,32 @@ export function opera633({f,base,h,opts}){
   g.block(x,.294,.066,.068,shop+.096,shop+.545,steel)
  }
  for(const [y,d] of [[.215,.051],[.492,.062]])g.box(-w*.1015,shop+y,.292,w*.659,.047,d,neutral)
+ // Layered gold curves behind the pale lobby rail. The graphic is a
+ // geometric interpretation, independent of any displayed poster.
+ for(let j=0;j<51;j++){
+  const P=i=>[-10.4+i*.341,shop+.979+.546*Math.sin(i*.154)*Math.cos(i*.215),.154]
+  const A=P(j),B=P(j+1)
+  g.bar(A,B,.042,.082,0xcb9c59,6)
+  if(j%2===0)g.box(A[0],A[1]-.279,.14,.154,.159,.049,0xd8a86a,0,6)
+ }
+ // Shallow scrolls in the crossed wave motif above the two shops.
+ for(const [x,y,scale] of [[-9.34,1.19,.76],[-6.38,1.16,.97],[-3.05,1.284,1.12],[-.041,1.11,.81],[3.09,1.38,.96]]){
+  const a=g.at(x,shop+y,.194)
+  for(const side of [-1,1]){
+   const pt=j=>{
+    const t=j*.237,r=.155+(16-j)*.0377
+    return [side*(.592+r*Math.cos(t)),r*.716*Math.sin(t)*scale,.08]
+   }
+   for(let k=0;k<16;k++)a.bar(pt(k),pt(k+1),.035,.041,0xe6c886,6)
+  }
+ }
+ for(const x of [-6.716,.571]){
+  const a=g.at(x,shop+.816,.12)
+  for(let i=0;i<24;i++){
+   const pt=j=>[3.673*(j/12-1),.77*(1-Math.abs(j/12-1))**2,.107]
+   a.bar(pt(i),pt(i+1),.065,.069,0xc9a25f,6)
+  }
+ }
  doubleFascia(g,w,lobby)
  const stair=(x,depth,span)=>{
   const low=g.hill(x,depth),rise=shop-low
@@ -169,6 +222,13 @@ export function opera633({f,base,h,opts}){
   stoneStair(g.at(x,low,depth),span,rise,depth,span>4)
  }
  stair(w*.345,9.3,5.65)
+ for(let j=0;j<8;j++){
+  const d=1.07+j*1.044,y=shop-(shop-g.hill(w*.345,9.3))*d/9.3
+  const a=g.at(w*.345+3.286,y,d)
+  a.pole(0,0,-.021,1.683,.046,0x5b4135,6)
+  lantern(a,0,1.254,0,.25)
+  if(j<7)a.bar([0,.211,0],[0,-.094,1.04],.063,.057,0xe2ae68,7)
+ }
  // Photo left has a smaller run; set deeper in and avoid the pedestrian lane.
  stair(-w*.391,4.65,2.55)
 }

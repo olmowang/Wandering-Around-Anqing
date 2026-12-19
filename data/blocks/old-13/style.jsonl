@@ -96,7 +96,7 @@
 {"id":"cb767872","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":190444103}
 {"id":"gb3767","h":8.9,"source":"gba","levels":3,"kind":"lane","seed":117217391}
 {"id":"oc-b2-0178","h":12.5,"source":"manual","levels":4,"kind":"block","seed":242799389}
-{"id":"oc-b2-0177","h":12.5,"source":"manual","levels":4,"kind":"block","seed":138211983}
+{"id":"oc-b2-0177","h":15.8,"source":"checked","levels":5,"kind":"block","seed":138211983}
 {"id":"oc-b2-0180","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":75534678}
 {"id":"oc-b2-0206","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":175494676}
 {"id":"gb3892","h":11.4,"source":"gba","levels":4,"kind":"lane","seed":49922338}

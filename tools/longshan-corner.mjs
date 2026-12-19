@@ -1,5 +1,6 @@
 // The west wall, upper parapet, and
 // both corners in the eastward view are controlled separately.
+import {facesInClear} from './frontage-space.mjs'
 import {Frame,H,rand,tint,PI,sin,cos,abs,min,max,iron,ink,jamb,plinth,silver,granite,sides,faces,ordinary,windows,fascia,coping,vent,pent,rails,sash,ac,shops,curves} from './street-walls.mjs'
 const edge=0xe5e1d7,blue=0x617e93,sand=0xd4c9b3,trim=0xa1998c
 export function bank({f,w,d,h,base,wall,roof,lv}){
@@ -158,7 +159,7 @@ export function atm({f,w,d,h,base,wall,roof}){
 // fronts. Its position is constrained by the side lane and the two returns.
 export function green({f,w,d,h,base,wall,roof}){
  const L=-w/2,R=w/2,F=d/2,B=-d/2,top=h-.49
- const x=L+8.68,z=F-7.827
+ const x=L+8.294,z=F-7.527
  const p=[[L,B],[L,z],[x,z],[x,F],[R,F],[R,B]]
  const fill=0x9eac89,deep=0x76876f,tile=0xb0ba97,soft=0xc4cbb1
  f.block(0,0,w,d,base,11.8,wall)
@@ -167,6 +168,25 @@ export function green({f,w,d,h,base,wall,roof}){
  for(let i=0;i<4;i++){
   const q=sides[i],front=i<=1
   const n=i%2===0?6:5
+  if(i===3){
+   // Bank-side return. The long aluminium ribbons and a faded green
+   // spandrel are visible behind the hedge from Longshan Road.
+   q.panel(0,top/2,.021,q.width,top,0x9b9f84)
+   const open=facesInClear(q,1.74)
+   // The first five storeys abut the lower wing. Its roof is clear of
+   // the upper ribbon windows but the shared wall has no glazing or AC.
+   for(let j=0;j<8;j++)for(const part of (j<5?open:[q])){
+    const y=1.91+j*3.543,m=Math.max(1,Math.round(part.width/2.97)),cell=part.width/m
+    part.box(0,y+1.48,.137,part.width,.153,.39,0xb8bca4)
+    for(let n=0;n<m;n++){
+     const x=(n+.5-m/2)*cell
+     sash(part,x,y,.12,cell-.176,1.81,3,0xd7d8cf,0x687678,{flat:true})
+     if((j+n*13)%9===1)ac(part,x+.366,y-1.177,.232)
+    }
+   }
+   q.box(0,top-.08,.143,q.width+.204,.24,.439,soft)
+   continue
+  }
   if(!front){
    ordinary(q,0,.62,top-.17,.029,q.width-.24,n,8,wall,1)
    q.box(0,top-.055,.118,q.width+.38,.318,.426,fill)
@@ -178,7 +198,13 @@ export function green({f,w,d,h,base,wall,roof}){
   q.box(0,10.589,.216,q.width+.194,.127,.61,fill)
   q.box(0,11.97,.079,q.width+.314,.387,.294,deep)
   let l=i===0?x:B,r=i===0?R:z,span=r-l,cols=Math.round(span/2.736)
-  const face0=i===0?q:q.at(0,0,0)
+  for(let k=0;k<n;k++){
+   const u=q.width*((k+.5)/n-.5),sw=q.width/n
+   sash(q,u,7.309,.183,sw-.239,1.233,5,0xd3d2c9,0x515c55,{flat:true})
+   if(i===1)for(let j=0;j<13;j++)q.box(u+sw*(j/13-.456),7.309,.397,.024,1.467,.04,iron)
+   if(i===0&&k>=2)for(let j=0;j<19;j++)q.panel(u,.29+j*.143,.242,sw-.204,.033,0x464745)
+  }
+  const face0=q
   for(let j=0;j<5;j++){
    const Y=13.579+j*3.519
    for(let k=0;k<cols;k++){
@@ -228,6 +254,20 @@ export function flats({f,w,d,h,lv,base,wall,roof,form}){
  for(let k of [l,r,u])ordinary(k,0,.185,end-.124,.017,k.width-.136,Math.round(k.width/3.573),lv,tint(wall,.925),side?0:1)
  shops(q,-w/2,w/2,langs,ground,side?[0x9c4f32,0x357080,0x69685c,0x743b35,0xb49758]:tower?[0x884131,0x583932,0xbb6031,0xb64b25]:[0xa86d53,0x603f34,0x455a5d,0x525852,0x812f23,0x898274,0xb78b68,0x334f61],tower?0:3)
  q.box(0,ground+.126,.436,w+.153,.262,1.157,ledge)
+ if(!side){
+  const labels=tower?['小 吃','百 货','鲜饮','零 食']:['鞋 帽','眼 镜','服 装','小 吃','日 用','糕 点','茶 饮']
+  for(let j=0;j<langs;j++){
+   const x=w*((j+.5)/langs-.5),cell=w/langs
+   const a=q.at(x,0,0)
+   if(j%4!==2)a.text(labels[j%labels.length],0,3.457,.55,cell*.638,.594,0xffedd5,0,{modern:true})
+   for(const k of [-1,1])a.box(k*.119,1.314,.318,.041,.671,.065,0xb2a088)
+   a.box(0,2.876,.234,cell-.34,.044,.084,0xffe7bd,0,7)
+   if(!tower&&j%3===0){
+    a.box(0,2.774,.563,cell-.129,.151,1.225,0x6c6053)
+    a.box(0,2.632,1.147,cell-.114,.194,.061,0x594739)
+   }
+  }
+ }
  const n=tower?4:side?6:16,s=(w-.325)/n
  const floor=(end-ground)/(lv-1)
  for(let j=1;j<lv;j++){
@@ -279,4 +319,37 @@ export function flats({f,w,d,h,lv,base,wall,roof,form}){
   pent(f,x,-d*.187,4.8,3.822,end,2.378,tint(wall,.937))
   if(j%2===0)f.pole(x+3.317,-d*.246,end,end+1.416,.825,0xb2b6ae,12)
  }
+}
+
+// The lower return to the bank has a continuous band of metal windows.
+// The raised corner with the recessed balconies has its own separate plan.
+export function mintWing({f,w,d,h,base,roof}){
+ const wall=0x99a682,cap=0xb5bfa0
+ f.block(0,0,w,d,base,h-.34,wall,roof)
+ for(const [j,q]of faces(f,w,d).entries()){
+  if(j===1)continue
+  const L=q.width,n=Math.max(3,Math.round(L/2.87))
+  if(j===0){
+   shops(q,-L/2,L/2,4,4.21,[0x424242,0x64594f,0x474a47,0x76736c])
+   q.box(0,3.918,.331,L,.927,.649,0xd4d3c7)
+   for(let i=0;i<4;i++){
+    const x=L*((i+.5)/4-.5)
+    q.box(x,1.647,.293,L*.224,3.087,.041,0x4e4d49)
+    for(let k=1;k<22;k++)q.panel(x,.115+k*.139,.326,L*.225,.022,0x393935)
+   }
+  }else ordinary(q,0,.01,4.11,.042,L-.153,n,1,wall)
+  for(let k=0;k<4;k++){
+   const y=5.644+k*3.028
+   for(let i=0;i<n;i++){
+    const x=L*((i+.5)/n-.5)
+    sash(q,x,y,.072,L/n-.105,1.379,3,0xd5d7cd,tint(0x4e5958,.85+.32*rand(i*17+k)),{flat:true})
+    if(!k)for(let t=-7;t<=7;t++)q.box(x+t*L/(n*15),y,.313,.029,1.57,.031,iron)
+    if(i%3===2&&k===2)ac(q,x,y-.993,.24)
+   }
+   q.box(0,y-.869,.112,L,.115,.348,cap)
+  }
+  q.box(0,h-.313,.123,L+.098,.312,.389,cap)
+ }
+ coping(f,w,d,h-.343,.412,cap)
+ vent(f,0,-.55,4.46,2.81,h-.321,.877)
 }

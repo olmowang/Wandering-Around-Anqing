@@ -1,3 +1,4 @@
+import {binjiang} from './longshan.js'
 import {indexedBounds} from './occlusion.js'
 import {riverStages,floodMargin} from './river.js'
 import {decodeShore,landDetail,bankTexture,coastalDistance} from './shore.js'
@@ -129,7 +130,7 @@ function renderRoads(rows,env,profile,sections){
  const b=new T.Color()
  for(let ri=0;ri<rows.length;ri++){
   const [id,name,type,width,lanes,one,raised,p]=rows[ri]
-  if(p.length<2||sections[ri])continue
+  if(p.length<2||sections[ri]||id===binjiang)continue
   const track=type==='rail',walk=type==='walk',run=type==='runway',taxi=type==='taxiway'
   const pts=roadAxis(rows[ri]),heights=env.grades[ri]
   if(pts.length<2)continue

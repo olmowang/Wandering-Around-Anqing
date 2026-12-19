@@ -1,3 +1,5 @@
+import {jinshengRise} from './jinsheng-grade.mjs'
+import {inLongshanRoad} from '../src/app/longshan.js'
 // 把可审阅的米制坐标、实数栅格和 WGS 84 矢量编译为浏览器需要的数据。
 // 几何、树和道路保留稳定编号，单个街区的文件名不决定渲染顺序。
 import assert from 'node:assert/strict'
@@ -108,7 +110,7 @@ function streets({ load, rows, folder, json, work }, sources) {
   json('fixture', {
     cross: groups.cross.filter(r => r.active).map(crossing),
     signals: groups.signals.map(r => [r.x, r.z, r.angle, r.width, r.road]),
-    lights: groups.lights.map(r => [r.x, r.z, r.angle, r.side, r.style]),
+    lights: groups.lights.filter(r=>!inLongshanRoad(r.x,r.z)).map(r => [r.x, r.z, r.angle, r.side, r.style]),
     roads: lighting
   })
   // 保留原始测量数值的精度书写，尤其是湖岸法线分量中的负零。
@@ -162,7 +164,11 @@ function objects({ load, rows, folder, site, work }) {
     assert.equal(bands.length, 4)
     return bands.map(byte)
   })))
+  // The south-facing sign, zebra crossing and the narrow commercial
+  // entrance occupy former inferred planting positions. Keep the other rows.
+  const cornerGaps=new Set([5450,5485,5486,5504,5278,5311,5312,3356,3357,3388,9768,9769,9813])
   const trees = ordered(folder('trees'), r => r[0], '树木')
+    .filter(([n,x,z])=>!cornerGaps.has(n)&&!inLongshanRoad(x,z))
   const woods = Buffer.alloc(trees.length * 8)
   for (const [i, [, x, z, h, type, tint, seed]] of trees.entries()) {
     assert([x, z, h].every(Number.isFinite) && h > 0)
@@ -219,7 +225,7 @@ function terrain({ load, rows, folder, json, site }) {
     assert.equal(values.length, w)
     for (const [i, y] of values.entries()) {
       assert(Number.isFinite(y) && y >= 0 && y * 10 === Math.round(y * 10))
-      bed.writeUInt16LE(Math.round(y * 10), 2 * (i + j * w))
+      bed.writeUInt16LE(Math.round((y + jinshengRise(axes.x[i],z)) * 10), 2 * (i + j * w))
     }
   }
   json('terrain', axes)

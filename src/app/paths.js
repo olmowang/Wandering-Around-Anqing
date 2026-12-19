@@ -54,7 +54,13 @@ export class Footway {
   return [x+cos(yaw)*lateral,feet+1.665,z+sin(yaw)*lateral,yaw]
  }
  pose(t=this.at,lateral=0,turn=this.heading*rad,lift=this.tilt*rad,ratio=1.6){
-  const [x,y,z,base]=this.frame(t,lateral),angle=base+turn
+  const [x,y,z,base]=this.frame(t,lateral)
+  if(this.id==='binjiang'){
+   const k=clamp((10-Math.abs(t-this.at))/7,0,1),w=k*k*(3-2*k)
+   turn-=92*rad*w
+   lift=clamp(lift-5*rad*w,-59*rad,70*rad)
+  }
+  const angle=base+turn
   // Face the upper carving on approach. Level the gaze once through the
   // gate so the downhill lane, stepped shopfronts and drainage are visible.
   if(this.id==='dao'){
