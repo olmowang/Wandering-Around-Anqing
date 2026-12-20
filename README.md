@@ -103,7 +103,7 @@ pnpm run preview
 
 ## 数据和许可
 
-**原创代码采用 [MIT](LICENSE)。** 独立原创的手绘几何与纹理由安庆江城漫游贡献者按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。使用、改编时保留署名，注明改动。完整场景含限非商业使用的数据。请按 [各图层的许可与出处](DATA-LICENSE.md) 使用。
+**项目有权授权的原创代码采用 [MITNC-1.0](LICENSE)。** 此前按 [MIT](https://github.com/olmowang/Wandering-Around-Anqing/blob/23452b375bf80dd3e03617234a6a652d3a384da3/LICENSE) 发布的版本仍按当时的许可使用。 独立原创的手绘几何与纹理由安庆江城漫游贡献者按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。使用、改编时保留署名，注明改动。完整场景含限非商业使用的数据。请按 [各图层的许可与出处](DATA-LICENSE.md) 使用。
 
 - 地图和派生矢量数据库使用 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 开放。见 [WGS 84 数据](data/landscape/odbl/geographic/)和[站内下载](https://anqing.54gov.com/credits/#download)。
 - [GlobalBuildingAtlas](https://github.com/zhu-xlab/GlobalBuildingAtlas#license-notice) 完整数据采用 CC BY-NC 4.0。其开放轮廓子集单列为 ODbL。补充来源包括 [CBMF](https://zenodo.org/records/18595960)、[CMAB](https://data.mendeley.com/datasets/b4t2wxhn2y/5)、[CNBH](https://zenodo.org/records/7064268)。
