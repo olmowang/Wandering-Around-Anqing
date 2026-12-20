@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "安庆江城漫游 · 可按街区协作的纯静态三维老城",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.13"
   },
