@@ -1,3 +1,8 @@
+import {exerciseCourt} from './bund-exercise.mjs'
+import {riversideArt,gardenSigns} from './bund-gallery.mjs'
+import {flights,stairLevel} from './bund-steps.mjs'
+import {spread as parkingWidth,pocketCuts,walkEdge,bundSlope} from './bund-slope.mjs'
+import {marketFronts,shopReach} from './bund-market.mjs'
 // Old-city bank. Sections and parapet shapes estimated from photographs.
 // The displaced terrain and the parapet on top are separate layers, including an actual open gallery.
 import {Mesh,read,save,out,H,clamp,mix,tint,blend,rotate,rand,ring2} from './geometry.mjs'
@@ -60,16 +65,6 @@ function link(x){
 }
 const jogs=[[-2896,4],[-2823,5.4],[-2732,3.2],[-2524.3,2.83],[-2504.8,2.79],[-2492.5,3.26],[-2408,4.52],[-2353.5,3.2],[-2327,3.41],[-2256,3.82],[-2206,3.18],[-2171,3.14],[-2074,4.52],[-1981,3.94],[-1910.35,4.85],[-1806.5,4.95],[-1777.75,6.1],[-1647.5,6.42],[-1546.5,3.87],[-1336,4.38],[-1314,3.28],[-1280,3.33],[-1250,3.33],[-1123,3.3],[-1043.4,4.5],[-961.7,3.33],[-901,3.42],[-721,4.42],[-642,3.36],[-598,3.15],[-511,3.69],[-349.8,3.13],[-213,4.32],[-84.1,4.81],[-6,3.66],[80,3.51]]
 const accessAt=(x,d=0)=>jogs.find(([s,w])=>abs(s-x)<w*.5+d)
-// Separate openings for the city-side stair landings and the tower service bridge.
-const flights=[]
-for(let [i,[x,w,type]] of gates.entries()){
- if(type==='nine'||type==='eight'||x===-2408)continue
- const sign=i%2?-1:1
- const p=x+sign*(w*.5+.68),k=p+sign*1.83,l=k+sign*7.57,r=l+sign*1.13
- const depth=min(1.82,...[p,k,(k+l)/2,l,r].map(x=>profile(x).inner-4.76))
- if(depth<1.32||between(r,.83))continue
- flights.push({x,sign,p,k,l,r,depth})
-}
 const lock=x=>x>=-2411.21&&x<=-2404.1
 const shopAt=x=>x>=-2404.1&&x< -2399.34
 const gap=(x,front)=>lock(x)||(!front&&shopAt(x))||(front?abs(x+835.06)<1.673||abs(x+2435.68)<1.13||(x>=-2443.111&&x< -2438.126):flights.some(({sign,k,p})=>(x-p)*sign>-.002&&(k-x)*sign>-.002))
@@ -82,7 +77,7 @@ const pumpWall=x=>westWall(x)||x>=-2436.81&&x< -2387.82&&!lock(x)
 const upperWall=x=>x>=-2639.32&&x< -2387.82
 const apronGate=x=>x>=-2423.3&&x<=-2394.4
 const openRail=[...flights.flatMap(({p,k})=>[p,k]),-836.733,-833.387,-2436.81,-2434.55,-2443.111,-2438.126,-2639.32,-2451.87,-2464.9,-2411.21,-2404.1,-2399.34,-2387.82]
-const edges=[...new Set([...cuts(),...openRail,-2410.26,...flights.flatMap(({l,r})=>[l,r]),...jogs.flatMap(([x,w])=>[x-w/2,x+w/2])])].sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>.009)
+const edges=[...new Set([...cuts(),...pocketCuts,-2938,-2745,-600,122,...openRail,-2410.26,...flights.flatMap(({l,r})=>[l,r]),...jogs.flatMap(([x,w])=>[x-w/2,x+w/2])])].sort((a,b)=>a-b).filter((x,i,a)=>!i||x-a[i-1]>.009)
 function vary(x){
  // Projection of the nine-berth ramp is slightly oblique to the quay.
  return clamp((16.1-abs(x+1647.5))/12.66,0,1)
@@ -114,16 +109,25 @@ function apron(a,b){
  const x=(a.x+b.x)*.5,height=profile(x),m=tileFor(x,0).mesh,u=tileFor(x,1).mesh,detail=tileFor(x,2).mesh
  const crossing=lock(x)||mouth(x),ship=link(x),yard=gatePier(x),stairs=accessAt(x)
  // City side of the embankment. Road margins remain almost level before the uphill strip.
- const verandah=q=>max(5.89,mix(q.inner-1.67,7.999,q.grass))
- const edge=q=>4.075*hypot(1,(axis(q.x+2)[1]-axis(q.x-2)[1])/4)
- ruled(m,a,b,edge,p=>p.path+.004,verandah,p=>p.path+.012,0xb9b2a6,9)
+ const verandah=walkEdge
+ const edge=q=>(4.075+parkingWidth(q.x))*hypot(1,(axis(q.x+2)[1]-axis(q.x-2)[1])/4)
+ const shops=shopReach(x)
+ if(parkingWidth(x)>0){
+  const start=p=>edge(p)-parkingWidth(p.x)-.004
+  ruled(m,a,b,start,p=>p.y+.158,edge,p=>p.y+.154,0x696a67)
+ }
+ ruled(m,a,b,edge,p=>p.path+.004,verandah,p=>p.path+.012,shops?0xb39a86:0xb9b2a6,9)
+ if(shops&&x> -610){
+  ribbon(u,a,b,p=>p.path+.019,p=>edge(p)+.433,0xa37457,.287,.027)
+  ribbon(u,a,b,p=>p.path+.021,p=>edge(p)+.727,0xc1995d,.155,.026)
+ }
  ruled(m,a,b,edge,p=>p.y-.25,edge,p=>p.path+.008,0x8f9086,1)
  ribbon(u,a,b,p=>p.path+.024,p=>edge(p)+.07,0xd0cabe,.149,.101)
- const clear=flightAt(x)||shopAt(x)
+ const clear=flightAt(x)||shopAt(x)||shopReach(x)
  const uphill=(q)=>crossing||yard||clear?q.path+.014:q.path+min(mix(1.66,3.281,q.grass),(q.inner-verandah(q))*.446)
  const roadEdge=q=>q.inner+.063
  if(crossing||yard||clear){
-  ruled(m,a,b,verandah,p=>p.path+.012,roadEdge,uphill,0xc8bca9,9)
+  ruled(m,a,b,verandah,p=>p.path+.012,roadEdge,uphill,shops?0xb9a18b:0xc8bca9,9)
   for(let p of [a,b]){
    if(!crossing&&!clear&&!yard)continue
    if(![...flights.flatMap(a=>[a.p,a.r]),...gates.flatMap(([u,w])=>[u-w*.5,u+w*.5]),-1788.75,-1766.75,-1658.35,-1636.65].some(u=>abs(u-p.x)<.006))continue
@@ -133,8 +137,21 @@ function apron(a,b){
  }else{
   ruled(m,a,b,verandah,p=>p.path+.012,roadEdge,uphill,0x727f4b,15,4)
   ribbon(u,a,b,p=>p.path+.076,verandah,0x998f80,.153,.186)
+  // The two planted banks opposite the temple have a much steeper
+  // green face than the open lawn by the piers. Keep every landing open.
+  if(x> -1371&&x< -946||x> -779&&x< -613){
+   const A=t=>p=>mix(verandah(p),p.inner,t)
+   const green=(p,t)=>mix(p.path+.719,p.crest-.416,t)
+   const leaf=(t,top)=>p=>green(p,t)+(top?.129:0)
+   ruled(u,a,b,A(.012),leaf(.012,false),A(.423),leaf(.296,true),0x597135,15,4)
+   ruled(u,a,b,A(.423),leaf(.296,true),A(.437),leaf(.577,false),0x434e29,15,4)
+   ruled(u,a,b,A(.437),leaf(.577,false),A(.764),leaf(.62,true),0x614d35,15,4)
+   ruled(u,a,b,A(.764),leaf(.62,true),A(.941),leaf(.983,false),0x394825,15,4)
+   ruled(u,a,b,A(.941),leaf(.983,false),A(1.014),leaf(1,true),0x485b32,15,4)
+   ruled(u,a,b,A(.012),p=>p.path+.09,A(.012),leaf(.012,false),0x726d60,10)
+  }
   if(height.grass>.5){
-   const knee=p=>edge(p)+.688
+   const knee=p=>verandah(p)-.354
    ribbon(u,a,b,p=>p.path+.219,knee,0x535e35,.924,.416,1)
    ribbon(u,a,b,p=>p.path+.435,knee,0x798249,.911,.065,1)
   }
@@ -341,7 +358,11 @@ function segment(x0,x1){
  for(let k=0;k<=n;k++){
   const x=x0+k*step
   abut(x,!k,k===n)
-  if(k>0)bay(profile(x-step),profile(x),index++)
+  if(k>0){
+   const a=profile(x-step),b=profile(x)
+   bay(a,b,index++)
+   if(x0> -545&&x1< -458)riversideArt(anchor,a,b,k-1)
+  }
  }
 }
 for(let [x,w,style] of gates){
@@ -446,14 +467,14 @@ for(let x of [-2430.73,-2413.776,-2390.721]){const c=profile(x);lamps.push([x,si
 
 
 // Stairs link the road to the high gallery along the wall. Catwalks at the doors are kept clear below.
-function stairsAt({x,sign,p:tail,k:x0,l,r,depth}){
- const q=profile(x),length=abs(l-x0)
+function stairsAt(stair){
+ const {x,sign,p:tail,k:x0,l,depth}=stair,length=abs(l-x0)
  const corners=(u,k,h)=>{
   const s=profile(u)
   return s.P(s.inner-.009-k,h)
  }
- const lo=profile(x0+sign*length).path+.075,hi=profile(x0).crest+.005,ht=hi-lo
- const n=ceil(ht/.163),d=length/n,t=ht/n,g=tileFor(x,1).mesh,detail=tileFor(x,2).mesh
+ const {lo,hi,n}=stairLevel(stair)
+ const d=length/n,t=(hi-lo)/n,g=tileFor(x,1).mesh,detail=tileFor(x,2).mesh
  g.set(0,0)
  const ht0=profile(tail).crest+.008
  const P=(u,d,h=0)=>corners(u,d,(u===tail?ht0:hi)+h)
@@ -481,11 +502,16 @@ function stairsAt({x,sign,p:tail,k:x0,l,r,depth}){
  }
 }
 for(let stair of flights)stairsAt(stair)
+marketFronts(anchor,flights)
+bundSlope(anchor,flightAt)
+gardenSigns(anchor)
+exerciseCourt(anchor,addTree)
 function chainPin(m,p){
  m.box(p[0],p[1]+.429,p[2],.151,.928,.164,0x81796c)
  m.box(p[0],p[1]+.944,p[2],.155,.118,.166,0x9b4931)
 }
 function hasChain(x){
+ if(x> -758.08&&x< -650.89)return false
  const a=profile(x),b=profile(x+2.95)
  return x<east-2.98&&abs(x+1.475+2424.8)>=31.66&&!accessAt(x+1.475,1.724)&&!a.garden&&!b.garden&&a.head-a.lip>=1.19&&b.head-b.lip>=1.19
 }

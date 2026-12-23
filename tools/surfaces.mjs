@@ -1,3 +1,4 @@
+import {westGround} from './west23-ground.mjs'
 import {schoolGrounds} from './school-grounds.mjs'
 import {Mesh,grid,H,out,read,triangles,polyArea,mix,clamp,tint,ring2} from './geometry.mjs'
 const {cos,sin,hypot,max,min,round,PI}=Math
@@ -152,7 +153,8 @@ for(const [x,z,a,w,ri,mode] of furn.cross){
  if(mode)quad(m,f,2.77,mode===2?0:-w*.237,.214,mode===2?w*.901:w*.437,.282,mark)
  m.set(0)
 }
-schoolGrounds({frame,batch,quad,square,path,arc,infield,oval})
+schoolGrounds({frame,batch,quad,square,path,arc,infield,oval,surface})
+westGround({frame,batch,surface,quad,path,square})
 const manifest=[]
 for(const o of surfaceMeshes.values()){
  if(!o.m.total)continue

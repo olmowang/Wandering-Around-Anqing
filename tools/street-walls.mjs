@@ -12,6 +12,14 @@ export function windows(f,x,lo,hi,z,w,cols,rows,c=0x748f9e,u=0,v=0){
  // A photocell grid with fading glass mullions, not a photographic texture.
  f.panel(x,(lo+hi)/2,z,w,hi-lo,c,15,quadUV(cols,rows,u,v))
 }
+// Use the glass material for a selected bay in a residential or mixed
+// block. Keep its picking ID and seed, then return to the masonry finish.
+export function curtain(f,...bay){
+ const style=f.m.s
+ f.m.s=(style&~15)|5
+ windows(f,...bay)
+ f.m.s=style
+}
 export function ordinary(f,x,lo,hi,z,w,n,j,c,base=1){
  f.panel(x,(lo+hi)*.5,z,w,hi-lo,c,0,quadUV(n,j,0,base))
 }

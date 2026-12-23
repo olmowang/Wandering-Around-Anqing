@@ -1,1 +1,5 @@
-{"id":"gb2944","h":15.1,"source":"gba","levels":5,"kind":"block","seed":118811012}
+{"id":"gb2944","h":23.67,"source":"checked","levels":6,"kind":"office","seed":118811012}
+{"id":"lh-tile","kind":"lane","seed":23120039,"h":8.52,"levels":2,"source":"manual"}
+{"id":"lh-computer","kind":"block","seed":23120040,"h":17.63,"levels":5,"source":"manual"}
+{"id":"lh-balconies-east","kind":"block","seed":23120043,"h":28.17,"levels":9,"source":"manual"}
+{"id":"lh-balconies-centre","kind":"block","seed":23120044,"h":27.72,"levels":9,"source":"manual"}

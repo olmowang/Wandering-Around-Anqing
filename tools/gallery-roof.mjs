@@ -25,7 +25,7 @@ export function galleryRoof(f,x,w,d){
   const u=(j%2?D:W)/2,v=(j%2?W:D)/2
   g.box(0,height-.132,v-.864,2*u-1.2,.245,.337,trim)
   g.box(0,height-.274,v-.864,2*u-1.34,.092,.179,0x88392a)
-  const node=(t,r)=>[(2*t-1)*u*(1-r),Y+h*r*(.886+.114*r)+.085*Math.pow(abs(2*t-1),6)*(1-r),(1-r)*v]
+  const node=(t,r)=>[(2*t-1)*u*(1-r),Y+h*r*(.886+.114*r)+(x===-1043.4?.493:.085)*Math.pow(abs(2*t-1),6)*(1-r),(1-r)*v]
   const N=6
   for(let i=0;i<N;i++){
    const q=i/N,s=(i+1)/N
@@ -34,6 +34,10 @@ export function galleryRoof(f,x,w,d){
     const L=l*.25,H=(l+1)*.25,P=(t,r)=>[u+(2*t-1)*u*(1-r),r*Math.hypot(v,h)]
     g.face([node(q,L),node(s,L),node(s,H),node(q,H)],slate,3,[P(q,L),P(s,L),P(s,H),P(q,H)])
    }
+  }
+  if(x===-1043.4){
+   const end=node(1,0)
+   g.beam(end,[end[0]+.103,end[1]+.391,end[2]+.087],.091,slate,7,1,.043,true)
   }
   for(let l=0;l<6;l++)g.beam(node(0,l/6),node(0,(l+1)/6),.104,0x454f54,7)
   for(let i=1;i<32;i++){

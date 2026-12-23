@@ -38,7 +38,10 @@ export function buildSections(env,rows,sections,group){
   const record=laneSections(paths,id,lanes)
   const {at,L}=sampleWay(path),med=env.dividers[key]
   const walkway=mode<=9,waterfront=mode===11,major=mode===12||mode===11
-  const shade=(one?-1:1)*((id==='w458969002'?16:id==='w458968998'?4:mode)*10+lanes)
+  // Different paving along Xiaosu Road without altering the two surveyed
+  // carriageway widths, levels, or the shared position of the divider.
+  const finish=id==='w138551446'||id==='w458969030'?18:id==='w458969002'?16:id==='w458968998'?4:mode
+  const shade=(one?-1:1)*(finish*10+lanes)
   const qing=id==='w1450146017',guohuo=id==='w1450146020',sipai=id==='w1450146019'
   const theatre=id==='w458969018',promenade=id==='w303897681'
   const longshan=isLongshan(id)
@@ -56,6 +59,9 @@ export function buildSections(env,rows,sections,group){
    const rim=width*.5-pinch
    let inside=dist?min(rim,dist*.5+.011):rim,outside=rim
    if(mode===10){inside+=1.03;outside-=.07}
+   // Along the west wall the space beside the outbound lane is the
+   // shop footway. The opposite edge opens into the parking strip.
+   if(id==='w330310437')outside-=1.035*clamp(min((s-399)/13,(683-s)/7),0,1)
    // On Renmin East the two mapped axes are only about 7.5 m apart.
    // Retain three lanes on either side and the crossings. Shorten the
    // outer asphalt to leave the setback before the existing tree line.
@@ -124,7 +130,9 @@ export function buildSections(env,rows,sections,group){
    }else{
     const verge=dual&&island>.67?1:0
     const rise=major?.141:mode===10?.126:.113
-    const leftCurb=hl*rise*(1-(join?.[2]||0)),rightCurb=hr*rise
+    // The western kerb drops across the school's vehicle ramp.
+    const ramp=id==='w313048439'?clamp((abs(s-1202.2)-4.9)/4,0,1):1
+    const leftCurb=hl*rise*(1-(join?.[2]||0)),rightCurb=hr*rise*ramp
     const a=join?inside+.007:max(inside+.007,l),b=max(outside+.007,r)
     // Two distinct strips meet at each curb. An almost flush ramp replaces
     // the upright stone near a crossing. A lowered edge closes the outermost apron.

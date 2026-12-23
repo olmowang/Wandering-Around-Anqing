@@ -1,3 +1,8 @@
+import {exerciseFloor} from './bund-exercise.mjs'
+import {flights,stairLevel} from './bund-steps.mjs'
+import {pocketCuts,walkOffset} from './bund-slope.mjs'
+import {yuhongTrail} from './west23-ground.mjs'
+import {walkYicheng} from './north23-axis.mjs'
 import {bankApproach,bookApproach,bookLane} from './renmin-places.mjs'
 import {street,chain,schoolApproach,westLane,courtLane,landingFloor} from './jin-streets.mjs'
 import {longshanAxis,bridgePoint,bridgeUV,bridgeWalk,bridgeOrigin,deckRise,deckSkew,deckHalf} from '../anqing-river/dist/app/longshan.js'
@@ -25,7 +30,7 @@ const route=(id,offset=0)=>{
  const walk=s=>{
   const [x,z]=at(s),[a,b]=at(s-1),[c,d]=at(s+1),u=typeof offset==='number'?offset:offset(s),l=hypot(c-a,d-b)||1
   const X=x-u*(d-b)/l,Z=z+u*(c-a)/l
-  let coarse=H(X,Z)+.123
+  let coarse=H(X,Z)+(id==='w138551446'?.286:.123)
   if(id==='w1450146018'&&s<28){
    const lo=stair.low+stair.rise*clamp((s-stair.foot)/(stair.end-stair.foot),0,1)
    coarse=mix(lo,coarse,s>16?clamp((s-23)/5,0,1):clamp((7.95-s)/4,0,1))
@@ -169,6 +174,40 @@ function renminEast(){
  return {...sample('renmindong','人民路 · 宜城路至棋盘山路','沿北侧人行道向东，经过湖心南路口和沿街商住楼。',east,19.94,end,47.5,0,3,.228,1.27,breaks),
   aliases:'人民路东段 孝肃路 湖心南路 棋盘山路'}
 }
+// On Huazhong West, the south side has the continuous apron. Leave the
+// furniture strip at 5.1 m clear and end west of the Qipanshan crossing.
+function huazhongWalk(){
+ const line=route('w458969028',6.44)
+ function way(s){
+  const [x,,z]=line(s)
+  return [x,H(x,z)+.254,z]
+ }
+ return {...sample('huazhong','华中西路 · 湖心南路到棋盘山路','沿南侧人行道往东走，经过北三巷和少年宫东路，在棋盘山路口看弧形阳台。',way,24,1040,532,-26.6,8.7,.267,1.84,[...line.stations,532.63]),
+  aliases:'华中路 华中西路北三巷 少年宫东路 湖心南路 棋盘山路'}
+}
+// A short walk from the shopfronts to the upper gallery. The sharp
+// turn at the top is inside the real break in the landward parapet.
+function ascend(){
+ const stair=flights.find(f=>f.x===-458&&f.sign===-1)
+ const {k,l,p,depth}=stair,{hi,lo}=stairLevel(stair)
+ const X=(k+p)*.5,rise=4.584
+ const A=profile(X),side=A.inner-depth*.5,mid=A.lip-A.w*.5
+ const path=s=>{
+  if(s>=X+rise)return top(s-rise)
+  if(s>=X)return A.P(mix(side,mid,(s-X)/rise),A.crest+.014)
+  const q=profile(s),t=clamp((s-l)/(k-l),0,1),u=clamp((s-l+4.15)/3.62,0,1)
+  const z=mix(5.246,q.inner-depth*.5,u)
+  const y=s<l?mix(q.path+.021,lo,u):mix(lo+.068,hi,t)
+  return q.P(z,y)
+ }
+ return {...sample('huajie','花木广场 · 拾级上堤','从花木铺前走上西侧石阶，穿过廊柱，沿堤顶往观江亭走。',path,-500,-381+rise,-474.55,-2,9,.212,.404,[l-4.15,l-.53,l,k,X,X+rise]),
+  aliases:'沿江东路 上堤楼梯 江岸 观江亭'}
+}
+function flowerWalk(x){
+ const q=profile(x)
+ const pinch=clamp(min((x+599)/5,(-x-583)/3),0,1)
+ return q.P(5.06-.495*pinch,q.path+.035)
+}
 export function paths(){
  return [
   sample('dao','倒扒狮步行街','从龙山路拾级上牌坊，沿缓坡走向国货街。',dao,1.9,dao.lengthM,2.1,0,9,.82,.895,[228,...dao.stations.slice(1,-1)]),
@@ -179,10 +218,34 @@ export function paths(){
   {...neighbourhood('xinhuali','劝业场 · 书店右巷','从小广场转向住宅，沿着书店的侧墙往里走。',bookLane(),23,9,.58),aliases:'书店右侧 住宅 书店旁巷'},
   sample('renmin','人民路步行街','沿步行街向东，经过劝业场旧址。',renmin,13,1125,312,0,2,2.87),
   renminEast(),
+  {...sample('minglun','四中后操场 · 明伦堂','在球场看明伦堂台基、东侧坡道和后排廊房。此处为模型视角。',s=>{
+   const x=-2619.875-s,z=2407.69-s*.099
+   return [x,H(x,z)+.216,z]
+  },0,42,2.25,52.35,6.5,.52,.74),aliases:'第四中学 文庙 操场 安庆四中'},
+  {...sample('huamu','沿江东路 · 花木广场','从迎江寺东侧往东走，沿堤下店面经过花木广场和上堤石阶。',flowerWalk,-958,116,-492,36,4,.234,1.335),aliases:'迎江花木广场 防洪墙 盆景 花鸟市场'},
+  {...sample('hepan','阳光花园外 · 江边健身场','沿江畔的铺砖平台走，经过柳树、双杠和健身器材。',x=>{
+   const p=profile(x),u=19.737
+   return p.P(u,exerciseFloor(p,u)+.012)
+  },-754,-652,-751.3,44,1,.778,1.154),aliases:'江滩公园 江边健身广场 双杠 器械'},
+  ascend(),
+  {...sample('huabi','花木广场 · 江堤画廊','沿临江一侧的柱廊看十六幅墙画。题材来自报道，画面为模型重新创作。',x=>{
+   const p=profile(x),d=p.lip+3.812
+   return p.P(d,parkY(p,d)+.174)
+  },-545,-458,-515.26,-62.4,1,.487,.917),aliases:'江滩公园 迎江花木广场 彩绘墙 长江大桥 轮渡 江豚'},
+  {...sample('jiangting','沿江东路 · 堤上亭廊','沿堤顶走过红柱攒尖亭和花架，一侧看江滩公园，一侧看沿江东路。',top,-640,116,-409,7,5,.43,1.56),aliases:'长江 堤顶 观景亭 江滩公园'},
+  {...sample('jiangxi','沿江西路 · 江堤西段','在西段堤顶看沿街住宅的封窗阳台和商铺，往东接近龙山路口。',top,-2938,-2701,-2890,-43,6,.39,1.27),aliases:'沿江西路 西门 龙山路'},
+  {...sample('matou','沿江中路 · 八九号码头','沿江堤内侧向东，经过八号、九号码头和宜城路口。',x=>{
+   const p=profile(x)
+   return p.P(walkOffset(x),p.path+.037)
+  },-2390,-1277,-1532,-48,12.6,.257,1.41,pocketCuts),aliases:'长江公安 八号码头 九号码头 滨江花园大厦 宜城路'},
+  walkYicheng(sample),
+  huazhongWalk(),
+  {...sample('xiaosu','孝肃路 · 建设路至宜城路','沿南侧人行道过建设路，经过市一院，到宜城路口看对面两座转角楼。',route('w138551446',6.526),674,1227,1065.7,-95.19,12.5,.282,1.25),aliases:'市第一人民医院 孝肃路院区 宇虹大厦 格林豪泰'},
   sample('waterfront','沿江路堤顶','从大堤上看振风塔和下游的桥。',top,-1613,-640,-1495,0,2,.51),
   sample('west','大南门江堤','往大南门走，点半圆露台，走进去看江。',top,-2701,-2414.5,-2479.6,22,-5.4,.67),
   sample('temple','迎江寺外','隔着沿江路看迎江寺，山门在街对面。',sidewalk,-1277,-958,-1140,-25,12,.49),
   sample('park','江滩公园','沿亲水步道向东，经过圆形小广场。',park,-605,95,-175,11,1,1.47),
+  yuhongTrail(sample),
   sample('qian','钱牌楼街','沿着老街向东，穿过建设路口的石牌坊。',routeQ,12.4,410.3,385.6,0,5,.624)
  ]
 }

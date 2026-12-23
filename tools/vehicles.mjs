@@ -1,3 +1,9 @@
+import {xiaosuPark} from './xiaosu-ground.mjs'
+import {embankmentCars} from './bund-slope.mjs'
+import {bundParking} from './bund-yards.mjs'
+import {westParking} from './west23-ground.mjs'
+import {northParking} from './north23-furniture.mjs'
+import {east23Parking} from './east23-ground.mjs'
 import {moziParking} from './mozi-layout.mjs'
 import {stationaryVehicles} from './renmin-layout.mjs'
 import {chain,schoolApproach,street,westLane,courtFrame,landingFloor} from './jin-streets.mjs'
@@ -238,4 +244,10 @@ for(const [u,s,n] of [[-10.48,126.88,3],[-10.905,161.56,4],[-11.276,184.51,4],[-
   park(x,H(x,z)+.219,z,atan2(dz,dx),pitch,i%2?6:7)
  }
 }
+westParking(stationary)
+northParking(park)
+bundParking(park)
+embankmentCars(park)
+east23Parking(park)
+xiaosuPark(park)
 appendFileSync(out+'vehicles.bin',Buffer.concat(parked))

@@ -47,7 +47,14 @@ verifyLayers(root,plan)
 const {links,packed}=packets(root,plan)
 const runtime=client(bundle(links))
 function encode(p,b){
- const a=zlib.gzipSync(b,{level:9})
+ // Short deflate blocks often fit the varying density of city meshes
+ // better. Keep the smaller lossless representation and check both
+ // decoders below, including the fallback on older phones.
+ let a=zlib.gzipSync(b,{level:9})
+ if(a.length>=4096){
+  const smaller=zlib.gzipSync(b,{level:9,memLevel:6})
+  if(smaller.length<a.length)a=smaller
+ }
  if(!b.equals(new Uint8Array(inflateLocal(Uint8Array.from(a).buffer)))||!b.equals(zlib.gunzipSync(a)))throw Error('corrupt '+p)
  max=Math.max(max,b.length)
  write(p,a);archives++

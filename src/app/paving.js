@@ -52,6 +52,8 @@ const materialCode=`
  vec3 tone=vec3(.22);
  float crumb=fine.r*.107+fine.g*.164+fine.b*.246+coarse.r*.174+coarse.g*.069;
  if(kind>=10.){
+  bool xiaosu=kind==18.;
+  if(xiaosu)kind=12.;
   bool divided=vSec.w>0.;
   bool slope=kind==16.;
   bool localWay=kind==13.||kind==14.||slope;
@@ -77,6 +79,25 @@ const materialCode=`
    float line=bandrep(v,.914,.006,av);
    vec3 cutstone=vec3(.441,.433,.402)*(1.-line*.47+coarse.r*.094);
    vec3 roadbase=mix(slab*block*(1.-joint*.455),cutstone,curb);
+   if(xiaosu&&u>0.&&!green&&vPos.x> -2034.){
+    // Short red and ochre bricks between Jianshe Road and the old
+    // hospital. Pale square slabs return at the hospital forecourt.
+    float red=smoothstep(-2033.,-2029.,vPos.x)*(1.-smoothstep(-1576.,-1566.,vPos.x));
+    float seam=0.,height=0.;
+    vec3 brick=paver(base,vec2(.112,.224),.5,.003,eps,seam,height);
+    vec3 clay=mix(vec3(.346,.159,.111),vec3(.493,.237,.169),.47+coarse.r);
+    float border=cutline(edge-.349,.126,aa);
+    vec3 course=mix(clay*brick*(1.-seam*.347),cutstone,border*.696);
+    roadbase=mix(roadbase,course,(1.-curb)*red);
+    high=mix(high,height,red);
+    // Two pale edge strokes bracket the intermittent parking strips.
+    if(vPos.x< -1643.&&edge<1.68){
+     float interval=bandrep(v+.17,13.731,3.213,av);
+     float lengthwise=cutline(edge-1.527,.042,aa)*interval;
+     float ends=bandrep(abs(mod(v+7.035,13.731)-6.8655)-3.213,13.731,.045,av)*cutline(edge-.906,.635,aa);
+     roadbase=mix(roadbase,vec3(.745,.705,.593),max(lengthwise,ends)*.762*paint*footY);
+    }
+   }
    if(kind==12.&&u>0.&&edge<3.3&&!green){
     float warning=cutline(edge-2.157,.157,aa);
     float studs=bandrep(edge-.006,.0605,.014,aa);
@@ -116,6 +137,58 @@ const materialCode=`
     if(centreJoin)yellow=max(yellow,cutline(edge+.131,.068,aa));
     else white=max(white,cutline(edge+.319,.065,aa));
    }
+   if(kind==11.&&vPos.y>2685.&&vPos.x> -2940.&&vPos.x<126.){
+    // Waterfront. Keep the two moving lanes continuous. Coach bays
+    // and bicycle guidance are keyed to the riverside way stations.
+    float lon=vPos.x;
+    float verge=halfW-u;
+    float tangent=max(.009,av);
+    bool westEnd=lon< -2744.;
+    if(westEnd&&u>0.){
+     white=max(white,cutline(verge-1.332,.067,aa)*bandrep(v-2.457,5.77,1.133,av));
+    }
+    // The two north-side waiting areas face the planted dyke.
+    bool stops=lon> -1338.&&lon< -1262.&&vPos.y<2988.7;
+    if(stops&&u>0.){
+     float delta=min(abs(lon+1317.7),abs(lon+1281.));
+     float edgeLine=cutline(verge-2.527,.074,aa)*cutline(delta,12.253,tangent);
+     float cap=cutline(delta-12.213,.079,tangent)*cutline(verge-1.369,1.189,aa);
+     float saw=abs(fract((delta-12.179)/2.68)-.5)*4.24;
+     float zig=cutline(verge-.287-saw,.109,aa+tangent)*cutline(delta-14.869,2.678,tangent);
+     yellow=max(yellow,max(zig,edgeLine));
+     white=max(white,cap);
+    }
+    // A faded directional arrow in each approach lane. Do not extend
+    // beyond the stop line into the pedestrian crossings.
+    if(abs(lon+1559.)<51.&&vPos.y>2988.&&vPos.y<3003.){
+     bool eastbound=vPos.y>2994.06+.052*(-1559.-lon);
+     float dy=eastbound?lon+1591.213:-1527.134-lon;
+     float dx=abs(abs(u)-halfW*.499);
+     float shaft=cutline(dx,.135,aa)*cutline(dy+.636,1.611,tangent);
+     float arrow=(1.-smoothstep(.002,.015+aa+tangent,dx-(2.305-dy)*.356))*cutline(dy-1.474,.837,tangent);
+     white=max(white,max(shaft,arrow));
+    }
+    if(!westEnd&&u>0.&&verge<1.78&&(lon> -800.||lon> -1687.&&lon< -1344.&&!stops)){
+     // Broken outer stripe and compact bicycle symbol.
+     float a=mod(v+5.741,73.5)-36.75,b=verge-.888;
+     float rims=cutline(length(vec2(abs(a)-.69,b))-.297,.049,max(tangent,aa));
+     float frame=cutline(abs(b)+.719*abs(a)-.419,.066,aa+tangent)*cutline(a,.583,tangent);
+     float handle=cutline(a-.588,.061,tangent)*cutline(b,.356,aa);
+     float badge=max(rims,max(frame,handle));
+     white=max(white,max(badge,bandrep(v,7.67,2.34,av)*cutline(verge-1.579,.062,aa)));
+    }
+   }
+   if(xiaosu&&vPos.x> -1891.&&vPos.x< -1614.){
+    // Straight and branching arrows on the two approaches to Jianshe.
+    float direction=vPos.y<2292.39+(vPos.x+1781.)*.109?-1.:1.;
+    float lon=direction*(vPos.x+1781.)+33.17;
+    float sid=u-.149;
+    float cap=1.-smoothstep(.0,.024+aa,abs(sid)-(2.526-lon)*.457);
+    float arrow=max(cutline(sid,.123,aa)*cutline(lon+.717,1.939,av),cap*cutline(lon-1.806,.747,av));
+    float branch=cutline(lon-.071-abs(sid)*.622,.138,aa+av)*cutline(sid,.97,aa);
+    float tip=1.-smoothstep(-aa,aa,max(abs(lon-.785)-.388*(1.583-abs(sid)),.791-abs(sid)));
+    white=max(white,max(arrow,max(branch,tip)));
+   }
    if(kind==17.){
     // Paired one-way meshes meet on the double yellow centreline. The
     // underpass has a solid parking boundary and transverse bay ends.
@@ -128,6 +201,17 @@ const materialCode=`
     white=mix(white,max(dashed,max(divider,endMark)),bays);
     yellow=cutline(u+halfW-.195,.07,aa);
     mark=max(mark,bays);
+    // Cross-hatched yellow keep-clear area outside the Fourth School.
+    if(vPos.y>2467.&&vPos.y<2483.){
+     vec2 off=vPos-vec2(-2591.045,2474.6);
+     vec2 p=vec2(dot(off,vec2(.915116,.40319)),dot(off,vec2(-.40319,.915116)));
+     vec2 limits=abs(p)-vec2(2.235,5.89);
+     float e=max(limits.x,limits.y),f=max(aa,av);
+     float inside=1.-smoothstep(-f,f,e);
+     float grid=max(bandrep(p.x+p.y,1.754,.066,f),bandrep(p.x-p.y,1.754,.066,f));
+     yellow=max(yellow,max(inside*grid,cutline(e,.093,f)));
+     white*=1.-inside;
+    }
     // The southbound carriageway ends at the floodwall. Its outer
     // lane turns right and its inner lane turns left along the river.
     if(s>194.&&s<233.&&dot(vPos-vec2(-2644.008,2640.61),vec2(.95668,.29114))< -1.81){

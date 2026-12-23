@@ -14,9 +14,9 @@
 {"id":"gb3240","h":17.2,"source":"paired","levels":6,"kind":"block","seed":249820999}
 {"id":"oc-a1-0023","h":12.5,"source":"manual","levels":4,"kind":"block","seed":17822445}
 {"id":"oc-a1-0024","h":12.5,"source":"manual","levels":4,"kind":"block","seed":193456788}
-{"id":"gb3396","h":14.8,"source":"gba","levels":4,"kind":"office","seed":171146096}
+{"id":"gb3396","h":16.3,"source":"manual","levels":5,"kind":"block","seed":171146096}
 {"id":"gb3289","h":20.6,"source":"paired","levels":6,"kind":"block","seed":92269777}
-{"id":"oc-b1-0147","h":12.5,"source":"manual","levels":4,"kind":"block","seed":158271630}
+{"id":"oc-b1-0147","h":7.79,"source":"manual","levels":2,"kind":"block","seed":158271630}
 {"id":"lane-forewest","h":14.43,"source":"manual","levels":4,"kind":"office","seed":218738917}
 {"id":"oc-b1-0144","h":12.5,"source":"manual","levels":4,"kind":"block","seed":12396057}
 {"id":"oc-b1-0133","h":9.5,"source":"manual","levels":3,"kind":"block","seed":108784160}
@@ -32,3 +32,7 @@
 {"id":"oc-b1-0142","h":15.6,"source":"manual","levels":5,"kind":"block","seed":31578832}
 {"id":"oc-b1-0141","h":15.6,"source":"manual","levels":5,"kind":"block","seed":216877317}
 {"id":"oc-b1-0140","h":15.6,"source":"manual","levels":5,"kind":"block","seed":4390414}
+{"id":"sifang-fruit-row","h":7.16,"source":"manual","levels":2,"kind":"lane","seed":143304864}
+{"id":"guanyue-hospital-entry","h":21.56,"source":"manual","levels":6,"kind":"office","seed":63697769}
+{"id":"guanyue-hospital-clinic","h":14.42,"source":"manual","levels":4,"kind":"office","seed":207733117}
+{"id":"guanyue-eye-row","h":16.7,"source":"manual","levels":5,"kind":"office","seed":80176504}

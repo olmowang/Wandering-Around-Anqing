@@ -15,6 +15,29 @@ function samples(path,make){
 const ramp=(s,from,to)=>Math.max(0,Math.min(1,(s-from)/(to-from)))
 export function fitFrontage(row){
  const {osm,path,section}=row
+ const localPaint={
+  w336607449:[130,5260],w392598908:[10370,13500],w392598912:[6650,8410]
+ }[osm]
+ if(localPaint&&section){
+  const [from,to]=localPaint
+  return {...row,section:[section[0],section[1].map(r=>
+   r[0]>=from&&r[0]<=to?[r[0],r[1],r[2],r[3]%121]:r)]}
+ }
+ if(osm==='w330310437'){
+  // The south stretch has a dashed centre and a separate parking edge.
+  // Preserve the western sidewalk and its existing crosswalk ramps.
+  return {...row,section:[section[0],section[1].map(r=>{
+   const [s,,right,weight]=r
+   if(s<4200||s>6767)return r
+   return [s,82,right,weight%11]
+  })]}
+ }
+ if(osm==='w458969008'){
+  // The stair portal is at a different grade. Stop this courtyard lane
+  // on the inner side of the wall instead of drawing asphalt through it.
+  const trimmed=[...path.slice(0,-1),[-2899.3,2409.0]]
+  return {...row,path:trimmed,section:[14,samples(trimmed,d=>[Math.round(d*10),66,66,120])]}
+ }
  if(osm==='w458969026'){
   // The old anonymous spur went through the bank for 46 m. Leave the
   // northern approach clear of its rear wall and the south forecourt open.

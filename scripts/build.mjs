@@ -7,6 +7,7 @@ import {hydrateLandscape} from './landscape.mjs'
 import {hydrateBlocks} from './blocks.mjs'
 import {buildGeometry} from './geometry.mjs'
 import {verifyOutput} from './budget.mjs'
+import {verifyWalks} from './walks.mjs'
 import {credits} from './credits.mjs'
 import {fillPage} from './prompt.mjs'
 
@@ -32,6 +33,7 @@ function bake(){
 function publishLocal(){
  const generated=join(stage,'packed/dist')
  const output=read(join(stage,'checks/release-assets.json'))
+ verifyWalks(read(join(source,'data/paths.json')),output.files)
  verifyOutput(generated,output)
  const prev=join(stage,'previous')
  if(existsSync(out)){

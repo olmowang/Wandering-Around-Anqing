@@ -3,13 +3,13 @@
 {"id":"gb4010","h":7.4,"source":"gba","levels":2,"kind":"lane","seed":226960013}
 {"id":"gb4030","h":16.1,"source":"paired","levels":5,"kind":"block","seed":165901816}
 {"id":"gb4104","h":18.8,"source":"paired","levels":6,"kind":"block","seed":58359736}
-{"id":"gb4158","h":8.2,"source":"gba","levels":3,"kind":"lane","seed":31763975}
+{"id":"gb4158","h":20.8,"source":"manual","levels":6,"kind":"block","seed":31763975}
 {"id":"gb4156","h":10.5,"source":"gba","levels":3,"kind":"lane","seed":69978806}
 {"id":"gb4072","h":10.7,"source":"gba","levels":3,"kind":"lane","seed":263504644}
 {"id":"gb4145","h":7.4,"source":"gba","levels":2,"kind":"lane","seed":49034687}
 {"id":"gb4079","h":8,"source":"gba","levels":3,"kind":"lane","seed":237612041}
 {"id":"gb4159","h":10,"source":"gba","levels":3,"kind":"lane","seed":239362099}
-{"id":"gb4379","h":8.9,"source":"gba","levels":3,"kind":"lane","seed":90651607}
+{"id":"gb4379","h":22.7,"source":"manual","levels":7,"kind":"block","seed":90651607}
 {"id":"gb4220","h":19.7,"source":"paired","levels":6,"kind":"block","seed":109082399}
 {"id":"gb4252","h":15.6,"source":"checked","levels":5,"kind":"block","seed":167421122}
 {"id":"oc-c1-0446","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":90673949}
@@ -17,7 +17,7 @@
 {"id":"oc-c1-0444","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":56852807}
 {"id":"oc-c1-0403","h":12.5,"source":"manual","levels":4,"kind":"block","seed":18593661}
 {"id":"cb766201","h":14,"source":"cbmf","levels":5,"kind":"block","seed":47264173}
-{"id":"oc-c1-0402","h":12.5,"source":"manual","levels":4,"kind":"block","seed":244785905}
+{"id":"oc-c1-0402","h":19.3,"source":"manual","levels":6,"kind":"block","seed":244785905}
 {"id":"gb4454","h":5.8,"source":"gba","levels":2,"kind":"lane","seed":209121534}
 {"id":"oc-c1-0445","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":16813724}
 {"id":"gb4360","h":15.6,"source":"checked","levels":5,"kind":"block","seed":53142660}
@@ -35,3 +35,10 @@
 {"id":"cb767329","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":250531570}
 {"id":"gb3937","h":11.2,"source":"gba","levels":4,"kind":"lane","seed":9278195}
 {"id":"gb3917","h":14.4,"source":"paired","levels":5,"kind":"block","seed":101843309}
+{"id":"yuhong-wall-north","h":7.1,"source":"manual","levels":1,"kind":"lane","seed":195925171}
+{"id":"yuhong-wall-garden","h":7.5,"source":"manual","levels":1,"kind":"lane","seed":190329919}
+{"id":"sifang-east-corner","h":7.44,"source":"manual","levels":2,"kind":"lane","seed":115376971}
+{"id":"sifang-east-arcade","h":6.93,"source":"manual","levels":2,"kind":"lane","seed":103502001}
+{"id":"sifang-glass-rail","h":7.07,"source":"manual","levels":2,"kind":"lane","seed":69045943}
+{"id":"sifang-arch-south","h":7.4,"source":"manual","levels":2,"kind":"lane","seed":2174477}
+{"id":"sifang-arch-north","h":7.08,"source":"manual","levels":2,"kind":"lane","seed":45696711}

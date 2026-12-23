@@ -66,3 +66,12 @@ export function facesInClear(q,depth=2.24,minWidth=1.35){
   return t
  })
 }
+
+export function insidePlan(ring,x,z){
+ let inside=false
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const [a,b]=ring[i],[u,v]=ring[j]
+  if((b>z)!==(v>z)&&x<a+(z-b)*(u-a)/(v-b))inside=!inside
+ }
+ return inside
+}

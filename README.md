@@ -12,6 +12,10 @@
 
 搜索“高琦小学”“墨子巷口”“天桥”或“劝业场”，选择带“街景视角”的结果，可直接进入相应路段。沿街细化的依据、年代和未核实范围见[街景核对记录](docs/longshan-qingjie-renmin-field-review.md)及[早期补丁索引](docs/street-patch-index.md)。
 
+从[四中校门](https://anqing.54gov.com/?walk=longshan&step=575,0,116.564,4&time=sun)看龙山路的坡口，或到[后操场看明伦堂](https://anqing.54gov.com/?walk=minglun&time=sun)。江边可以从[花木铺前拾级上堤](https://anqing.54gov.com/?walk=huajie&time=sun)，也可走近[堤外的十六幅彩绘](https://anqing.54gov.com/?walk=huabi&time=sun)、[柳树下的健身场](https://anqing.54gov.com/?walk=hepan&time=sun)和[八号、九号码头对街](https://anqing.54gov.com/?walk=matou&time=sun)。
+
+分区核对记录可查阅[四中和沿江路](docs/river-fourth-review.md)、[江花小区至棋盘山路口](docs/east23-river-review.md)、[孝肃路东段](docs/xiaosu23-review.md)、[玉虹街和四方城](docs/west23-review.md)、[菱湖南路和宜城路](docs/north23-review.md)、[华中西路和湖心南路](docs/east23-review.md)。各段取自不同年代的影像，步行线用于浏览模型。
+
 ## 在本机打开
 
 使用 Node.js 24、pnpm 11.25.0 和能以 `c++` 命令运行的 C++17 编译器（Linux 的 GCC 或 macOS 的 Clang）。版本见 [Node 版本文件](.node-version)和 [package.json](package.json)。原生程序仅在构建时计算建筑遮蔽，浏览器无需安装插件。Windows 可在 WSL 中构建。

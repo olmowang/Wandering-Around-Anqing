@@ -55,7 +55,7 @@
 {"id":"cm7906","h":13.1,"source":"cmab","levels":3,"kind":"office","seed":155424826}
 {"id":"oc-d4-0923","h":15.6,"source":"manual","levels":5,"kind":"block","seed":142016411}
 {"id":"gb5544","h":5.2,"source":"gba","levels":2,"kind":"lane","seed":195141218}
-{"id":"cm7901","h":16.2,"source":"cmab","levels":5,"kind":"block","seed":134892888}
+{"id":"cm7901","h":49.9,"source":"manual","levels":16,"kind":"tower","seed":134892888}
 {"id":"oc-d4-0900","h":12.5,"source":"manual","levels":4,"kind":"block","seed":149555490}
 {"id":"qaG03-132","h":8.2,"source":"manual","levels":3,"kind":"lane","seed":251591253}
 {"id":"qaG03-128","h":8.7,"source":"manual","levels":3,"kind":"lane","seed":38649742}
@@ -78,9 +78,9 @@
 {"id":"cb763188","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":206948851}
 {"id":"cm8255","h":10.8,"source":"cmab","levels":3,"kind":"lane","seed":267930953}
 {"id":"oc-d4-0920","h":15.6,"source":"manual","levels":5,"kind":"block","seed":141154710}
-{"id":"cb763102","h":24.7,"source":"cbmf","levels":8,"kind":"block","seed":109418297}
+{"id":"cb763102","h":33.44,"source":"manual","levels":9,"kind":"office","seed":109418297}
 {"id":"cb763150","h":14.1,"source":"cbmf","levels":5,"kind":"block","seed":107040589}
-{"id":"gb5595","h":6.3,"source":"gba","levels":2,"kind":"lane","seed":86146565}
+{"id":"gb5595","h":50.85,"source":"manual","levels":16,"kind":"tower","seed":86146565}
 {"id":"gb5598","h":15.5,"source":"cnbh","levels":5,"kind":"block","seed":226170803}
 {"id":"oc-d4-0933","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":22221167}
 {"id":"oc-d4-0908","h":9.5,"source":"manual","levels":3,"kind":"block","seed":222397027}
@@ -88,9 +88,9 @@
 {"id":"cb763121","h":14.4,"source":"cbmf","levels":5,"kind":"block","seed":148364307}
 {"id":"oc-d4-0936","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":181822384}
 {"id":"cb763118","h":15.8,"source":"cbmf","levels":5,"kind":"block","seed":152384463}
-{"id":"qaG03-105","h":9.3,"source":"manual","levels":3,"kind":"lane","seed":135835012}
-{"id":"cb763024","h":15.6,"source":"checked","levels":5,"kind":"block","seed":103511401}
+{"id":"qaG03-105","h":17.2,"source":"manual","levels":4,"kind":"office","seed":135835012}
+{"id":"cb763024","h":20.49,"source":"manual","levels":5,"kind":"office","seed":103511401}
 {"id":"oc-d4-0934","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":120205513}
-{"id":"oc-d4-0906","h":12.5,"source":"manual","levels":4,"kind":"block","seed":264474762}
+{"id":"oc-d4-0906","h":14.68,"source":"manual","levels":4,"kind":"block","seed":264474762}
 {"id":"oc-d4-0907","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":267635701}
 {"id":"oc-d4-0909","h":9.5,"source":"manual","levels":3,"kind":"block","seed":17593643}

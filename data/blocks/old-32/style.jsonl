@@ -53,3 +53,6 @@
 {"id":"cb369129","h":31.6,"source":"cbmf","levels":10,"kind":"tower","seed":98847343}
 {"id":"cb369127","h":15.4,"source":"cbmf","levels":5,"kind":"block","seed":4607889}
 {"id":"cb369081","h":8.2,"source":"cbmf","levels":3,"kind":"lane","seed":264228266}
+{"id":"dekuan-bus-stop","h":15.67,"source":"manual","levels":5,"kind":"block","seed":94117081}
+{"id":"dekuan-east-shops","h":13.92,"source":"manual","levels":4,"kind":"block","seed":163552596}
+{"id":"dekuan-beizheng-corner","h":15.3,"source":"manual","levels":4,"kind":"office","seed":246449335}

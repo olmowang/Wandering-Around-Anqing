@@ -10,11 +10,9 @@ const paint={
 // and a solid guard panel below the rail. It reads clearly in oblique light.
 export function classroom({f,h,w,d,base,lv,opts,seed}){
  const {school:k,stair=0,compact=false,whiteGallery=false}=opts
- // 2026 Longshan Road entrance view: pale slabs and nearly continuous recessed
- // openings on the five-storey north hall. Unseen faces retain the existing
- // generic window positions, with their palette inferred from the same shell.
- const [rear,balcony,wall,cream,glass,roof]=whiteGallery
-  ?[0xe1e0d8,0xe0e0d8,0xcecec6,0xeeede7,0x4c5b5d,0x858580]
+ // The Longshan gate photo shows a rose gallery with pale horizontal bands.
+ const [rear,balcony,wall,cream,glass,roof]=opts.rose
+  ?[0xc5827c,0xb86763,0xbc7872,0xeaded3,0x495a60,0x817776]
   :paint[k]
  const roofY=h-.47,lo=.341,maxD=compact?1.35:2.043
  const D=d-maxD,pitch=(roofY-lo)/lv
@@ -48,8 +46,8 @@ export function classroom({f,h,w,d,base,lv,opts,seed}){
   }
  }
  for(let j=0;j<=n;j++){
-  A.block((j-n*.5)*p,maxD-.107,.327,.468,.035,roofY+.217,k===4&&!whiteGallery?0xd98c8b:cream)
-  if(k===4)A.block((j-n*.5)*p,maxD+.134,.102,.053,.061,roofY+.227,cream)
+  A.block((j-n*.5)*p,maxD-.107,.327,.468,.035,roofY+.217,opts.rose?wall:k===4?0xd98c8b:cream)
+  if(k===4&&!opts.rose)A.block((j-n*.5)*p,maxD+.134,.102,.053,.061,roofY+.227,cream)
  }
  // Window rows on the opposing classroom side remain visible from the next street.
  const cols=max(2,round(w/3.836))
@@ -66,6 +64,14 @@ export function classroom({f,h,w,d,base,lv,opts,seed}){
   q.box(0,1.38,.057,D,2.667,.181,tint(wall,.838))
   q.block(-sgn*(D+maxD)/2,.005,maxD,.341,base,h-.21,wall)
   q.block(0,.018,D,.12,2.72,roofY,wall)
+  if(opts.rose&&sgn===1)for(let j=0;j<lv;j++){
+   const y=j*pitch+.31
+   q.box(0,y,.111,D+.108,.191,.316,cream)
+   if(j>0){
+    q.box(-D*.317,y+2.54,.457,2.916,.109,1.098,0x545853)
+    q.panel(-D*.317,y+2.44,1.019,2.908,.137,0x4d5050)
+   }
+  }
   const byGate=k===1&&Math.abs(f.x+2600)<2&&sgn===1
   if(byGate){
    q.block(0,.099,D-.29,.153,base,h+.48,0x994d38)
@@ -116,22 +122,6 @@ export function classroom({f,h,w,d,base,lv,opts,seed}){
   if(w>22)pent(f,-w*.312,-d*.124,6.04,3.821,roofY+.182,2.16,wall)
   if(w>50)pent(f,w*.309,-d*.132,5.618,3.931,roofY+.182,2.06,wall)
  }
-}
-export function porter({f,h,w,d,base}){
- const wall=0xb7a78b,marble=0x614d43
- f.block(0,0,w,d,base,h-.3,wall)
- const [q,b,c,e]=faces(f,w,d)
- for(let t of [b,c,e]){
-  windows(t,0,1.173,2.608,.041,t.width*.641,4,2,0x526469)
- }
- q.panel(0,1.349,.053,w-.263,2.52,marble)
- q.text('安徽省',0,1.863,.113,2.002,.443,0xf7cc7c,0,{edge:true})
- q.text('安庆市第四中学',0,1.181,.113,5.345,.595,0xf9cc71,0,{edge:true})
- q.block(0,.413,w-.115,.633,-.295,.416,0x593c37)
- for(let i=-6;i<=6;i++){
-  q.box(i*.462,.535,.419,.525,.49+rand(i+131)*.215,.648,tint(0x516530,.829+rand(i)*.422))
- }
- f.box(0,h-.169,0,w+.292,.378,d+.331,0xc2b598)
 }
 export function languages({f,w,d,h,base,wall,roof}){
  const col=0xd9d7cb,out=0xe8e5d9,green=0x4c726b

@@ -46,3 +46,4 @@
 {"kind":"route","id":"gb4883","order":1900,"values":{"group":"renmin-east","name":"gb4883","frame":[-1801.371,2498.397,1.890406],"w":65.842,"d":68.324,"form":"avenueHouse","opts":{"tone":"yard","front":[6,7]}}}
 {"kind":"route","id":"oc-c3-0640","order":1903,"values":{"group":"renmin-east","name":"oc-c3-0640","frame":[-1756.394,2593.028,-2.844713],"w":19.662,"d":10.847,"form":"avenueHouse","opts":{"tone":"plain","front":[1]}}}
 {"kind":"route","id":"oc-c3-0571","order":2284,"values":{"group":"renmin-returns","name":"oc-c3-0571","frame":[-1962.595,2419.107,-1.318005],"w":93.829,"d":59.782,"form":"avenueHouse","opts":{"tone":"annex","front":[]}}}
+{"kind":"route","id":"oc-c3-0605","order":23942,"values":{"group":"xiaosu23-flat","name":"oc-c3-0605","frame":[-1695.463,2348.673,0.169828],"w":16.875,"d":7.941,"form":"xsRow","opts":{"style":"flat","front":[],"wall":11772810}}}

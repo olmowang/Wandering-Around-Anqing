@@ -3,7 +3,8 @@ import {PI,TAU,cos,sin,mix,abs,max,min,ceil,round,step,clamp,rand,hypot,sqrt,rec
 export function roof(f,w,d,rise,o={}){
  const {tile=0x555551,under=0x392c28,edge=tint(tile,1.12),hip=0,turn=.4,end=0xeee5cf,thick=.22,ornament=1,light=0,crest=.18,open=false,brackets=false,rib=0,straight=false,ridge=true}=o
  const n=f.hi?12:f.med?8:4,layers=f.hi?6:f.med?4:2
- const pitch=(u,v)=>rise*(straight?v:v*(.473+.527*v))+turn*abs(u)**5*(.92-v*.24)
+ const camber=o.camber??.527
+ const pitch=(u,v)=>rise*(straight?v:v*(1-camber+camber*v))+turn*abs(u)**5*(.92-v*.24)
  const span=.5*w,run=.5*d,over=min(hip,w*.463),slant=hypot(run,rise)
  const xy=(u,v,s)=>[u*(span-over*v),pitch(u,v),s*run*(1-v)]
  for(let s of [-1,1]){

@@ -1,3 +1,8 @@
+import {xiaosuGround} from './xiaosu-ground.mjs'
+import {bundYards} from './bund-yards.mjs'
+import {minglunTerrace} from './minglun.mjs'
+import {northGround} from './north23-ground.mjs'
+import {east23Ground} from './east23-ground.mjs'
 import {riverJunction} from './river-junction.mjs'
 import {shrubbery} from './planting.mjs'
 import {renminGrounds} from './renmin-grounds.mjs'
@@ -83,11 +88,16 @@ schoolStreet(groups.get('-2496,1872').m)
 qingPassages(groups.get('-2496,2496').m)
 bankPlaza(new Frame({mesh:groups.get('-2496,2496').m,lod:2}))
 renminGrounds(groups)
+minglunTerrace(groups.get('-2496,2496').m)
+northGround(groups)
+bundYards(groups)
+east23Ground(groups)
+xiaosuGround(groups)
 const tiles=[]
 let tris=0
 for(const {x,z,m,file} of groups.values()){
  if(!/^y\d+\.glb$/.test(file))throw Error('无效院落文件名')
- const bytes=m.write(out+'map/'+file,x,z,.011);tris+=m.idx.length/3
+ const bytes=m.write(out+'map/'+file,x,z,.011,{signs:m.inscriptions});tris+=m.idx.length/3
  if(bytes)tiles.push([x,z,file,bytes,637,451])
 }
 save(out+'yards.json',tiles)

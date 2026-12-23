@@ -1,3 +1,19 @@
+import {xsRow} from './xiaosu-row.mjs'
+import {xsHospital,xsParking} from './xiaosu-hospital.mjs'
+import {xsSpire,xsRainbow} from './xiaosu-yicheng.mjs'
+import {bundWave,bundRed,sunshinePortal} from './bund-port.mjs'
+import {bundBlock} from './bund-buildings.mjs'
+import {minglun,minglunGallery,minglunWest,minglunRear} from './minglun.mjs'
+import {porter,fourGatehouse,fourWing} from './fourth-campus.mjs'
+import {westHospital} from './west23-hospital.mjs'
+import {westHouse} from './west23-houses.mjs'
+import {yuhongWall} from './west23-wall.mjs'
+import {northLinghu} from './north23-linghu.mjs'
+import {northJade} from './north23-jade.mjs'
+import {northGate} from './north23-gate.mjs'
+import {northRow} from './north23-row.mjs'
+import {east23River} from './east23-river.mjs'
+import {east23Facade} from './east23-facade.mjs'
 import {xieShuiSpan,xieShuiGate} from './renmin-xieshui.mjs'
 import {yingjiangFu,yingjiangPortal,yingjiangHall} from './yingjiang-fu.mjs'
 import {fillingStation} from './renmin-station.mjs'
@@ -65,7 +81,7 @@ import {bank,atm,green,flats,mintWing} from './longshan-corner.mjs'
 import {star,lodge} from './longshan-south.mjs'
 import {longshanBranch} from './longshan-68.mjs'
 import {longshanQuiet} from './longshan-ordinary.mjs'
-import {classroom,porter,languages} from './school-wings.mjs'
+import {classroom,languages} from './school-wings.mjs'
 import {storeline,rowhomes} from './beizheng.mjs'
 import {exchange,telebase,gridmast} from './telecom.mjs'
 import {xinbai,oldstore} from './department.mjs'
@@ -94,6 +110,23 @@ import fs from 'node:fs'
 const specFile='work/along-route.json'
 const sites=fs.existsSync(specFile)?read(specFile):{}
 const palette={
+ xsRow:[xsRow,0xb5ab9e,0x897669],xsHospital:[xsHospital,0xd6d4c7,0x9d8b78],
+ xsParking:[xsParking,0xb6b8b3,0x9f9e98],xsSpire:[xsSpire,0xd8d5c8,0x89857e],
+ xsRainbow:[xsRainbow,0xc18c82,0x7b7369],
+ sunshinePortal:[sunshinePortal,0xb19883,0x5a4a40],
+ bundBlock:[bundBlock,0xc1b59c,0x756e65],bundWave:[bundWave,0xb99987,0x8c8580],bundRed:[bundRed,0xa25244,0x87736a],
+ minglunGallery:[minglunGallery,0xc5bfb0,0x535451],minglunWest:[minglunWest,0xc5c0b4,0x686762],
+ minglunRear:[minglunRear,0xae856e,0x777570],
+ minglun:[minglun,0xd2ccc0,0x545651],fourGatehouse:[fourGatehouse,0xc6c2b9,0x8b7870],fourWing:[fourWing,0xd9d2c6,0x888681],
+ westHospital:[westHospital,0xcbc0aa,0x938978],
+ westHouse:[westHouse,0xbfb9ab,0x776d5e],
+ yuhongWall:[yuhongWall,0x796f60,0x857766],
+ northLinghu:[northLinghu,0xc5bca8,0x8b8577],
+ northJade:[northJade,0xbca788,0x9a9183],
+ northGate:[northGate,0xb2a794,0x84776b],
+ northRow:[northRow,0xbab6a9,0x83817a],
+ east23River:[east23River,0xb6afa3,0x716b65],
+ east23Facade:[east23Facade,0xb3a89c,0x69635d],
  longshanHotel233:[longshanHotel233,0xbcb5a4,0x6b6d69],
  renminShuguangYuanjing:[renminShuguangYuanjing,0xbca99a,0xbeb9ab],
  renminGangqingNorth:[renminGangqingNorth,0xcacac4,0xc6c7c3],

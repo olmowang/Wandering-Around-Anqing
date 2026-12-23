@@ -1,9 +1,9 @@
 {"id":"oc-c1-0406","h":15.4,"source":"manual","levels":4,"kind":"office","seed":58501483}
 {"id":"oc-c1-0407","h":11.6,"source":"manual","levels":3,"kind":"office","seed":249960457}
 {"id":"oc-c1-0409","h":11.6,"source":"manual","levels":3,"kind":"office","seed":153539798}
-{"id":"cb765623","h":9.6,"source":"cbmf","levels":3,"kind":"lane","seed":173821623}
-{"id":"a1081228507","h":3.2,"source":"floors","levels":1,"kind":"lane","seed":172629924}
-{"id":"oc-c1-0405","h":15.4,"source":"manual","levels":4,"kind":"office","seed":182190606}
+{"id":"cb765623","h":8.92,"source":"manual","levels":2,"kind":"lane","seed":173821623}
+{"id":"a1081228507","h":11.46,"source":"manual","levels":1,"kind":"lane","seed":172629924}
+{"id":"oc-c1-0405","h":23.55,"source":"manual","levels":7,"kind":"block","seed":182190606}
 {"id":"gb4611","h":15.4,"source":"checked","levels":4,"kind":"office","seed":155070134}
 {"id":"lane-banklow","h":6.9,"source":"manual","levels":2,"kind":"lane","seed":227347204}
 {"id":"fr001","h":11.1,"source":"manual","levels":3,"kind":"courtyard","seed":67096010}
@@ -29,7 +29,7 @@
 {"id":"fr079","h":1.19,"source":"checked","levels":1,"kind":"arcade","seed":24510296}
 {"id":"fr080","h":10.8,"source":"manual","levels":3,"kind":"arcade","seed":246063238}
 {"id":"lane-fourhall","h":18.47,"source":"manual","levels":5,"kind":"office","seed":162372488}
-{"id":"lane-fourentrance","h":3.47,"source":"manual","levels":1,"kind":"office","seed":68007531}
+{"id":"lane-fourentrance","h":4.15,"source":"manual","levels":1,"kind":"office","seed":68007531}
 {"id":"cb765411","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":139601211}
 {"id":"lane-fourlab","h":11.56,"source":"manual","levels":3,"kind":"office","seed":244119667}
 {"id":"cb765340","h":8.4,"source":"checked","levels":3,"kind":"lane","seed":204000526}
@@ -221,3 +221,5 @@
 {"id":"ls-workshop","kind":"lane","seed":2161606,"h":8.744,"levels":2,"source":"manual"}
 {"id":"ls-schoolbooks","kind":"lane","seed":2161607,"h":8.826,"levels":2,"source":"manual"}
 {"id":"ls-schoolshop","kind":"lane","seed":2161608,"h":8.549,"levels":2,"source":"manual"}
+{"id":"four-gatehouse","kind":"lane","seed":2326121,"h":4.91,"source":"manual","levels":1}
+{"id":"four-rear-gallery","kind":"lane","seed":2326128,"h":5.84,"source":"manual","levels":1}

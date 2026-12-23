@@ -4,10 +4,16 @@ import fs from 'node:fs'
 const ways=read(out+'paths.json').map(a=>new Footway(a))
 const f=read(out+'fixture.json'),garden=read(out+'garden.json'),l=read(out+'bank-kit.json')
 const small=fs.readFileSync(out+'woods.bin')
+// Keep the tree prefilter in sync with all routes, including streets north
+// and west of the original tour. Leave room for lateral movement and trunks.
+const bounds=ways.map(p=>{
+ const xs=p.line.map(v=>v[0]),zs=p.line.map(v=>v[2]),pad=p.delta+1
+ return [Math.min(...xs)-pad,Math.max(...xs)+pad,Math.min(...zs)-pad,Math.max(...zs)+pad]
+})
 let fixtures=[]
 for(let i=0;i<small.length;i+=8){
  const x=small.readInt16LE(i)/3,z=small.readInt16LE(i+2)/3
- if(z<=1780||z>3120||x<-2790||x>470)continue
+ if(!bounds.some(([l,r,t,b])=>x>=l&&x<=r&&z>=t&&z<=b))continue
  fixtures.push([x,z,H(x,z),.57,'wood'])
 }
 for(let [x,y,z,h] of garden)fixtures.push([x,z,y,.58,'garden'])

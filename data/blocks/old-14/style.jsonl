@@ -1,4 +1,4 @@
-{"id":"go1178730011","h":18.6,"source":"checked","levels":6,"kind":"block","seed":161923587}
+{"id":"go1178730011","h":20.2,"source":"checked","levels":6,"kind":"block","seed":161923587}
 {"id":"go1178729998","h":10.6,"source":"gba","levels":3,"kind":"lane","seed":153911661}
 {"id":"go1178730012","h":18.7,"source":"paired","levels":6,"kind":"block","seed":235526498}
 {"id":"go1178729996","h":9.3,"source":"gba","levels":3,"kind":"block","seed":256158176}
@@ -12,7 +12,7 @@
 {"id":"go1178730002","h":3.6,"source":"gba","levels":1,"kind":"lane","seed":266473450}
 {"id":"go1178730001","h":4.8,"source":"gba","levels":2,"kind":"lane","seed":193250604}
 {"id":"go1178730003","h":4,"source":"gba","levels":1,"kind":"lane","seed":225756757}
-{"id":"go1178730015","h":5.5,"source":"gba","levels":2,"kind":"lane","seed":19846746}
+{"id":"go1178730015","h":16.4,"source":"checked","levels":5,"kind":"lane","seed":19846746}
 {"id":"cb765588","h":18.3,"source":"cbmf","levels":6,"kind":"block","seed":191456741}
 {"id":"go1178730019","h":4,"source":"gba","levels":1,"kind":"lane","seed":122890098}
 {"id":"go1178730018","h":16.5,"source":"cmab","levels":5,"kind":"block","seed":50589005}

@@ -81,7 +81,9 @@ export function terrace(mesh){
  strip(-900.9,2932,-880,2932,2.24,.143,0xb2a58d)
  strip(-876,2871,-877,2956,5.387,.118,0x9b9b95)
  strip(-897,2871,-835,2871,3.1,.114,0xa59f95)
- for(const [x,z,X,Z] of [[-909.11,2812,-910.61,2949],[-882,2961,-873,2959],[-864,2956,-807,2950],[-837,2810,-832,2925]]){
+ // The two shuttered shops open directly onto the pavement. Return the
+ // yard wall to the side of the first shutter and leave the shop apron free.
+ for(const [x,z,X,Z] of [[-909.11,2812,-910.61,2949],[-882,2961,-873,2959],[-864,2956,-842.13,2953.697],[-842.13,2953.697,-842.51,2945.53],[-814.37,2950.776,-807,2950],[-837,2810,-832,2925]]){
   const n=Math.round(Math.hypot(X-x,Z-z)/5.24)
   strip(x,z,X,Z,.298,1.795,0xd6cfc0,2.127)
   strip(x,z,X,Z,.415,1.896,0x8a8476,.147)

@@ -32,10 +32,10 @@
 {"id":"qaG03-080","h":17.5,"source":"manual","levels":6,"kind":"block","seed":136732411}
 {"id":"qaG03-081","h":17.5,"source":"manual","levels":6,"kind":"block","seed":133349688}
 {"id":"cb763018","h":8.6,"source":"rule","levels":3,"kind":"lane","seed":201752422}
-{"id":"qaG03-088","h":19.4,"source":"manual","levels":6,"kind":"block","seed":168927116}
+{"id":"qaG03-088","h":22.54,"source":"manual","levels":6,"kind":"office","seed":168927116}
 {"id":"gb5624","h":5.4,"source":"gba","levels":2,"kind":"lane","seed":161513987}
 {"id":"oc-d3-0898","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":208807235}
-{"id":"qaG03-089","h":19.4,"source":"manual","levels":6,"kind":"block","seed":100307705}
+{"id":"qaG03-089","h":19.92,"source":"manual","levels":6,"kind":"block","seed":100307705}
 {"id":"oc-d2-0824","h":15.6,"source":"manual","levels":5,"kind":"block","seed":84837888}
 {"id":"oc-d2-0828","h":15.6,"source":"manual","levels":5,"kind":"block","seed":183156529}
 {"id":"oc-d2-0866","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":101971401}
@@ -100,5 +100,5 @@
 {"id":"oc-dn-1047","h":14.861,"source":"manual","levels":3,"kind":"office","seed":20545376}
 {"id":"oc-dn-1048","h":14.04,"source":"manual","levels":3,"kind":"office","seed":43377224}
 {"id":"oc-dn-1049","h":16.337,"source":"manual","levels":3,"kind":"office","seed":170658002}
-{"id":"oc-d2-0835","h":12.5,"source":"manual","levels":4,"kind":"block","seed":86576677}
-{"id":"oc-d2-0833","h":15.6,"source":"manual","levels":5,"kind":"block","seed":218017053}
+{"id":"oc-d2-0835","h":22.97,"source":"manual","levels":7,"kind":"block","seed":86576677}
+{"id":"oc-d2-0833","h":23.06,"source":"manual","levels":7,"kind":"block","seed":218017053}

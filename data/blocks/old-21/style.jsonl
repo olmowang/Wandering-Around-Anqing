@@ -27,6 +27,14 @@
 {"id":"rb08","h":52.4,"source":"manual","levels":17,"kind":"tower","seed":74594360}
 {"id":"oc-eastcourt-1075","h":5.2,"source":"manual","levels":1,"kind":"factory","seed":115082837}
 {"id":"rb09","h":52.2,"source":"manual","levels":17,"kind":"tower","seed":151447144}
-{"id":"oc-d6-0960","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":92597306}
+{"id":"oc-d6-0960","h":9.683,"source":"manual","levels":2,"kind":"office","seed":92597306}
 {"id":"oc-eastcourt-1073","h":10.9,"source":"manual","levels":3,"kind":"office","seed":218082381}
 {"id":"oc-eastcourt-1074","h":5.9,"source":"manual","levels":1,"kind":"factory","seed":83902987}
+{"id":"bund-rb8-west","kind":"office","seed":2326173,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-rb8-east","kind":"office","seed":2326174,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-rb9-west","kind":"office","seed":2326175,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-rb9-east","kind":"office","seed":2326176,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-rb10","kind":"office","seed":2326178,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-rb11-west","kind":"office","seed":2326179,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-rb11-east","kind":"office","seed":2326180,"h":8.27,"source":"manual","levels":2}
+{"id":"bund-sunshine-portal","kind":"office","seed":2379526,"h":10.536,"source":"manual","levels":2}

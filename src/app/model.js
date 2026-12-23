@@ -473,6 +473,38 @@ const facade=`
 // large changes in reflected light, while integrating subpixel joints and
 // the smaller opening lights into the surrounding pane colour at distance.
 const curtainFinish=`
+ // Minglun Hall and the lower courtyard roofs use tile coordinates from
+ // traditional.roof. Keep the dark channel, highlight and lapped end of
+ // each course legible between the modelled eave caps and the ridge.
+ if(flag==14.&&abs(vRealm.x+2640.)<30.&&abs(vRealm.z-2378.)<16.){
+  float across=1.-smoothstep(.17,.66,dim.x);
+  float along=1.-smoothstep(.17,.61,dim.y);
+  float roll=cos(6.2831853*vBay.x);
+  float trough=stripe(vBay.x-.42,.126,width.x);
+  float lap=stripe(vBay.y,.079,width.y);
+  float lip=stripe(vBay.y-.113,.039,width.y);
+  float clay=aqrnd(floor(vBay)+phase);
+  float relief=.233*roll+.112*sin(6.2831853*vBay.x)-.212*trough;
+  diffuseColor.rgb*=1.+across*relief+along*(.121*lip-.32*lap)+across*along*(clay-.5)*.294;
+ }
+ // The handmade Yuhong walls use this reserved phase on the exposed faces.
+ // Keep light mortar and mineral bloom separate from the gate's arch stones.
+ if(type==0.&&flag==15.&&phase==246.){
+  vec3 n=abs(transpose(mat3(viewMatrix))*vNormal);
+  vec2 p=vec2(n.x>n.z?vRealm.z:vRealm.x,vRealm.y);
+  vec2 d=vec2(.354,.148);
+  vec2 st=p/d;
+  st.x+=.5*mod(floor(st.y),2.);
+  float fine=1.-smoothstep(.026,.21,length(fwidth(p)));
+  float stone=aqrnd(floor(st)+11.);
+  vec2 cell=abs(fract(st+.5)-.5)*d;
+  float joint=1.-smoothstep(.004,.011+.376*length(fwidth(p)),min(cell.x,cell.y));
+  float bloomNoise=.53*aqrnd(floor(st*vec2(.18,.21)))+.47*aqrnd(floor(st*vec2(.043,.102)));
+  float mineral=smoothstep(.58,.95,bloomNoise*.617+stone*.436);
+  vec3 value=diffuseColor.rgb*(.732+.396*stone+.081*bloomNoise);
+  value=mix(value,vec3(.505,.484,.455),.633*mineral+.233*joint);
+  diffuseColor.rgb=mix(diffuseColor.rgb,value,fine);
+ }
  // Brushed, folded sheets on the mall. Fade fine individual flutes before
  // the projected spacing reaches one pixel, retaining the glancing highlight.
  if(flag==12.&&type==5.&&phase>=131.){

@@ -3,16 +3,9 @@
 // polygons of adjoining buildings across tiles. Coplanar party walls are
 // allowed. Ignore the centimetre-scale error in the quantised meshes.
 import {moziReturns} from './mozi-layout.mjs'
-import {neighbourIndex} from './frontage-space.mjs'
+import {insidePlan,neighbourIndex} from './frontage-space.mjs'
 const {min,max}=Math
-export function insidePlan(ring,x,z){
- let inside=false
- for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-  const [a,b]=ring[i],[u,v]=ring[j]
-  if((b>z)!==(v>z)&&x<a+(z-b)*(u-a)/(v-b))inside=!inside
- }
- return inside
-}
+export {insidePlan}
 export function inset(rings,x,z){
  if(!insidePlan(rings[0],x,z)||rings.slice(1).some(r=>insidePlan(r,x,z)))return 0
  let d=Infinity
@@ -26,7 +19,7 @@ export function inset(rings,x,z){
 function reviewed(spec){
  if(!spec)return false
  const {form,group=''}=spec
- return /^(?:renmin-|longshan-|qing-|qingjie|jinsheng|fourth|junction|tele$|time$|star$)/.test(group)||
+ return /^(?:bund23-|west23-|north23-|east23-|xiaosu23-|renmin-|longshan-|qing-|qingjie|jinsheng|fourth|junction|tele$|time$|star$)/.test(group)||
   /^(?:renmin|bank528|opera633|theatre559|hotel563|hotel529|municipalHospital)/.test(form)
 }
 export function neighbourAudit(tiles,units,sites,height){

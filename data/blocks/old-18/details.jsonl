@@ -12,3 +12,4 @@
 {"kind":"route","id":"gb3678","order":979,"values":{"group":"longshan-xiaosu-wing","name":"gb3678","frame":[-2217.66,1937.9,0.58431],"w":98.51,"d":11.06,"form":"longshanXiaosuWing","opts":{}}}
 {"id":"longshan-hotel233","kind":"route","order":985,"values":{"name":"龙山路233号酒店主楼","form":"longshanHotel233","frame":[-2227.1,1656.6,0.292],"w":33.75,"d":16.4,"opts":{}}}
 {"kind":"route","id":"ls-xiaosu-wing","order":1104,"values":{"group":"longshan-south","name":"ls-xiaosu-wing","frame":[-2283.751,1931.885,2.168444],"w":32.1,"d":9.963,"form":"xiaosuCorner","opts":{"section":"wing"}}}
+{"kind":"route","id":"gb3355","order":23060,"values":{"group":"north23-linghu","name":"gb3355","frame":[-2017.999,1799.079,0.469688],"w":74.089,"d":27.675,"form":"northLinghu","opts":{"pattern":"tea","front":[3],"wall":12758134,"roof":6904917,"linghu":true}}}

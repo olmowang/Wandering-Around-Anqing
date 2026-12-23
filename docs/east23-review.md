@@ -1,0 +1,25 @@
+# 华中西路、湖心南路和棋盘山路一带的街景校对
+
+在 `details.jsonl` 中查 `"group":"east23"` 可找到本批 104 个对象。103 栋保留既有轮廓，其中 43 栋按街景可辨层线修订估高和层数。另绘一座有穿行门洞的市场门楼。范围涉及老城格 02、12、14、17、23、25、28、33、37 和棋盘山路口对面两个远景楼体。老城边界保持原样。
+
+## 实拍与定位
+
+下表是用于核对的代表性百度街景。拍摄年月按全景编号判读，不能用来确认现在的经营者或道路标线。观察点用 BD-09 墨卡托反算，经过 GCJ-02 纠偏，再以 WGS 84 投影到 UTM 50N。视点只用于识别方向和前后次序，楼体以原有地块与巷口为准。以 [湖心南路口](https://www.google.com/maps/@30.5090,117.0506,18z/data=!3m1!1e3)、[少年宫东路口](https://www.google.com/maps/@30.5093,117.0561,18z/data=!3m1!1e3)、[棋盘山路口](https://www.google.com/maps/@30.5096,117.0612,18z/data=!3m1!1e3)和[宜光西路](https://www.google.com/maps/@30.5130,117.0585,18z/data=!3m1!1e3)的公开航片检查屋面、街宽、退界和空地。航片的具体拍摄年份未知。
+
+| 位置与实拍 | 模型处理 |
+| --- | --- |
+| 湖心南路西北角 [2022 年 5 月](https://map.baidu.com/?panotype=street&panoid=09009100122205181005578146D)和[从华中路回望](https://map.baidu.com/?panotype=street&panoid=09009100122205181030058266D) | `oc-c5-0702` 取三面转折的浅石色外墙、四列高窗、双拱顶层、深檐及圆柱。八层、27.6 米均为估量，局部顶楼高出主檐。楼上银行字样依据当时照片。 |
+| 湖心南路 [银灰条窗](https://map.baidu.com/?panotype=street&panoid=09009100122205181005161816D)、[绿色玻璃](https://map.baidu.com/?panotype=street&panoid=09009100122205181005102356D)、[北三巷口](https://map.baidu.com/?panotype=street&panoid=09009100122205181005060586D)、[程墩路口](https://map.baidu.com/?panotype=street&panoid=09009100122205181004469236D)，均为 2022 年 5 月，另见[蓝色候车亭，2020 年 8 月](https://map.baidu.com/?panotype=street&panoid=0900910012200831085751289HC) | 银灰楼的浅弧形横窗带、北侧淡绿楼面、细密窗框、沿街旧楼和灰白端墙分别处理。两条车道轴线之间分段设置白色护栏，横道与巷口预留开口。候车亭、隔离绿带与辅道宽度为局部示意。 |
+| 华中西路西段 [2018 年 4 月](https://map.baidu.com/?panotype=street&panoid=09009100121804170809031101J)和[2022 年 5 月](https://map.baidu.com/?panotype=street&panoid=09009100122205181030167566D)，[北三巷西](https://map.baidu.com/?panotype=street&panoid=09009100122205181030316266D)、[东侧停车前场](https://map.baidu.com/?panotype=street&panoid=09009100122205181030407016D)和[北二巷](https://map.baidu.com/?panotype=street&panoid=09009100122205181030442646D) | 连续商住楼按深浅瓷砖、封阳台、铁窗格和铝合金门窗分段。保留北三巷东侧两排建筑之间的退距。前排 `cb766252` 按浅色石柱及三层横窗带重做，门前为短排停车位。 |
+| 少年宫东路与华中路交叉口 [2018 年 4 月](https://map.baidu.com/?panotype=street&panoid=09009100121804170745370861J)、[2022 年 5 月](https://map.baidu.com/?panotype=street&panoid=09009100122205181031042306D)及[向西看](https://map.baidu.com/?panotype=street&panoid=09009100122205181030502796D) | `gb4374` 取西北角粉色折面，`gb4324` 取东北角黄墙、红色窗带、天线和东路沿线门面，对面 `go1178730047` 取白拱、绿色遮阳构件和局部加高的端头。原轮廓有合并成一个对象的多段房屋，使用一个主檐高度，退台和墙厚未测量。 |
+| 华中路一小 [2022 年 5 月正面](https://map.baidu.com/?panotype=street&panoid=09009100122205181031409036D)、[西侧斜看](https://map.baidu.com/?panotype=street&panoid=09009100122205181031373246D)及[地址定位](https://map.baidu.com/mobile/webapp/place/list/qt%3Ds%26wd%3D%E5%AE%89%E5%BA%86%E5%B8%82%E5%8D%8E%E4%B8%AD%E8%B7%AF%E7%AC%AC%E4%B8%80%E5%B0%8F%E5%AD%A6/) | `oc-c7-0766` 临街楼保留现有外轮廓。首层中部切出门洞，门扇退入楼内，二层上方为校名、红褐色竖框和大玻璃面。门洞按约 6.5 米宽、4.5 米净高表现，路面有隔离架与车架。学校内部未按实景复建。 |
+| 棋盘山路口 [2018 年 4 月圆阳台](https://map.baidu.com/?panotype=street&panoid=09009100121804170747393711J)及[向东看](https://map.baidu.com/?panotype=street&panoid=09009100121804170747380451J) | 西北角 `oc-c7-0761` 表现四列外凸圆阳台、两层裙楼与深蓝色门面，约七层、23.4 米。路口对面的 `gb4272`、`gb4380` 只在原格中补斜窗与深色横窗端景。长楼东半段以同类立面延续。 |
+| 棋盘山路 [市场正面](https://map.baidu.com/?panotype=street&panoid=09009100121804171308220981J)、[南侧斜看](https://map.baidu.com/?panotype=street&panoid=09009100121804171308191431J)、[北侧斜看](https://map.baidu.com/?panotype=street&panoid=09009100121804171308265911J)、[宜光路口](https://map.baidu.com/?panotype=street&panoid=09009100121804171319226501J)和[北段底商](https://map.baidu.com/?panotype=street&panoid=09009100121804171327546541J)，2018 年 4 月 | `east23-qipan-market-portal` 按当年浅灰面砖、弧面绿白招牌和侧铺表现。利用 `gb3814` 和 `gb3854` 临街端之间的巷口，屋盖约 13.8 × 3.0 米，高约 6.9 米。门楼中心在模型中约为 (103.4, 2040.0)，属于照片推估，和全景拍摄点相隔十余米。巷内市场未作精确复原。 |
+| 宜光西路 [铁窗](https://map.baidu.com/?panotype=street&panoid=09009100121804171321590761J)、[黄色院门](https://map.baidu.com/?panotype=street&panoid=09009100121804171320064881J)、[东端巷口](https://map.baidu.com/?panotype=street&panoid=09009100121804171319464461J)，少年宫东路[南段](https://map.baidu.com/?panotype=street&panoid=09009100121804170744384961J)、[中段](https://map.baidu.com/?panotype=street&panoid=09009100121804170742188041J)及[北段围墙](https://map.baidu.com/?panotype=street&panoid=09009100121804170741075561J)，2018 年 4 月 | 住宅楼端面、小店、雨篷、院墙和入口分开建模。黄门的小山花、侧墙、树下步道及自行车停放带按影像近似。 |
+| 程墩路 [东口桁架](https://map.baidu.com/?panotype=street&panoid=09009100121804170804320821J)、[中段](https://map.baidu.com/?panotype=street&panoid=09009100121804171120257731J)和[西段](https://map.baidu.com/?panotype=street&panoid=09009100121804171124533691J)，2018 年 4 月 | 用少量摊棚和空心桁架记录拍摄时的市场街口，未写入不清晰的门头字样。少年宫东路西侧另有[2023 年青少年宫地块出让报道](https://www.sohu.com/a/722662299_559150)，旧照无法证明设施仍存，未据此在空地上补楼。 |
+
+## 复核范围
+
+- `tools/east23-facade.mjs` 读取各楼的临街边编号。非临街边沿用普通窗材。不同年代照片之间存在门头、色调和绿化差异，门面文字以品类示意为主。未据模糊照片推断门牌或在营商户。层数按能辨认的开窗层、可见底商及屋顶关系估计。被遮挡部分、空调机、阁楼、栏网与侧墙按同排尺度补足。
+- 街景地面按地形网格取高。车位、临时摊位与电动车是场景布置，数量与位置均为估计。路口保留原路网的主要横道和交通信号，在相邻街段补过街线、导向标记、车位线和排水口。移开挡住市场门楼和一小入口的两处原估算树位，保留原编号。两条道路中心线形成的黄线与实拍局部单黄线有差别。
+- `huazhong` 沿华中西路南侧人行道，西端避开湖心南路车流，东端止于棋盘山路口前。全长约 1,016 米，默认从少年宫东路口西侧开始。步行扫描和相邻楼体检查针对模型的固定路线和几何采样，不能代替现场测量。原图、全景和瓦片未加入仓库及网站。

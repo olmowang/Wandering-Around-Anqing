@@ -27,8 +27,8 @@
 {"id":"gb3285","h":14.7,"source":"gba","levels":5,"kind":"block","seed":33063502}
 {"id":"gb3387","h":14.1,"source":"gba","levels":5,"kind":"block","seed":123359734}
 {"id":"cb368257","h":33.4,"source":"cbmf","levels":11,"kind":"tower","seed":252931003}
-{"id":"oc-b5-0316","h":11.6,"source":"manual","levels":3,"kind":"office","seed":88588438}
-{"id":"oc-b5-0317","h":11.6,"source":"manual","levels":3,"kind":"office","seed":85259838}
+{"id":"oc-b5-0316","h":22.5,"source":"checked","levels":7,"kind":"office","seed":88588438}
+{"id":"oc-b5-0317","h":19.4,"source":"checked","levels":6,"kind":"office","seed":85259838}
 {"id":"oc-b5-0314","h":15.4,"source":"manual","levels":4,"kind":"office","seed":166102576}
 {"id":"oc-b5-0315","h":15.6,"source":"manual","levels":5,"kind":"block","seed":97848387}
 {"id":"gb3443","h":15.6,"source":"checked","levels":5,"kind":"block","seed":146363774}

@@ -9,3 +9,7 @@
 {"id":"gb2955","h":12.5,"source":"checked","levels":4,"kind":"block","seed":229345824}
 {"id":"oc-a1-0022","h":6.6,"source":"manual","levels":2,"kind":"lane","seed":28878898}
 {"id":"cb369192","h":8.7,"source":"cbmf","levels":3,"kind":"lane","seed":23519039}
+{"id":"dekuan-lighting-row","h":14.98,"source":"manual","levels":4,"kind":"block","seed":210720905}
+{"id":"dekuan-shops-west","h":16.54,"source":"manual","levels":5,"kind":"block","seed":264922173}
+{"id":"dekuan-pantry","h":15.37,"source":"manual","levels":5,"kind":"block","seed":221225606}
+{"id":"dekuan-workshops","h":15.83,"source":"manual","levels":5,"kind":"block","seed":49651188}

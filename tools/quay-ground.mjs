@@ -1,3 +1,4 @@
+import {walkEdge,spread} from './bund-slope.mjs'
 import {shrubbery} from './planting.mjs'
 import {mix,clamp,rand} from './geometry.mjs'
 import {bench,walkAxis,parkY} from './garden-grade.mjs'
@@ -8,6 +9,7 @@ export function addGardens({pathHeight,tileFor,quad,anchor,addTree,ornament,lamp
 // the measured road, not from a smoothed river. Rolls account for the terrace grade.
 const parkPaths=[
  [4.58,0xc0b39c,walkAxis],
+ [4.815,0xbcaf93,[[-546,18.82],[-526,19.134],[-507,19.522],[-476,19.344],[-457,19.166]]],
  [2.32,0x918e85,[[-615,12.53],[-602,23.67],[-592,22.37],[-584,18.35],[-565,20.06],[-550,20.51],[-525,24.16],[-507,24],[-489,25.4],[-472,24.12],[-463,23.45],[-454,18.7]]],
  [2.68,0x958f81,[[-460,19.3],[-437,22.6],[-407,24.35],[-373,25.45],[-354,27.6],[-342,24],[-311,27.64],[-277,29.7],[-251,30.95],[-234,31.33],[-219,33.07],[-197,35.83],[-168,38.05],[-151,40.12],[-139,42.01]]],
  [2.33,0xb6ad9a,[[-96,17.17],[-90,30],[-87,38.44],[-85,47.02],[-81,54.72],[-65,64.77],[-49,66.78],[-15,63.57],[20,60.87],[44,57.47],[68,60.74],[89,59.58],[106,53],[124,50.94]]],
@@ -96,7 +98,7 @@ for(let j=0;j<350;j++){
  }
  const land=p.inner-5.93
  if(!flightAt(x,2.1)&&p.grass<.25&&land>4.21&&x< -1040&&rand(j*91)>.34){
-  const d=5.93+land*.36
+  const d=spread(x)>.01?walkEdge(p)+.296:5.93+land*.36
   addTree(x,p.road+d,p.path+.21,5.07+rand(j*27)*3.42,j%3?2:1,.861)
  }
 }
@@ -137,6 +139,7 @@ for(let x=-594,j=0;x<east-5;x+=26.54,j++){
  const edge=bench(p)[2][0]
  if(edge-p.lip<2.4)continue
  const d=edge-.649
+ if(abs(x+15.891)<4.949&&abs(d-42.349)<2.5||x>3&&x<27&&abs(d-50.713)<3.17)continue
  if(treeAvoid.some(([s,t,w])=>w<2.2&&(x-s)**2+(d-t)**2<(w+.531)**2))continue
  lamps.push([six(x),six(gardenY(x,d)),six(p.road+d),six(bearing(x)),0])
 }
@@ -155,6 +158,7 @@ for(let i=0;i<1510;i++){
  const x=-625+rand(i*1066)*742.5,p=profile(x)
  const d=mix(p.lip+6.35,p.head-2.26,rand(i*573+9560))
  if(x>-149&&x< -98&&d<73&&d>24||abs(x+3)<6.04&&d>41||between(x,1.4)&&d<24||accessAt(x,3.5)&&d>p.patio-13)continue
+ if(abs(x+15.891)<4.949&&abs(d-42.349)<2.5||x>3&&x<27&&abs(d-50.713)<3.17)continue
  if(treeAvoid.some(([s,t,w])=>(x-s)**2+(d-t)**2<(w+1.18)**2)||planted.some(([s,t])=>(x-s)**2+(d-t)**2<32))continue
  if(x<-162&&rand(i*774)*.75<(d-p.lip)/(p.head-p.lip)*.436)continue
  const type=rand(i*2287),r=rand(i*253)
